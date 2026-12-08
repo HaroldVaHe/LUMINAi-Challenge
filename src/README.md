@@ -1,0 +1,380 @@
+# LUMINAi challenge scaffold / Andamiaje del reto LUMINAi
+
+This folder holds the shared code for the ADS-B transmitter-identification lab.
+`README.md` at the repository root (the worksheet and its setup) was not
+changed: everything here is additive.
+
+Esta carpeta contiene el código compartido del laboratorio de identificación de
+transmisores ADS-B. El `README.md` de la raíz (el enunciado y su instalación) no
+se ha modificado: todo lo de aquí es aditivo.
+
+- [English](#english)
+  - [Quick start](#quick-start)
+  - [Layout](#layout)
+  - [Design decisions and their reasons](#design-decisions-and-their-reasons)
+  - [Verified numbers](#verified-numbers)
+  - [What is intentionally out of scope](#what-is-intentionally-out-of-scope)
+- [Español](#español)
+  - [Inicio rápido](#inicio-rápido)
+  - [Estructura](#estructura)
+  - [Decisiones de diseño y su motivo](#decisiones-de-diseño-y-su-motivo)
+  - [Cifras verificadas](#cifras-verificadas)
+  - [Qué queda fuera de alcance a propósito](#qué-queda-fuera-de-alcance-a-propósito)
+
+## English
+
+### Quick start
+
+Run from the repository root, with the virtual environment created as the root
+`README.md` describes.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python src\train.py                                   # magnitude + k-NN
+python src\train.py --model svm                       # magnitude + RBF SVM
+python src\train.py --features preamble_mag --k 1     # preamble-only baseline
+python src\train.py --list-features
+```
+
+To open the notebooks with the project environment in VS Code, install the
+kernel once (tooling only, not an analysis dependency) and pick
+**Python (LUMINAi)** as the notebook kernel:
+
+```powershell
+pip install -r requirements-dev.txt
+python -m ipykernel install --user --name luminai --display-name "Python (LUMINAi)"
+```
+
+#### Interactive demo (Streamlit)
+
+The optional demo app reuses the same group split and model code:
+
+```powershell
+pip install -r requirements-app.txt
+.\.venv\Scripts\streamlit.exe run app\streamlit_app.py
+```
+
+It lets you pick a held-out burst, plot it, predict the address and reveal the
+recorded one, with live accuracy, macro F1 and a confusion matrix. The sidebar
+switches between full-burst `magnitude` (high score, possible address-bit
+leakage, shown with a warning) and preamble-only features (the honest
+fingerprinting route, near chance). Streamlit is kept out of `requirements.txt`
+because the analysis pipeline does not need it.
+
+### Layout
+
+| Path | Purpose | Why it exists |
+|---|---|---|
+| `luminai/dataset.py` | SQLite loading, DF17 filter, capture groups, per-address counts | Everything downstream needs one consistent, group-aware view of the index |
+| `luminai/bursts.py` | Reads 480-sample bursts from `.c64` files | Centralises the sample layout and the file-offset rule |
+| `luminai/features.py` | Named feature extractors and `extract_features` | Keeps feature choice swappable so the presentation can compare options |
+| `luminai/split.py` | Group-aware train/test split, per-class capping | Prevents leakage from overlapping recordings and reports the classes lost |
+| `luminai/evaluate.py` | Standardise, fit k-NN or SVM, score, confusion matrix | One reproducible evaluation path for every feature set |
+| `train.py` | Command-line entry point with a text report | Runs the whole pipeline without a notebook |
+| `../app/streamlit_app.py` | Interactive demo: pick a burst, predict, compare modes | Makes the prediction tangible for Friday without changing the analysis code |
+| `../notebooks/explore.ipynb` | Data overview, one burst plot, feature comparison | The exploration surface the worksheet asks for |
+| `../results/` | Figures and tables for Friday | Kept in git, unlike generated `*.npy`/`*.npz` |
+
+### Design decisions and their reasons
+
+1. **Burst offset uses `timestamp`, not `sample_offset`.**
+   `sample_offset` counts from the start of the receiver stream. Checked on all
+   2,265 DF17 rows: the difference from the file-relative index is a
+   per-recording constant, up to ~2·10¹⁰ samples. The file-relative index must
+   therefore come from `(timestamp - start_time) * sample_rate`, as the
+   worksheet's §7.1 example does.
+
+2. **Only DF17 bursts are loaded by default.**
+   The labels in the lab are the addresses of extended squitters. The index has
+   3,005 detections, of which 2,265 are DF17; `load_dataset(df17_only=False)`
+   keeps the rest for experiments.
+
+3. **Capture groups are merged transitively.**
+   Two files whose time intervals intersect may contain the same physical
+   burst. Grouping by interval overlap, not by address, is what stops a burst
+   from appearing on both sides of the split. Result: 75 groups over 140 files.
+
+4. **The split moves whole groups and keeps a training group per aircraft.**
+   For each address with at least two groups, the candidate test group is the
+   one closest to 30% of that address's bursts. A candidate is rejected if it
+   would leave any aircraft without a training group, because groups are shared
+   between aircraft. Addresses left with only one side are dropped and printed;
+   that is why 18 of the 40 addresses survive.
+
+5. **`magnitude` is the default feature; the preamble sets stay available.**
+   The worksheet's §7.3 baseline is the peak-normalised magnitude trace, and it
+   gives a meaningful reference on this data. Preamble-only features are the
+   actual fingerprinting route and are kept for comparison. The default is not
+   a claim that the magnitude trace is the right answer: it also contains the
+   PPM bit pattern.
+
+6. **The whole-burst magnitude can read the address, so check it.**
+   Bits 8-31 of the data block (samples 64-160) carry the 24-bit address. A
+   classifier on the full trace can decode it instead of fingerprinting the
+   transmitter. The worksheet's shuffle test is the intended check; the
+   notebook ends with a note saying so. Do not present the high score as a
+   fingerprinting result without that ablation.
+
+7. **`StandardScaler` before k-NN/SVM.**
+   Feature blocks use different units (normalised magnitudes, decibels, radians
+   per sample). Scaling avoids one block dominating the distance or the kernel.
+
+8. **k-NN and RBF SVM only for the analysis.**
+   Both are suggested by the worksheet, and scikit-learn is already in
+   `requirements.txt`, so no analysis dependency was added. `ipykernel` was
+   installed only as notebook tooling (a kernel for VS Code/Jupyter); it does
+   not change the pipeline or the results.
+
+9. **`results/` is tracked but generated arrays are not.**
+   `.gitignore` already excludes `*.npy`, `*.npz`, `*.c64` and `*.sqlite3`; the
+   results folder only keeps figures and tables that the team wants to commit.
+
+10. **Nothing existing was edited.**
+    `.gitignore`, the root `README.md`, the worksheet, the PDF and the raw data
+    were left untouched because they already matched the lab's instructions.
+    `git status` shows only new untracked folders (`src/`, `notebooks/`,
+    `results/`, `app/`, `.vscode/`) and the new requirements files.
+
+11. **The Streamlit app is a thin demo layer, not a second pipeline.**
+    It imports `load_dataset`, `split_by_group`, `extract_features` and the same
+    k-NN/SVM setup, so its numbers match `train.py` exactly. Streamlit lives in
+    `requirements-app.txt` because it is presentation tooling. The app shows a
+    warning whenever a full-burst feature (`magnitude`, `spectrum`) is selected,
+    because samples 64-160 can leak the ICAO address.
+
+### Verified numbers
+
+Data check (matches the worksheet's §6 overview):
+
+| Check | Value |
+|---|---|
+| Recordings / DF17 detections | 140 / 2,265 (of 3,005 total) |
+| Addresses | 40 DF17 (43 in `recordings`) |
+| Capture groups | 75 |
+| Addresses in more than one group | 18 |
+| Detection 10 file index | 51,604,714 (as expected) |
+| Bursts outside their file | 0 |
+| Address/record label mismatches | 0 |
+
+Group-disjoint split and evaluation on all 18 usable addresses:
+
+| Features | Model | Accuracy | Majority baseline | Macro F1 |
+|---|---|---|---|---|
+| `magnitude` (480 samples) | k-NN, k=3 | 0.857 | 0.368 | 0.562 |
+| `magnitude` (480 samples) | RBF SVM | 0.912 | 0.368 | 0.724 |
+| `spectrum` (512 bins) | k-NN, k=1 | 0.765 | 0.156 | 0.478 |
+| `preamble_mag` (32 samples) | k-NN, k=1 | 0.160 | 0.156 | 0.049 |
+| `preamble_phase` (31 values) | k-NN, k=1 | 0.134 | 0.156 | 0.054 |
+
+Split: 1,303 train bursts / 307 test bursts, 13 test groups. The preamble-only
+numbers sit at the majority baseline, which is consistent with the preamble
+having the same pulse pattern for every aircraft.
+
+#### Preamble-only notebook (`notebooks/preamble_fingerprint.ipynb`)
+
+Full EDA, justified cleaning, group split, grouped-CV model selection and one
+final test run:
+
+- Cleaning: 3 of 2,265 bursts removed (estimated SNR < 10 dB); 2,262 kept, of
+  which 1,607 belong to the 18 usable addresses. No non-finite IQ, zero-energy
+  bursts, duplicate `(address, timestamp)` pairs or label mismatches were found;
+  repeated messages were kept as legitimate retransmissions.
+- Split: 1,300 train / 307 test bursts, 34 training groups / 13 test groups.
+- Model selection with `GroupKFold(5)` on training groups, scoring macro F1:
+  k-NN `k=1..25` -> best `k=21` (CV 0.052); SVM over `C x gamma` -> best
+  `C=1`, `gamma=scale` (CV 0.069).
+- Held-out test (untouched during selection): k-NN 0.326 accuracy / 0.051 macro
+  F1; SVM 0.381 / 0.050; majority baseline 0.368. Preamble-only is at chance in
+  macro F1: the pulse pattern is identical by specification, so the honest
+  fingerprinting problem needs better features, not just a better classifier.
+
+### What is intentionally out of scope
+
+- `dataset.txt` was not supplied; the file list comes from
+  `SELECT filename FROM recordings`, so nothing is missing for the pipeline.
+- No feature ablation helper is shipped. The notebook documents the shuffle
+  check; implementing it is part of the analysis the presentation asks for.
+- No figures or model artefacts were generated or committed.
+
+## Español
+
+### Inicio rápido
+
+Ejecuta desde la raíz del repositorio, con el entorno virtual creado como
+describe el `README.md` de la raíz.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python src\train.py                                   # magnitud + k-NN
+python src\train.py --model svm                       # magnitud + SVM RBF
+python src\train.py --features preamble_mag --k 1     # referencia solo preámbulo
+python src\train.py --list-features
+```
+
+Para abrir los notebooks con el entorno del proyecto en VS Code, instala el
+kernel una vez (solo herramienta, no dependencia de análisis) y elige
+**Python (LUMINAi)** como kernel del notebook:
+
+```powershell
+pip install -r requirements-dev.txt
+python -m ipykernel install --user --name luminai --display-name "Python (LUMINAi)"
+```
+
+#### Demo interactiva (Streamlit)
+
+La app de demo reutiliza el mismo split por grupo y el mismo código de modelo:
+
+```powershell
+pip install -r requirements-app.txt
+.\.venv\Scripts\streamlit.exe run app\streamlit_app.py
+```
+
+Permite elegir un burst de test, dibujarlo, predecir la dirección y revelar la
+grabada, con accuracy, F1 macro y matriz de confusión en vivo. La barra lateral
+alterna entre `magnitude` del burst completo (resultado alto, posible fuga de
+los bits de dirección, con aviso) y features solo de preámbulo (la vía honesta
+de fingerprinting, cercana al azar). Streamlit queda fuera de `requirements.txt`
+porque el pipeline de análisis no lo necesita.
+
+### Estructura
+
+| Ruta | Función | Por qué existe |
+|---|---|---|
+| `luminai/dataset.py` | Carga SQLite, filtro DF17, grupos de captura, conteos por dirección | Todo lo demás necesita una vista única y consciente de los grupos |
+| `luminai/bursts.py` | Lee bursts de 480 muestras de los `.c64` | Centraliza el formato de muestra y la regla de offset |
+| `luminai/features.py` | Extractores con nombre y `extract_features` | Permite cambiar de features para comparar en la presentación |
+| `luminai/split.py` | Split por grupo y límite por clase | Evita fuga de datos entre grabaciones solapadas y reporta las clases perdidas |
+| `luminai/evaluate.py` | Estandariza, ajusta k-NN o SVM, evalúa y hace la matriz de confusión | Una ruta de evaluación reproducible para cada conjunto de features |
+| `train.py` | Entrada de línea de comandos con informe de texto | Ejecuta todo el pipeline sin notebook |
+| `../app/streamlit_app.py` | Demo interactiva: elegir burst, predecir, comparar modos | Hace tangible la predicción para el viernes sin tocar el código de análisis |
+| `../notebooks/explore.ipynb` | Resumen de datos, dibujo de un burst, comparación de features | La superficie de exploración que pide el enunciado |
+| `../results/` | Figuras y tablas para el viernes | Se versiona, a diferencia de los `*.npy`/`*.npz` generados |
+
+### Decisiones de diseño y su motivo
+
+1. **El offset del burst usa `timestamp`, no `sample_offset`.**
+   `sample_offset` cuenta desde el inicio del flujo del receptor. Comprobado en
+   las 2.265 filas DF17: la diferencia con el índice relativo al fichero es una
+   constante por grabación, de hasta ~2·10¹⁰ muestras. Por tanto el índice debe
+   calcularse como `(timestamp - start_time) * sample_rate`, igual que el
+   ejemplo de §7.1 del enunciado.
+
+2. **Por defecto solo se cargan bursts DF17.**
+   Las etiquetas del laboratorio son las direcciones de los extended squitters.
+   El índice tiene 3.005 detecciones, de las que 2.265 son DF17;
+   `load_dataset(df17_only=False)` conserva el resto para experimentos.
+
+3. **Los grupos de captura se fusionan de forma transitiva.**
+   Dos ficheros con intervalos de tiempo que se cruzan pueden contener el mismo
+   burst físico. Agrupar por solape temporal, no por dirección, es lo que evita
+   que un burst caiga en train y en test. Resultado: 75 grupos en 140 ficheros.
+
+4. **El split mueve grupos completos y conserva un grupo de entrenamiento por
+   aeronave.**
+   Para cada dirección con al menos dos grupos, el grupo candidato a test es el
+   más cercano al 30% de sus bursts. Un candidato se descarta si dejaría a
+   cualquier aeronave sin grupo de entrenamiento, porque los grupos se comparten
+   entre aeronaves. Las direcciones que quedan con un solo lado se descartan y
+   se imprimen; por eso sobreviven 18 de las 40.
+
+5. **La feature por defecto es `magnitude`; los conjuntos de preámbulo siguen
+   disponibles.**
+   La referencia de §7.3 del enunciado es la traza de magnitud normalizada por
+   su pico, y da un resultado útil en estos datos. Las features de preámbulo son
+   la vía real de fingerprinting y se mantienen para comparar. Que sea la opción
+   por defecto no significa que sea la respuesta correcta: la traza también
+   contiene el patrón de bits PPM.
+
+6. **La magnitud del burst completo puede leer la dirección; hay que
+   comprobarlo.**
+   Los bits 8-31 del bloque de datos (muestras 64-160) llevan la dirección de 24
+   bits. Un clasificador sobre la traza completa puede decodificarla en lugar de
+   identificar el transmisor. La prueba de barajado del enunciado es la
+   comprobación prevista; el notebook termina con una nota que lo explica. No
+   presentes la accuracy alta como fingerprinting sin ese análisis.
+
+7. **`StandardScaler` antes de k-NN/SVM.**
+   Los bloques de features usan unidades distintas (magnitudes normalizadas,
+   decibelios, radianes por muestra). Escalar evita que un bloque domine la
+   distancia o el kernel.
+
+8. **Solo k-NN y SVM RBF para el análisis.**
+   El enunciado sugiere ambos y scikit-learn ya está en `requirements.txt`, así
+   que no se añadió ninguna dependencia de análisis. `ipykernel` se instaló solo
+   como herramienta de notebook (kernel para VS Code/Jupyter); no cambia el
+   pipeline ni los resultados.
+
+9. **`results/` se versiona, pero los arrays generados no.**
+   `.gitignore` ya excluye `*.npy`, `*.npz`, `*.c64` y `*.sqlite3`; la carpeta
+   de resultados solo guarda figuras y tablas que el equipo quiera commitear.
+
+10. **No se editó nada existente.**
+    `.gitignore`, el `README.md` de la raíz, el worksheet, el PDF y los datos
+    crudos quedaron intactos porque ya cumplían lo indicado. `git status` solo
+    muestra carpetas nuevas sin seguimiento (`src/`, `notebooks/`, `results/`,
+    `app/`, `.vscode/`) y los nuevos ficheros de requirements.
+
+11. **La app Streamlit es una capa de demo, no un segundo pipeline.**
+    Importa `load_dataset`, `split_by_group`, `extract_features` y la misma
+    configuración de k-NN/SVM, así que sus números coinciden exactamente con
+    `train.py`. Streamlit vive en `requirements-app.txt` porque es herramienta
+    de presentación. La app muestra un aviso siempre que se elige una feature de
+    burst completo (`magnitude`, `spectrum`), porque las muestras 64-160 pueden
+    filtrar la dirección ICAO.
+
+### Cifras verificadas
+
+Comprobación de datos (coincide con el resumen de §6 del enunciado):
+
+| Comprobación | Valor |
+|---|---|
+| Grabaciones / detecciones DF17 | 140 / 2.265 (de 3.005 totales) |
+| Direcciones | 40 DF17 (43 en `recordings`) |
+| Grupos de captura | 75 |
+| Direcciones en más de un grupo | 18 |
+| Índice de fichero de la detección 10 | 51.604.714 (el esperado) |
+| Bursts fuera de su fichero | 0 |
+| Direcciones que no coinciden con la etiqueta | 0 |
+
+Split disjunto por grupo y evaluación con las 18 direcciones utilizables:
+
+| Features | Modelo | Accuracy | Baseline mayoritaria | F1 macro |
+|---|---|---|---|---|
+| `magnitude` (480 muestras) | k-NN, k=3 | 0,857 | 0,368 | 0,562 |
+| `magnitude` (480 muestras) | SVM RBF | 0,912 | 0,368 | 0,724 |
+| `spectrum` (512 bins) | k-NN, k=1 | 0,765 | 0,156 | 0,478 |
+| `preamble_mag` (32 muestras) | k-NN, k=1 | 0,160 | 0,156 | 0,049 |
+| `preamble_phase` (31 valores) | k-NN, k=1 | 0,134 | 0,156 | 0,054 |
+
+Split: 1.303 bursts de train / 307 de test, 13 grupos de test. Los resultados
+solo con preámbulo quedan a la altura de la baseline mayoritaria, coherente con
+que el preámbulo tiene el mismo patrón de pulsos en todas las aeronaves.
+
+#### Notebook solo con preámbulo (`notebooks/preamble_fingerprint.ipynb`)
+
+EDA completo, limpieza justificada, split por grupo, selección de modelo con
+validación agrupada y una única evaluación final en test:
+
+- Limpieza: 3 de 2.265 bursts eliminados (SNR estimado < 10 dB); 2.262
+  conservados, de los que 1.607 pertenecen a las 18 direcciones utilizables. No
+  se encontraron IQ no finitos, bursts sin energía, pares duplicados
+  `(dirección, timestamp)` ni etiquetas incoherentes; los mensajes repetidos se
+  conservaron como retransmisiones legítimas.
+- Split: 1.300 bursts de train / 307 de test, 34 grupos de train / 13 de test.
+- Selección con `GroupKFold(5)` sobre los grupos de entrenamiento y F1 macro:
+  k-NN `k=1..25` -> mejor `k=21` (CV 0,052); SVM sobre `C x gamma` -> mejor
+  `C=1`, `gamma=scale` (CV 0,069).
+- Test reservado (intacto durante la selección): k-NN 0,326 de accuracy / 0,051
+  de F1 macro; SVM 0,381 / 0,050; baseline mayoritaria 0,368. Solo con preámbulo
+  el F1 macro está en el nivel del azar: el patrón es idéntico por
+  especificación, así que el fingerprinting honesto necesita mejores features,
+  no solo un mejor clasificador.
+
+### Qué queda fuera de alcance a propósito
+
+- No se recibió `dataset.txt`; la lista de ficheros sale de
+  `SELECT filename FROM recordings`, así que no falta nada para el pipeline.
+- No se incluye una herramienta de ablación de features. El notebook documenta
+  la prueba de barajado; implementarla forma parte del análisis que pide la
+  presentación.
+- No se generaron ni commitearon figuras ni artefactos de modelo.
