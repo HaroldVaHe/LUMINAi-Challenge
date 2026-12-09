@@ -61,6 +61,11 @@ leakage, shown with a warning) and preamble-only features (the honest
 fingerprinting route, near chance). Streamlit is kept out of `requirements.txt`
 because the analysis pipeline does not need it.
 
+See [`app/README.md`](../app/README.md) for what the demo does, how to use it and
+three reproducible worked examples (ideal/leaky, average, bad) with real burst
+ids and expected numbers. A ready-to-use video script prompt with the full
+challenge context is in [`docs/video-prompt.md`](../docs/video-prompt.md).
+
 ### Layout
 
 | Path | Purpose | Why it exists |
@@ -238,6 +243,11 @@ alterna entre `magnitude` del burst completo (resultado alto, posible fuga de
 los bits de dirección, con aviso) y features solo de preámbulo (la vía honesta
 de fingerprinting, cercana al azar). Streamlit queda fuera de `requirements.txt`
 porque el pipeline de análisis no lo necesita.
+
+Ver [`app/README.md`](../app/README.md) para qué hace la demo, cómo usarla y tres
+ejemplos reproducibles (ideal/con fuga, promedio, malo) con ids de burst reales y
+números esperados. El prompt listo para crear el vídeo explicativo con todo el
+contexto del reto está en [`docs/video-prompt.md`](../docs/video-prompt.md).
 
 ### Estructura
 
