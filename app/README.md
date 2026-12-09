@@ -78,84 +78,141 @@ calcula las features; las siguientes usan caché.
 
 ## 4) Three worked examples / Tres ejemplos guiados
 
-All three use **Test fraction 0.3** and **Seed 0**. The burst ids are real test
-bursts from that split.
+All three use **Test fraction 0.3** and **Seed 0**; the controls are in the
+sidebar. The burst ids are real test bursts from that split. For each one the
+tables show **exactly what to set, what the model predicts and what the recorded
+(real) address is**.
 
-Los tres usan **Test fraction 0.3** y **Seed 0**. Los ids son bursts de test reales
-de ese split.
+Los tres usan **Test fraction 0.3** y **Seed 0** (barra lateral). Los ids son
+bursts de test reales de ese split. Para cada uno se indica **qué poner, qué
+predice el modelo y cuál es la dirección real grabada**.
 
 ### 🟢 Example 1 — "Ideal" (looks great, but it leaks) / "Ideal" (luce bien, pero hay fuga)
 
-| Setting | Value |
+**Sidebar / barra lateral**
+
+| Control | Exact value |
 |---|---|
-| Features | `Burst completo · magnitude` |
-| Model | `SVM RBF`, `C = 10` |
-| Burst | `#1412 · 3F54D2 · grupo 45` |
+| Features | `Burst completo · magnitude / Full burst` |
+| Model | `SVM RBF` |
+| C | `10.0` |
+| Test fraction | `0.3` |
+| Seed | `0` |
 
-What you should see / qué deberías ver:
+**Tab `🎯 Predicción` → `Burst de test`** (exact label / etiqueta exacta):
 
-- Metrics: **accuracy 0.912**, baseline 0.368, **macro F1 0.724**.
-- Prediction: `3F54D2`, recorded `3F54D2`, **✅ correct**, normalised score ≈ **0.70**.
-- A warning is visible: samples 64-160 can carry the ICAO address bits.
+`#1412 · 3F54D2 · grupo 45`
 
-Message for the presentation / mensaje para la presentación: this is the number
-that "looks like success", but it is not fingerprinting. The model can be reading
-the address from the data block. The honest comparison is the next example.
+Then press **🔮 Predecir este burst / Predict**.
 
-*Este es el número que "parece un éxito", pero no es fingerprinting: el modelo
-puede estar leyendo la dirección del bloque de datos. La comparación honesta es
-el siguiente ejemplo.*
+| Field on screen | Value |
+|---|---|
+| Predicción / Prediction | **`3F54D2`** |
+| Dirección real / Recorded | **`3F54D2`** |
+| ¿Correcto? / Correct? | **✅ Sí** |
+| Score (SVM) | **≈ 0.70** |
+| Mensaje / Message | `8D3F54D29924080C405015D8DD3F` |
+| Top 3 | `3F54D2` first; the other two classes follow with lower scores |
+
+**Tab `📊 Rendimiento`:** accuracy **0.912**, baseline **0.368**, macro F1
+**0.724**, plus the warning about samples 64–160.
+
+What to say / qué decir: this is the "ideal" number that looks like success, but
+it is not fingerprinting. The full burst includes samples 64–160, which can carry
+the ICAO address; the model may be reading the label. The honest comparison is
+Example 2.
+
+*Este es el número "ideal" que parece un éxito, pero no es fingerprinting. El
+burst completo incluye las muestras 64–160, que pueden contener la dirección
+ICAO; el modelo puede estar leyendo la etiqueta. La comparación honesta es el
+Ejemplo 2.*
 
 ### 🟡 Example 2 — "Average" (honest preamble, at baseline) / "Promedio" (preámbulo honesto, en la baseline)
 
-| Setting | Value |
+**Sidebar / barra lateral**
+
+| Control | Exact value |
 |---|---|
-| Features | `Solo preámbulo · magnitud + fase` |
-| Model | `SVM RBF`, `C = 10` |
-| Hit | `#1854 · 3EB7B5 · grupo 58` |
-| Miss | `#2313 · 3C6674 · grupo 65` |
+| Features | `Solo preámbulo · magnitud + fase / Preamble mag + phase` |
+| Model | `SVM RBF` |
+| C | `10.0` |
+| Test fraction | `0.3` |
+| Seed | `0` |
 
-What you should see / qué deberías ver:
+**A correct burst / un burst correcto:** select `#1854 · 3EB7B5 · grupo 58` and
+press **Predecir**.
 
-- Metrics: **accuracy 0.332**, baseline 0.368, **macro F1 0.059**.
-- Hit: `#1854` predicts `3EB7B5`, **✅ correct**, score ≈ **0.64**.
-- Miss: `#2313` predicts `3EB7B5` (recorded `3C6674`), **❌ wrong**, score ≈ **0.78**.
+| Field on screen | Value |
+|---|---|
+| Predicción / Prediction | **`3EB7B5`** |
+| Dirección real / Recorded | **`3EB7B5`** |
+| ¿Correcto? / Correct? | **✅ Sí** |
+| Score (SVM) | **≈ 0.64** |
+| Mensaje / Message | `8F3EB7B5E10488000000000EFDA9` |
 
-Message / mensaje: the honest preamble route is **at or slightly below the
-majority baseline**. The model can be confident and still wrong, so the score is
-not a calibrated probability. Beating this level would be the real result.
+**A wrong burst / un burst fallido:** select `#2313 · 3C6674 · grupo 65` and press
+**Predecir**.
+
+| Field on screen | Value |
+|---|---|
+| Predicción / Prediction | **`3EB7B5`** |
+| Dirección real / Recorded | **`3C6674`** |
+| ¿Correcto? / Correct? | **❌ No** |
+| Score (SVM) | **≈ 0.78** |
+| Mensaje / Message | `8D3C667458B1A7DC086B74CF192E` |
+
+**Tab `📊 Rendimiento`:** accuracy **0.332**, baseline **0.368**, macro F1
+**0.059**.
+
+What to say / qué decir: the honest preamble route is at or slightly below the
+majority baseline. The model can be confident (0.78) and still wrong; the SVM
+score is a normalised margin, not a calibrated probability. Beating this level
+would be the real result.
 
 *La vía honesta del preámbulo está en la baseline o por debajo. El modelo puede
-estar seguro y equivocarse: el score no es una probabilidad calibrada. Superar
-este nivel sería el resultado real.*
+estar seguro (0,78) y equivocarse; el score del SVM es un margen normalizado, no
+una probabilidad calibrada. Superar este nivel sería el resultado real.*
 
 ### 🔴 Example 3 — "Bad" (clearly below baseline) / "Malo" (claramente por debajo de la baseline)
 
-| Setting | Value |
+**Sidebar / barra lateral**
+
+| Control | Exact value |
 |---|---|
-| Features | `Solo preámbulo · fase` |
-| Model | `k-NN`, `k = 1` |
-| Burst | `#371 · 3D1FBB · grupo 14` |
+| Features | `Solo preámbulo · fase / Preamble phase` |
+| Model | `k-NN` |
+| k | `1` |
+| Test fraction | `0.3` |
+| Seed | `0` |
 
-What you should see / qué deberías ver:
+**Tab `🎯 Predicción` → `Burst de test`:** `#371 · 3D1FBB · grupo 14` and press
+**Predecir**.
 
-- Metrics: **accuracy 0.182**, baseline 0.368, **macro F1 0.076**.
-- Prediction: `4D03C0`, recorded `3D1FBB`, **❌ wrong**, confidence **100%**
-  (vote share 1/1).
+| Field on screen | Value |
+|---|---|
+| Predicción / Prediction | **`4D03C0`** |
+| Dirección real / Recorded | **`3D1FBB`** |
+| ¿Correcto? / Correct? | **❌ No** |
+| Confianza / Confidence (k-NN vote share) | **100%** (1/1) |
+| Mensaje / Message | `8E3D1FBB211441C5C79820E0496B` |
 
-Message / mensaje: `k = 1` gives "100% confidence" because it copies the single
-nearest neighbour. A high confidence with `k = 1` means nothing. Phase alone is
-not enough to identify the transmitter in this dataset.
+**Tab `📊 Rendimiento`:** accuracy **0.182**, baseline **0.368**, macro F1
+**0.076**.
 
-*Con `k = 1` la "confianza" es 100% porque copia el vecino más cercano. Una
-confianza alta con `k = 1` no significa nada. La fase sola no basta para
-identificar el transmisor en estos datos.*
+What to say / qué decir: with `k=1` the "100% confidence" only means the single
+nearest neighbour has that label; it says nothing about reliability. Phase alone
+is not enough on this dataset.
 
-| Example | Features | Model | Accuracy | Baseline | Macro F1 | Burst | Result |
+*Con `k=1` la "confianza" del 100% solo significa que el vecino más cercano tiene
+esa etiqueta; no dice nada sobre la fiabilidad. La fase sola no basta en este
+dataset.*
+
+| Example | Features | Model | Accuracy | Baseline | Macro F1 | Burst | Predicted / Real |
 |---|---|---|---|---|---|---|---|
-| 🟢 Ideal (leaky) | `magnitude` | SVM C=10 | 0.912 | 0.368 | 0.724 | `#1412` | ✅ 0.70 |
-| 🟡 Average | `preamble_mag,preamble_phase` | SVM C=10 | 0.332 | 0.368 | 0.059 | `#1854` / `#2313` | ✅ 0.64 / ❌ 0.78 |
-| 🔴 Bad | `preamble_phase` | k-NN k=1 | 0.182 | 0.368 | 0.076 | `#371` | ❌ 1.00 |
+| 🟢 Ideal (leaky) | `magnitude` | SVM C=10 | 0.912 | 0.368 | 0.724 | `#1412` | `3F54D2` / `3F54D2` ✅ |
+| 🟡 Average | `preamble_mag,preamble_phase` | SVM C=10 | 0.332 | 0.368 | 0.059 | `#1854` | `3EB7B5` / `3EB7B5` ✅ |
+| 🟡 Average (miss) | `preamble_mag,preamble_phase` | SVM C=10 | 0.332 | 0.368 | 0.059 | `#2313` | `3EB7B5` / `3C6674` ❌ |
+| 🔴 Bad | `preamble_phase` | k-NN k=1 | 0.182 | 0.368 | 0.076 | `#371` | `4D03C0` / `3D1FBB` ❌ |
 
 > The app does not clean low-SNR bursts (the notebook removes 3 with SNR < 10 dB),
 > so its preamble numbers can differ slightly from the notebook. Both tell the
@@ -184,3 +241,51 @@ identificar el transmisor en estos datos.*
   resultado honesto.*
 - **Never transmit on 1090 MHz.** The demo is receive-only. *Nunca transmitas en
   1090 MHz. La demo es solo de recepción.*
+
+---
+
+## 6) Final evaluation table / Tabla final de evaluación
+
+Canonical numbers from the notebook (cleaned split, **one** held-out evaluation).
+The baseline is exact: the majority class in the **training** set is `3EB7B5`
+(437 of 1,300 training bursts), so the rule predicts `3EB7B5` for every test
+burst; it scores 0.368 because 113 of the 307 test bursts are `3EB7B5`.
+
+| Model | Accuracy | Balanced accuracy | Macro F1 |
+|---|---|---|---|
+| Majority baseline (`3EB7B5`) | 0.368 | 0.056 | 0.030 |
+| k-NN, `k=21` | 0.326 | 0.067 | 0.051 |
+| RBF SVM, `C=1`, `gamma=scale` | 0.381 | 0.068 | 0.050 |
+
+The CLI table with the other feature sets (full burst, spectrum, preamble) is in
+[`src/README.md`](../src/README.md). Remember: full-burst accuracy (0.912) is
+leakage-prone, not fingerprinting.
+
+*La tabla de la CLI con el resto de features está en `src/README.md`. Recuerda: la
+accuracy del burst completo (0,912) tiene posible fuga, no es fingerprinting.*
+
+---
+
+## 7) Why k-NN and RBF SVM? / ¿Por qué k-NN y SVM RBF?
+
+Short version: they are the right references for a **small, 63-dimensional,
+18-class problem with non-linear structure**, and they test two complementary
+ideas. Full reasoning, including why not other models, is in
+[`src/README.md`](../src/README.md) (decision 8).
+
+- **k-NN** is non-parametric and local: it asks whether similar preambles are
+  actually close in feature space. One hyperparameter `k` makes tuning hard to
+  overfit, and neighbours are easy to explain in a presentation. *No
+  paramétrico y local: pregunta si preámbulos parecidos están cerca en el espacio
+  de features. Un solo hiperparámetro y vecinos fáciles de explicar.*
+- **RBF SVM** is a margin method: it handles non-linear boundaries with few
+  samples and regularises through `C`/`gamma`. It is a strong default when
+  samples are scarce relative to the feature dimension. *Método de margen:
+  maneja fronteras no lineales con pocas muestras y regulariza con `C`/`gamma`.*
+- **Why not others:** linear/logistic regression is too rigid for weak non-linear
+  patterns; random forest/boosting overfit at ~1,300 samples and need more
+  tuning; neural nets are data-hungry; Naive Bayes assumes independent samples
+  (they are correlated); clustering is unsupervised. *Lineal/logística es
+  demasiado rígida; random forest/boosting sobreajusta con ~1.300 muestras;
+  redes neuronales necesitan más datos; Naive Bayes asume independencia; el
+  clustering no predice etiquetas.*

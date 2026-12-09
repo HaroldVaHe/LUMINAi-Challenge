@@ -85,6 +85,21 @@ off clara. Música suave y discreta. Subtítulos opcionales.
    macro, baseline mayoritaria, intervalos por grupo, F1 por clase y matrices de
    confusión.
 
+### Por qué k-NN y SVM RBF (y no otro modelo)
+- **k-NN:** no paramétrico y local; comprueba si preámbulos parecidos están cerca
+  en el espacio de 63 features. Un solo hiperparámetro `k`, difícil de
+  sobreajustar por tuning, y los vecinos son fáciles de enseñar.
+- **SVM RBF:** método de margen; maneja fronteras no lineales con pocas muestras
+  y regulariza con `C`/`gamma`. Es una baseline fuerte cuando hay pocas muestras
+  frente a la dimensión.
+- **Por qué no otros:** regresión lineal/logística es demasiado rígida para
+  diferencias débiles y no lineales; random forest/boosting sobreajusta con ~1.300
+  muestras y 18 clases y pide más tuning; redes neuronales necesitan más datos;
+  Naive Bayes asume features independientes (las muestras IQ están
+  correlacionadas); clustering no es supervisado y no predice la etiqueta.
+- Se comparan **dos familias** con la misma CV agrupada, pero el test se evalúa
+  **una sola vez**.
+
 ### Resultados verificados (úsalos tal cual)
 - Baseline mayoritaria en test: **accuracy 0.368**, **F1 macro 0.030**.
 - k-NN `k=21`: **accuracy 0.326**, **F1 macro 0.051** (CV 0.052).

@@ -124,11 +124,36 @@ challenge context is in [`docs/video-prompt.md`](../docs/video-prompt.md).
    Feature blocks use different units (normalised magnitudes, decibels, radians
    per sample). Scaling avoids one block dominating the distance or the kernel.
 
-8. **k-NN and RBF SVM only for the analysis.**
-   Both are suggested by the worksheet, and scikit-learn is already in
-   `requirements.txt`, so no analysis dependency was added. `ipykernel` was
-   installed only as notebook tooling (a kernel for VS Code/Jupyter); it does
-   not change the pipeline or the results.
+8. **k-NN and RBF SVM are the right references for this dataset; here is why.**
+   Both are suggested by the worksheet, both live in scikit-learn (already in
+   `requirements.txt`), and they cover two different inductive biases:
+   - **k-NN** is non-parametric and local: it assumes that similar preambles
+     belong to the same transmitter, so it tests whether the raw feature space
+     contains usable clusters. One hyperparameter (`k`) makes it hard to overfit
+     by tuning, and the nearest neighbours are easy to show in a presentation.
+   - **RBF SVM** is a margin method: it handles non-linear boundaries in a
+     63-dimensional, small-sample problem, and its `C`/`gamma` regularisation
+     controls overfitting. It is a strong baseline when the number of samples is
+     small relative to the feature dimension.
+   Both are scaled first (item 7) and evaluated with the same grouped split.
+   **Why not other models.**
+   - **Linear/logistic regression:** the preamble differences are weak and
+     likely non-linear, so a linear boundary is too rigid; it would need manual
+     feature engineering to be competitive.
+   - **Random forest / gradient boosting:** powerful, but with about 1,300
+     training bursts and 18 classes they overfit quickly and need much more
+     tuning; they also make the "which samples are similar" story harder to
+     explain.
+   - **Neural networks:** data-hungry and high-variance at this sample size; no
+     evidence that they would beat a kernel method here.
+   - **Naive Bayes:** assumes independent features, but neighbouring IQ samples
+     are strongly correlated.
+   - **Clustering (k-means, etc.):** unsupervised, so it does not answer the
+     label-prediction question.
+   A future iteration can add a linear SVM or a small random forest as a
+   comparison, but only with the same grouped CV and the same leakage audit.
+   `ipykernel` was installed only as notebook tooling (a kernel for
+   VS Code/Jupyter); it does not change the pipeline or the results.
 
 9. **`results/` is tracked but generated arrays are not.**
    `.gitignore` already excludes `*.npy`, `*.npz`, `*.c64` and `*.sqlite3`; the
@@ -195,6 +220,19 @@ final test run:
   F1; SVM 0.381 / 0.050; majority baseline 0.368. Preamble-only is at chance in
   macro F1: the pulse pattern is identical by specification, so the honest
   fingerprinting problem needs better features, not just a better classifier.
+
+Final held-out test (notebook, cleaned split, **one** evaluation):
+
+| Model | Accuracy | Balanced accuracy | Macro F1 | Selection |
+|---|---|---|---|---|
+| Majority baseline (`3EB7B5`) | 0.368 | 0.056 | 0.030 | trivial rule, not selected |
+| k-NN, `k=21` | 0.326 | 0.067 | 0.051 | best k-NN by grouped CV (0.052) |
+| RBF SVM, `C=1`, `gamma=scale` | 0.381 | 0.068 | 0.050 | best SVM by grouped CV (0.069); final choice |
+
+**Exact baseline.** The majority class in the **training** set is `3EB7B5`
+(437 of 1,300 training bursts). The baseline predicts `3EB7B5` for every test
+burst without looking at the signal; it scores 0.368 because 113 of the 307 test
+bursts are `3EB7B5`. This rule is fitted on train only, like every other model.
 
 ### What is intentionally out of scope
 
@@ -311,11 +349,37 @@ contexto del reto está en [`docs/video-prompt.md`](../docs/video-prompt.md).
    decibelios, radianes por muestra). Escalar evita que un bloque domine la
    distancia o el kernel.
 
-8. **Solo k-NN y SVM RBF para el análisis.**
-   El enunciado sugiere ambos y scikit-learn ya está en `requirements.txt`, así
-   que no se añadió ninguna dependencia de análisis. `ipykernel` se instaló solo
-   como herramienta de notebook (kernel para VS Code/Jupyter); no cambia el
-   pipeline ni los resultados.
+8. **k-NN y SVM RBF son las referencias adecuadas para este dataset; por qué.**
+   El enunciado sugiere ambos, los dos están en scikit-learn (ya en
+   `requirements.txt`) y cubren dos sesgos inductivos distintos:
+   - **k-NN** no es paramétrico y es local: asume que preámbulos parecidos
+     pertenecen al mismo transmisor, así que comprueba si el espacio de features
+     contiene grupos utilizables. Un solo hiperparámetro (`k`) hace difícil
+     sobreajustar por tuning, y los vecinos más cercanos son fáciles de enseñar
+     en una presentación.
+   - **SVM RBF** es un método de margen: maneja fronteras no lineales en un
+     problema de 63 dimensiones con pocas muestras, y su regularización
+     `C`/`gamma` controla el sobreajuste. Es una baseline fuerte cuando el número
+     de muestras es pequeño frente a la dimensión.
+   Ambos se escalan antes (punto 7) y se evalúan con el mismo split por grupo.
+   **Por qué no otros modelos.**
+   - **Regresión lineal/logística:** las diferencias de preámbulo son débiles y
+     probablemente no lineales, así que una frontera lineal es demasiado rígida;
+     necesitaría ingeniería manual de features para ser competitiva.
+   - **Random forest / gradient boosting:** potentes, pero con ~1.300 bursts de
+     train y 18 clases sobreajustan rápido y piden mucho más tuning; además
+     hacen más difícil explicar "qué muestras son parecidas".
+   - **Redes neuronales:** necesitan muchos datos y tienen alta varianza con este
+     tamaño; no hay evidencia de que superen a un método de kernel aquí.
+   - **Naive Bayes:** asume features independientes, pero muestras IQ vecinas
+     están fuertemente correlacionadas.
+   - **Clustering (k-means, etc.):** no supervisado, así que no responde a la
+     pregunta de predecir la etiqueta.
+   Una iteración futura puede añadir una SVM lineal o un random forest pequeño
+   como comparación, pero solo con la misma CV agrupada y la misma auditoría de
+   fuga.
+   `ipykernel` se instaló solo como herramienta de notebook (kernel para
+   VS Code/Jupyter); no cambia el pipeline ni los resultados.
 
 9. **`results/` se versiona, pero los arrays generados no.**
    `.gitignore` ya excluye `*.npy`, `*.npz`, `*.c64` y `*.sqlite3`; la carpeta
@@ -386,6 +450,20 @@ validación agrupada y una única evaluación final en test:
   el F1 macro está en el nivel del azar: el patrón es idéntico por
   especificación, así que el fingerprinting honesto necesita mejores features,
   no solo un mejor clasificador.
+
+Test final reservado (notebook, split limpio, **una** evaluación):
+
+| Modelo | Accuracy | Balanced accuracy | F1 macro | Selección |
+|---|---|---|---|---|
+| Baseline mayoritaria (`3EB7B5`) | 0,368 | 0,056 | 0,030 | regla trivial, no se selecciona |
+| k-NN, `k=21` | 0,326 | 0,067 | 0,051 | mejor k-NN por CV agrupada (0,052) |
+| SVM RBF, `C=1`, `gamma=scale` | 0,381 | 0,068 | 0,050 | mejor SVM por CV agrupada (0,069); elección final |
+
+**Baseline exacta.** La clase mayoritaria del conjunto de **entrenamiento** es
+`3EB7B5` (437 de 1.300 bursts de train). La baseline predice `3EB7B5` para todos
+los bursts de test sin mirar la señal; acierta 0,368 porque 113 de los 307 bursts
+de test son `3EB7B5`. Esta regla se ajusta solo con train, igual que el resto de
+modelos.
 
 ### Qué queda fuera de alcance a propósito
 
