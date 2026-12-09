@@ -162,13 +162,16 @@ Group-disjoint split and evaluation on all 18 usable addresses:
 |---|---|---|---|---|
 | `magnitude` (480 samples) | k-NN, k=3 | 0.857 | 0.368 | 0.562 |
 | `magnitude` (480 samples) | RBF SVM | 0.912 | 0.368 | 0.724 |
-| `spectrum` (512 bins) | k-NN, k=1 | 0.765 | 0.156 | 0.478 |
-| `preamble_mag` (32 samples) | k-NN, k=1 | 0.160 | 0.156 | 0.049 |
-| `preamble_phase` (31 values) | k-NN, k=1 | 0.134 | 0.156 | 0.054 |
+| `spectrum` (512 bins) | k-NN, k=1 | 0.811 | 0.368 | 0.507 |
+| `preamble_mag` (32 samples) | k-NN, k=1 | 0.205 | 0.368 | 0.051 |
+| `preamble_phase` (31 values) | k-NN, k=1 | 0.182 | 0.368 | 0.076 |
 
 Split: 1,303 train bursts / 307 test bursts, 13 test groups. The preamble-only
-numbers sit at the majority baseline, which is consistent with the preamble
-having the same pulse pattern for every aircraft.
+accuracy sits below the majority baseline, which is consistent with the preamble
+having the same pulse pattern for every aircraft. The full-burst rows are high
+because samples 64-160 can carry the ICAO address (leakage); do not read them as
+fingerprinting. `preamble_mag` is peak-normalised by the **preamble** peak, not
+the whole-burst peak, so the data block cannot scale the feature.
 
 #### Preamble-only notebook (`notebooks/preamble_fingerprint.ipynb`)
 
@@ -342,13 +345,17 @@ Split disjunto por grupo y evaluación con las 18 direcciones utilizables:
 |---|---|---|---|---|
 | `magnitude` (480 muestras) | k-NN, k=3 | 0,857 | 0,368 | 0,562 |
 | `magnitude` (480 muestras) | SVM RBF | 0,912 | 0,368 | 0,724 |
-| `spectrum` (512 bins) | k-NN, k=1 | 0,765 | 0,156 | 0,478 |
-| `preamble_mag` (32 muestras) | k-NN, k=1 | 0,160 | 0,156 | 0,049 |
-| `preamble_phase` (31 valores) | k-NN, k=1 | 0,134 | 0,156 | 0,054 |
+| `spectrum` (512 bins) | k-NN, k=1 | 0,811 | 0,368 | 0,507 |
+| `preamble_mag` (32 muestras) | k-NN, k=1 | 0,205 | 0,368 | 0,051 |
+| `preamble_phase` (31 valores) | k-NN, k=1 | 0,182 | 0,368 | 0,076 |
 
-Split: 1.303 bursts de train / 307 de test, 13 grupos de test. Los resultados
-solo con preámbulo quedan a la altura de la baseline mayoritaria, coherente con
-que el preámbulo tiene el mismo patrón de pulsos en todas las aeronaves.
+Split: 1.303 bursts de train / 307 de test, 13 grupos de test. La accuracy solo
+con preámbulo queda por debajo de la baseline mayoritaria, coherente con que el
+preámbulo tiene el mismo patrón de pulsos en todas las aeronaves. Las filas de
+burst completo son altas porque las muestras 64-160 pueden contener la dirección
+ICAO (fuga); no deben leerse como fingerprinting. `preamble_mag` se normaliza
+con el pico del **preámbulo**, no con el del burst completo, para que el bloque
+de datos no pueda escalar la feature.
 
 #### Notebook solo con preámbulo (`notebooks/preamble_fingerprint.ipynb`)
 

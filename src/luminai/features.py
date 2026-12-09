@@ -25,8 +25,15 @@ def magnitude_trace(burst: np.ndarray) -> np.ndarray:
 
 
 def preamble_magnitude(burst: np.ndarray) -> np.ndarray:
-    """Peak-normalised magnitude of the 8 us preamble (32 samples)."""
-    return magnitude_trace(burst)[:PREAMBLE_SAMPLES]
+    """Peak-normalised magnitude of the 8 us preamble (32 samples).
+
+    The peak is taken from the preamble itself, not from the whole burst.
+    Normalising by the whole-burst peak would let the data block (which
+    carries the ICAO address bits) change the scale of a supposedly
+    preamble-only feature, which is a subtle form of leakage.
+    """
+    preamble = np.abs(burst[:PREAMBLE_SAMPLES])
+    return _normalize_peak(preamble).astype(np.float32)
 
 
 def power_spectrum(burst: np.ndarray, nfft: int = 512) -> np.ndarray:

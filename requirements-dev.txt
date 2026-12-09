@@ -1,3 +1,4 @@
 # Notebook tooling only. The analysis pipeline needs just requirements.txt.
 # Solo herramientas de notebook. El pipeline de análisis solo necesita requirements.txt.
 ipykernel
+nbconvert
