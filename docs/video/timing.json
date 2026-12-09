@@ -1,0 +1,151 @@
+{
+  "total_seconds": 374.646,
+  "lead_in": 0.7,
+  "gap": 0.3,
+  "sections": [
+    {
+      "id": "1.1",
+      "scene": "intro",
+      "visual": "generated/01_title.png",
+      "start": 0.7,
+      "speech_end": 29.01,
+      "end": 29.31,
+      "duration": 28.310068027210885
+    },
+    {
+      "id": "2.1",
+      "scene": "definition",
+      "visual": "generated/02_burst_anatomy.png",
+      "start": 29.31,
+      "speech_end": 53.861,
+      "end": 54.161,
+      "duration": 24.551292517006804
+    },
+    {
+      "id": "2.2",
+      "scene": "definition",
+      "visual": "generated/03_label.png",
+      "start": 54.161,
+      "speech_end": 64.005,
+      "end": 64.305,
+      "duration": 9.843356009070295
+    },
+    {
+      "id": "2.3",
+      "scene": "definition",
+      "visual": "generated/04_groups.png",
+      "start": 64.305,
+      "speech_end": 75.031,
+      "end": 75.331,
+      "duration": 10.726666666666667
+    },
+    {
+      "id": "3.1",
+      "scene": "data",
+      "visual": "figures/fig_01_cell05.png",
+      "start": 75.331,
+      "speech_end": 105.281,
+      "end": 105.581,
+      "duration": 29.949931972789116
+    },
+    {
+      "id": "3.2",
+      "scene": "data",
+      "visual": "figures/fig_02_cell07.png",
+      "start": 105.581,
+      "speech_end": 122.867,
+      "end": 123.167,
+      "duration": 17.2853514739229
+    },
+    {
+      "id": "4.1",
+      "scene": "solution",
+      "visual": "generated/05_pipeline.png",
+      "start": 123.167,
+      "speech_end": 137.26,
+      "end": 137.56,
+      "duration": 14.093560090702947
+    },
+    {
+      "id": "4.2",
+      "scene": "solution",
+      "visual": "generated/06_features.png",
+      "start": 137.56,
+      "speech_end": 151.803,
+      "end": 152.103,
+      "duration": 14.242585034013606
+    },
+    {
+      "id": "4.3",
+      "scene": "solution",
+      "visual": "generated/07_selection.png",
+      "start": 152.103,
+      "speech_end": 195.832,
+      "end": 196.132,
+      "duration": 43.72907029478458
+    },
+    {
+      "id": "4.4",
+      "scene": "solution",
+      "visual": "generated/07_selection.png",
+      "start": 196.132,
+      "speech_end": 221.633,
+      "end": 221.933,
+      "duration": 25.50140589569161
+    },
+    {
+      "id": "5.1",
+      "scene": "results",
+      "visual": "generated/08_results.png",
+      "start": 221.933,
+      "speech_end": 244.953,
+      "end": 245.253,
+      "duration": 23.019727891156464
+    },
+    {
+      "id": "5.2",
+      "scene": "results",
+      "visual": "generated/09_overfit.png",
+      "start": 245.253,
+      "speech_end": 272.477,
+      "end": 272.777,
+      "duration": 27.223492063492063
+    },
+    {
+      "id": "5.3",
+      "scene": "results",
+      "visual": "generated/10_leakage.png",
+      "start": 272.777,
+      "speech_end": 299.137,
+      "end": 299.437,
+      "duration": 26.360544217687075
+    },
+    {
+      "id": "5.4",
+      "scene": "results",
+      "visual": "generated/11_demo.png",
+      "start": 299.437,
+      "speech_end": 325.313,
+      "end": 325.613,
+      "duration": 25.87578231292517
+    },
+    {
+      "id": "6.1",
+      "scene": "conclusion",
+      "visual": "generated/12_conclusion.png",
+      "start": 325.613,
+      "speech_end": 361.26,
+      "end": 361.56,
+      "duration": 35.64757369614512
+    },
+    {
+      "id": "7.1",
+      "scene": "outro",
+      "visual": "generated/13_outro.png",
+      "start": 361.56,
+      "speech_end": 373.446,
+      "end": 374.646,
+      "duration": 11.885759637188208
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "version": "1.0",
+  "title": "Can a radio fingerprint an aircraft?",
+  "total_duration_seconds": 374.646,
+  "voice_performance": {
+    "performance_intent": "Measured technical narration: explain, do not sell. Emphasise numbers and the honesty rule.",
+    "pacing_profile": "technical",
+    "energy_curve": "Curious hook, steady build through the method, firm delivery on leakage and conclusion.",
+    "pause_policy": "Short sentence pauses; a longer pause before the leakage reveal and before the final answer.",
+    "sample_section_id": "5.3",
+    "provider_notes": {
+      "piper_tts": "en_US-ryan-high, length-scale 0.975, sentence-silence 0.15 s."
+    }
+  },
+  "sections": [
+    {
+      "id": "1.1",
+      "label": "Introduction",
+      "text": "Can a radio receiver tell which aircraft sent a message — without reading the message itself? That is the LUMINAi challenge. We have real IQ recordings of ADS-B signals, captured on the ground. Each detection is a short burst of radio, and our job is to predict the aircraft's identity from that burst. One rule comes before everything else: this is receive-only. We never transmit on 1090 MHz. The question is simple to state, and much harder to answer: is the preamble enough to fingerprint the transmitter?",
+      "start_seconds": 0.7,
+      "end_seconds": 29.01,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "2.1",
+      "label": "Problem definition",
+      "text": "Let's define the terms. ADS-B is the tracking system aircraft use to broadcast their position, altitude and identity. The signal arrives as a burst: 480 complex samples, about 120 µs, at 4 samples per microsecond. The first 32 samples are the preamble: four pulses used for timing and detection. The remaining 448 samples carry the data block: a 112-bit message.",
+      "start_seconds": 29.31,
+      "end_seconds": 53.861,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "2.2",
+      "label": "Problem definition",
+      "text": "The label we predict is the 24-bit ICAO address, six hexadecimal digits. It is not the aircraft model. A Boeing or an Airbus is not present in these data.",
+      "start_seconds": 54.161,
+      "end_seconds": 64.005,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "2.3",
+      "label": "Problem definition",
+      "text": "Finally, a capture group is a set of recordings that overlap in time, from the same receiver session. Bursts from one group are not independent, so the test split must keep whole groups separate.",
+      "start_seconds": 64.305,
+      "end_seconds": 75.031,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "3.1",
+      "label": "Dataset and EDA",
+      "text": "The dataset contains 140 recordings and 3,005 detections. 2,265 are DF17 frames, with 40 distinct ICAO addresses. They form 75 capture groups, about 4.184 seconds of signal in total. Only 18 addresses appear in two or more groups, so only those can be evaluated with a group-disjoint split. The classes are heavily imbalanced: address 3EB7B5 dominates, while several classes have a single group.",
+      "start_seconds": 75.331,
+      "end_seconds": 105.281,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "3.2",
+      "label": "Dataset and EDA",
+      "text": "We removed 3 bursts out of 2,265 for estimated SNR below 10 dB. Repeated messages stay: they are legitimate retransmissions. The audit found zero group overlap, zero duplicate address-timestamp pairs, and zero identical waveforms across train and test.",
+      "start_seconds": 105.581,
+      "end_seconds": 122.867,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "4.1",
+      "label": "Solution and model selection",
+      "text": "Here is the pipeline. Load the IQ recordings, detect the bursts, keep DF17 frames, build preamble features, split by capture group, select hyperparameters with grouped cross-validation, and run the test set exactly once.",
+      "start_seconds": 123.167,
+      "end_seconds": 137.26,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "4.2",
+      "label": "Solution and model selection",
+      "text": "Features come from the preamble only: 32 magnitudes, normalised by the preamble peak, plus 31 phase increments. 63 features, and no data block. Why the preamble peak? So the amplitude of the data block cannot leak into the feature.",
+      "start_seconds": 137.56,
+      "end_seconds": 151.803,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "4.3",
+      "label": "Solution and model selection",
+      "text": "The split is disjoint by capture group: 1,300 bursts for training, 307 for testing, 34 groups against 13. Every usable address appears on both sides. Hyperparameters are chosen with grouped 5-fold cross-validation on the training set only, scoring macro F1. For k-nearest neighbours we sweep k from 1 to 25; the elbow picks k = 21, with cross-validation F1 of 0.052. For an RBF support vector machine we search C and gamma; the best is C = 1 with gamma = scale, cross-validation F1 of 0.069. We compare two model families, but the test set is touched once. Choosing by test score would be cheating.",
+      "start_seconds": 152.103,
+      "end_seconds": 195.832,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "4.4",
+      "label": "Solution and model selection",
+      "text": "Why these two? k-NN is local and non-parametric: it asks whether similar preambles are actually close. The RBF SVM handles non-linear boundaries with few samples and regularises through C and gamma. A linear model would be too rigid for differences this weak. Random forests and boosting overfit at this sample size. Neural networks need far more data. Naive Bayes assumes independent features, but neighbouring IQ samples are strongly correlated.",
+      "start_seconds": 196.132,
+      "end_seconds": 221.633,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "5.1",
+      "label": "Results and leakage",
+      "text": "Now the held-out test, evaluated once. The majority baseline predicts the dominant training class, 3EB7B5, for every burst. It reaches accuracy 0.368 and macro F1 0.030. k-NN reaches 0.326 and 0.051. The SVM reaches 0.381 and 0.050.",
+      "start_seconds": 221.933,
+      "end_seconds": 244.953,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "5.2",
+      "label": "Results and leakage",
+      "text": "The grouped bootstrap intervals at 95% overlap: baseline 0 to 0.743, k-NN 0 to 0.548, SVM 0 to 0.678. With 13 test groups, there is no conclusive difference. The overfitting gap agrees: k-NN falls from 0.391 training accuracy to 0.165 validation; the SVM from 0.581 to 0.234.",
+      "start_seconds": 245.253,
+      "end_seconds": 272.477,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "5.3",
+      "label": "Results and leakage",
+      "text": "And now the trap. With the full burst, including the data block, SVM accuracy jumps to 0.912 and macro F1 to 0.724. That looks like success. It is not fingerprinting. Samples 64 to 160 can carry the 24-bit address, so the model can read the label. The proof: zeroing all 448 data samples leaves the preamble features unchanged — difference zero. The preamble never contains the address.",
+      "start_seconds": 272.777,
+      "end_seconds": 299.137,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "5.4",
+      "label": "Results and leakage",
+      "text": "The Streamlit demo shows three regimes. Ideal, with leakage: 0.912 accuracy, burst #1412 predicted correctly. Average, honest preamble: 0.332, burst #1854 correct, burst #2313 confidently wrong. Bad, phase only with k = 1: 0.182, 100% vote share, and still wrong.",
+      "start_seconds": 299.437,
+      "end_seconds": 325.313,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "6.1",
+      "label": "Honest conclusion",
+      "text": "So what is the answer? With these features, the preamble alone does not identify the transmitter. Performance sits at the majority baseline, and the confidence intervals overlap. That is not a bug. The preamble is identical by specification, and transmitter differences are weak against noise and channel effects. Grouped cross-validation is also pessimistic: some classes have only one group. A low, well-audited result is more valuable than a high, contaminated one. Next iteration: spectral features, energy per pulse, relative phase, correlation with the ideal preamble, and the same leakage audit before any accuracy claim.",
+      "start_seconds": 325.613,
+      "end_seconds": 361.26,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    },
+    {
+      "id": "7.1",
+      "label": "Reproducibility and safety",
+      "text": "Everything is reproducible: the notebook, the Streamlit app and the bilingual documentation are in the repository. Thank you for watching. And remember: receive only. Never transmit on 1090 MHz.",
+      "start_seconds": 361.56,
+      "end_seconds": 373.446,
+      "speaker_directions": "Clear technical delivery; emphasise the numbers and the words 'not fingerprinting'.",
+      "delivery_cues": {
+        "pace": "measured",
+        "energy": "technical",
+        "emphasis_words": [
+          "honest",
+          "leakage",
+          "baseline"
+        ],
+        "delivery_note": "Keep a short pause after each result pair."
+      }
+    }
+  ],
+  "metadata": {
+    "language": "en",
+    "subtitles": "subtitles_en.srt",
+    "word_count": 921
+  }
+}

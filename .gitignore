@@ -9,6 +9,10 @@ iq_recordings/*
 *.npy
 *.npz
 
+# Video build products: regenerate from docs/video/script_en.json + assets.
+docs/video/assets/audio/*.wav
+docs/video/renders/
+
 # Python
 .venv/
 __pycache__/

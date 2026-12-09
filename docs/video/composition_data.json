@@ -1,0 +1,157 @@
+{
+  "renderer_family": "explainer-data",
+  "themeConfig": {
+    "primaryColor": "#22D3EE",
+    "accentColor": "#F59E0B",
+    "backgroundColor": "#0F172A",
+    "surfaceColor": "#1E293B",
+    "textColor": "#F8FAFC",
+    "mutedTextColor": "#94A3B8",
+    "headingFont": "DejaVu Sans",
+    "bodyFont": "DejaVu Sans",
+    "monoFont": "DejaVu Sans Mono",
+    "chartColors": [
+      "#22D3EE",
+      "#F59E0B",
+      "#10B981",
+      "#7C3AED",
+      "#EF4444",
+      "#3B82F6"
+    ],
+    "springConfig": {
+      "damping": 20,
+      "stiffness": 120,
+      "mass": 1
+    },
+    "transitionDuration": 0.3,
+    "captionHighlightColor": "#22D3EE",
+    "captionBackgroundColor": "rgba(15, 23, 42, 0.75)"
+  },
+  "cuts": [
+    {
+      "id": "cut_1_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\01_title.png",
+      "in_seconds": 0.0,
+      "out_seconds": 29.31,
+      "animation": "static"
+    },
+    {
+      "id": "cut_2_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\02_burst_anatomy.png",
+      "in_seconds": 29.31,
+      "out_seconds": 54.161,
+      "animation": "static"
+    },
+    {
+      "id": "cut_2_2",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\03_label.png",
+      "in_seconds": 54.161,
+      "out_seconds": 64.305,
+      "animation": "static"
+    },
+    {
+      "id": "cut_2_3",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\04_groups.png",
+      "in_seconds": 64.305,
+      "out_seconds": 75.331,
+      "animation": "static"
+    },
+    {
+      "id": "cut_3_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\figures\\fig_01_cell05.png",
+      "in_seconds": 75.331,
+      "out_seconds": 105.581,
+      "animation": "static"
+    },
+    {
+      "id": "cut_3_2",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\figures\\fig_02_cell07.png",
+      "in_seconds": 105.581,
+      "out_seconds": 123.167,
+      "animation": "static"
+    },
+    {
+      "id": "cut_4_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\05_pipeline.png",
+      "in_seconds": 123.167,
+      "out_seconds": 137.56,
+      "animation": "static"
+    },
+    {
+      "id": "cut_4_2",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\06_features.png",
+      "in_seconds": 137.56,
+      "out_seconds": 152.103,
+      "animation": "static"
+    },
+    {
+      "id": "cut_4_3",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\07_selection.png",
+      "in_seconds": 152.103,
+      "out_seconds": 196.132,
+      "animation": "static"
+    },
+    {
+      "id": "cut_4_4",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\07_selection.png",
+      "in_seconds": 196.132,
+      "out_seconds": 221.933,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\08_results.png",
+      "in_seconds": 221.933,
+      "out_seconds": 245.253,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_2",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\09_overfit.png",
+      "in_seconds": 245.253,
+      "out_seconds": 272.777,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_3",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\10_leakage.png",
+      "in_seconds": 272.777,
+      "out_seconds": 299.437,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_4",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\11_demo.png",
+      "in_seconds": 299.437,
+      "out_seconds": 325.613,
+      "animation": "static"
+    },
+    {
+      "id": "cut_6_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\12_conclusion.png",
+      "in_seconds": 325.613,
+      "out_seconds": 361.56,
+      "animation": "static"
+    },
+    {
+      "id": "cut_7_1",
+      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\13_outro.png",
+      "in_seconds": 361.56,
+      "out_seconds": 374.646,
+      "animation": "static"
+    }
+  ],
+  "overlays": [],
+  "captions": [],
+  "audio": {
+    "narration": {
+      "src": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\audio\\narration.wav",
+      "volume": 1.0
+    }
+  },
+  "tailPaddingSeconds": 0.0,
+  "metadata": {
+    "playbook": "minimalist-diagram",
+    "video": "luminai-adsb-explainer"
+  }
+}

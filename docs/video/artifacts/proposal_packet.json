@@ -1,0 +1,186 @@
+{
+  "version": "1.0",
+  "concept_options": [
+    {
+      "id": "c1",
+      "title": "Honest preamble fingerprint",
+      "hook": "Can a radio tell which aircraft sent a message, without reading the message?",
+      "narrative_structure": "data_narrative",
+      "visual_approach": "Real notebook figures, purpose-built diagrams and a dark technical theme; static slides with narration so every number stays legible.",
+      "target_duration_seconds": 375,
+      "why_this_works": "It answers the actual challenge with a group-disjoint test, a majority baseline and a leakage audit, and it shows why a low score is informative."
+    },
+    {
+      "id": "c2",
+      "title": "The 0.912 success story",
+      "hook": "A model that identifies aircraft with 91 percent accuracy.",
+      "narrative_structure": "myth_busting",
+      "visual_approach": "Full-burst spectrograms and a confusion matrix that looks almost perfect.",
+      "target_duration_seconds": 375,
+      "why_this_works": "It would be visually impressive but dishonest: the data block can carry the 24-bit ICAO address, so the score is leakage, not fingerprinting."
+    },
+    {
+      "id": "c3",
+      "title": "Model zoo bake-off",
+      "hook": "Ten classifiers enter, one leaves.",
+      "narrative_structure": "comparison",
+      "visual_approach": "Leaderboard bars for logistic regression, random forests, boosting and neural networks.",
+      "target_duration_seconds": 375,
+      "why_this_works": "It spends the time on models the brief does not require, with ~1,300 training bursts and 18 classes, instead of on the leakage and split questions that decide whether the result is valid."
+    }
+  ],
+  "selected_concept": {
+    "concept_id": "c1",
+    "rationale": "The brief asks for an honest, reproducible answer, not a high score. It also needs to explain the leakage trap, the baseline and the group-disjoint evaluation."
+  },
+  "production_plan": {
+    "pipeline": "animated-explainer",
+    "render_runtime": "remotion",
+    "renderer_family": "explainer-data",
+    "stages": [
+      {
+        "stage": "research",
+        "tools": [],
+        "approach": "Use the verified LUMINAi README, notebook outputs and the bilingual video prompt; no invented figures."
+      },
+      {
+        "stage": "proposal",
+        "tools": [],
+        "approach": "Compare an honest data explainer against a leakage-led success story and a model zoo; select the honest route."
+      },
+      {
+        "stage": "script",
+        "tools": [],
+        "approach": "Write a 6:14 English narration in 16 short sections, one idea per visual, with exact verified numbers."
+      },
+      {
+        "stage": "scene_plan",
+        "tools": [],
+        "approach": "Map each narration section to a notebook figure or a purpose-built diagram; static framing to keep text legible."
+      },
+      {
+        "stage": "assets",
+        "tools": [
+          {
+            "tool_name": "piper_tts",
+            "role": "offline English narration",
+            "available": true
+          },
+          {
+            "tool_name": "matplotlib",
+            "role": "title cards, burst anatomy, leakage and results charts",
+            "available": true
+          },
+          {
+            "tool_name": "notebook_figure_export",
+            "role": "14 executed EDA and evaluation figures",
+            "available": true
+          }
+        ],
+        "approach": "Piper en_US-ryan-high for narration; matplotlib at 1920x1080 for diagrams; PNG export from the executed notebook for EDA figures."
+      },
+      {
+        "stage": "edit",
+        "tools": [
+          {
+            "tool_name": "custom_srt_builder",
+            "role": "English subtitles aligned to narration clips",
+            "available": true
+          }
+        ],
+        "approach": "16 image cuts on narration boundaries, 0.3 s gaps, burned English SRT."
+      },
+      {
+        "stage": "compose",
+        "tools": [
+          {
+            "tool_name": "video_compose",
+            "role": "Remotion Explainer render",
+            "available": true
+          },
+          {
+            "tool_name": "ffmpeg",
+            "role": "subtitle burn and encode",
+            "available": true
+          }
+        ],
+        "approach": "Remotion Explainer composition with a custom dark theme, then FFmpeg subtitle burn and H.264/AAC delivery."
+      },
+      {
+        "stage": "publish",
+        "tools": [],
+        "approach": "Export the final MP4, SRT, script and composition props next to the repository documentation."
+      }
+    ],
+    "delivery_promise": {
+      "promise_type": "data_explainer",
+      "motion_required": false,
+      "source_required": false,
+      "tone_mode": "educational",
+      "quality_floor": "presentable",
+      "approved_fallback": "still_led"
+    },
+    "quality_tradeoffs": [
+      {
+        "tradeoff": "Static slides instead of AI-generated footage",
+        "recommendation": "Keep the slides: the video is about exact figures, and generated footage would add no evidence."
+      },
+      {
+        "tradeoff": "Offline Piper voice instead of a premium cloud voice",
+        "recommendation": "Use Piper: zero cost, reproducible and clear enough for a technical audience."
+      },
+      {
+        "tradeoff": "No background music",
+        "recommendation": "Keep narration clean; the brief allows discreet music but never requires it."
+      }
+    ],
+    "alternative_paths": [
+      {
+        "description": "Free local path: Piper + matplotlib + Remotion + FFmpeg",
+        "total_cost_usd": 0.0,
+        "quality_level": "free"
+      },
+      {
+        "description": "Premium voice path: ElevenLabs or Google TTS",
+        "total_cost_usd": 1.2,
+        "quality_level": "premium"
+      }
+    ]
+  },
+  "cost_estimate": {
+    "total_estimated_usd": 0.0,
+    "line_items": [
+      {
+        "tool": "piper_tts",
+        "operation": "16 narration clips, English",
+        "estimated_usd": 0.0
+      },
+      {
+        "tool": "matplotlib",
+        "operation": "13 diagram slides at 1920x1080",
+        "estimated_usd": 0.0
+      },
+      {
+        "tool": "video_compose",
+        "operation": "Remotion render, 6:15 at 1080p30",
+        "estimated_usd": 0.0
+      },
+      {
+        "tool": "ffmpeg",
+        "operation": "subtitle burn and encode",
+        "estimated_usd": 0.0
+      }
+    ],
+    "budget_verdict": "within_budget"
+  },
+  "approval": {
+    "status": "approved",
+    "approved_budget_usd": 0.0,
+    "user_notes": "User asked to install OpenMontage and produce the video in English with subtitles from docs/video-prompt.md."
+  },
+  "metadata": {
+    "source_prompt": "docs/video-prompt.md",
+    "language": "en",
+    "subtitles": "en"
+  }
+}
