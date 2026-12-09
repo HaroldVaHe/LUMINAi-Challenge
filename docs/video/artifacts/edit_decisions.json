@@ -5,7 +5,7 @@
       "id": "c_1_1",
       "source": "a_1_1",
       "in_seconds": 0.0,
-      "out_seconds": 29.31,
+      "out_seconds": 33.548,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -18,8 +18,8 @@
     {
       "id": "c_2_1",
       "source": "a_2_1",
-      "in_seconds": 29.31,
-      "out_seconds": 54.161,
+      "in_seconds": 33.548,
+      "out_seconds": 61.692,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -32,8 +32,8 @@
     {
       "id": "c_2_2",
       "source": "a_2_2",
-      "in_seconds": 54.161,
-      "out_seconds": 64.305,
+      "in_seconds": 61.692,
+      "out_seconds": 73.296,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -46,8 +46,8 @@
     {
       "id": "c_2_3",
       "source": "a_2_3",
-      "in_seconds": 64.305,
-      "out_seconds": 75.331,
+      "in_seconds": 73.296,
+      "out_seconds": 85.294,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -60,8 +60,8 @@
     {
       "id": "c_3_1",
       "source": "a_3_1",
-      "in_seconds": 75.331,
-      "out_seconds": 105.581,
+      "in_seconds": 85.294,
+      "out_seconds": 119.414,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -74,8 +74,8 @@
     {
       "id": "c_3_2",
       "source": "a_3_2",
-      "in_seconds": 105.581,
-      "out_seconds": 123.167,
+      "in_seconds": 119.414,
+      "out_seconds": 138.674,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -88,8 +88,8 @@
     {
       "id": "c_4_1",
       "source": "a_4_1",
-      "in_seconds": 123.167,
-      "out_seconds": 137.56,
+      "in_seconds": 138.674,
+      "out_seconds": 156.1,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -102,8 +102,8 @@
     {
       "id": "c_4_2",
       "source": "a_4_2",
-      "in_seconds": 137.56,
-      "out_seconds": 152.103,
+      "in_seconds": 156.1,
+      "out_seconds": 172.768,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -116,8 +116,8 @@
     {
       "id": "c_4_3",
       "source": "a_4_3",
-      "in_seconds": 152.103,
-      "out_seconds": 196.132,
+      "in_seconds": 172.768,
+      "out_seconds": 218.388,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -129,9 +129,9 @@
     },
     {
       "id": "c_4_4",
-      "source": "a_4_4",
-      "in_seconds": 196.132,
-      "out_seconds": 221.933,
+      "source": "a_4_3",
+      "in_seconds": 218.388,
+      "out_seconds": 249.896,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -144,8 +144,8 @@
     {
       "id": "c_5_1",
       "source": "a_5_1",
-      "in_seconds": 221.933,
-      "out_seconds": 245.253,
+      "in_seconds": 249.896,
+      "out_seconds": 277.32,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -158,8 +158,8 @@
     {
       "id": "c_5_2",
       "source": "a_5_2",
-      "in_seconds": 245.253,
-      "out_seconds": 272.777,
+      "in_seconds": 277.32,
+      "out_seconds": 308.618,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -172,8 +172,8 @@
     {
       "id": "c_5_3",
       "source": "a_5_3",
-      "in_seconds": 272.777,
-      "out_seconds": 299.437,
+      "in_seconds": 308.618,
+      "out_seconds": 340.616,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -186,8 +186,8 @@
     {
       "id": "c_5_4",
       "source": "a_5_4",
-      "in_seconds": 299.437,
-      "out_seconds": 325.613,
+      "in_seconds": 340.616,
+      "out_seconds": 366.706,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -200,8 +200,8 @@
     {
       "id": "c_6_1",
       "source": "a_6_1",
-      "in_seconds": 325.613,
-      "out_seconds": 361.56,
+      "in_seconds": 366.706,
+      "out_seconds": 407.924,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -214,8 +214,8 @@
     {
       "id": "c_7_1",
       "source": "a_7_1",
-      "in_seconds": 361.56,
-      "out_seconds": 374.646,
+      "in_seconds": 407.924,
+      "out_seconds": 418.002,
       "layer": "primary",
       "transform": {
         "scale": 1.0,
@@ -233,18 +233,16 @@
         {
           "asset_id": "a_narration",
           "start_seconds": 0.0,
-          "end_seconds": 374.646
+          "end_seconds": 418.002
         }
       ]
     }
   },
   "subtitles": {
     "enabled": true,
-    "style": "sentence",
+    "mode": "external-srt",
     "source": "subtitles_en.srt",
-    "position": "bottom-center",
-    "font": "Arial",
-    "font_size": 22
+    "position": "bottom-center"
   },
   "renderer_family": "explainer-data",
   "render_runtime": "remotion",
@@ -253,7 +251,7 @@
     "fps": 30,
     "width": 1920,
     "height": 1080,
-    "total_seconds": 374.646,
+    "total_seconds": 418.002,
     "leakage_policy": "preamble only; full burst labelled as leakage"
   }
 }

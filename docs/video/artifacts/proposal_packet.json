@@ -7,7 +7,7 @@
       "hook": "Can a radio tell which aircraft sent a message, without reading the message?",
       "narrative_structure": "data_narrative",
       "visual_approach": "Real notebook figures, purpose-built diagrams and a dark technical theme; static slides with narration so every number stays legible.",
-      "target_duration_seconds": 375,
+      "target_duration_seconds": 418,
       "why_this_works": "It answers the actual challenge with a group-disjoint test, a majority baseline and a leakage audit, and it shows why a low score is informative."
     },
     {
@@ -16,7 +16,7 @@
       "hook": "A model that identifies aircraft with 91 percent accuracy.",
       "narrative_structure": "myth_busting",
       "visual_approach": "Full-burst spectrograms and a confusion matrix that looks almost perfect.",
-      "target_duration_seconds": 375,
+      "target_duration_seconds": 418,
       "why_this_works": "It would be visually impressive but dishonest: the data block can carry the 24-bit ICAO address, so the score is leakage, not fingerprinting."
     },
     {
@@ -25,7 +25,7 @@
       "hook": "Ten classifiers enter, one leaves.",
       "narrative_structure": "comparison",
       "visual_approach": "Leaderboard bars for logistic regression, random forests, boosting and neural networks.",
-      "target_duration_seconds": 375,
+      "target_duration_seconds": 418,
       "why_this_works": "It spends the time on models the brief does not require, with ~1,300 training bursts and 18 classes, instead of on the leakage and split questions that decide whether the result is valid."
     }
   ],
@@ -51,44 +51,39 @@
       {
         "stage": "script",
         "tools": [],
-        "approach": "Write a 6:14 English narration in 16 short sections, one idea per visual, with exact verified numbers."
+        "approach": "Write a 6:58 English narration in 16 short sections, one idea per visual, with exact verified numbers. Each sentence is a separate TTS beat so the delivery has lecture pauses."
       },
       {
         "stage": "scene_plan",
         "tools": [],
-        "approach": "Map each narration section to a notebook figure or a purpose-built diagram; static framing to keep text legible."
+        "approach": "Map each narration section to a purpose-built 1920x1080 diagram; static framing to keep text legible and to avoid cropping."
       },
       {
         "stage": "assets",
         "tools": [
           {
-            "tool_name": "piper_tts",
-            "role": "offline English narration",
+            "tool_name": "edge_tts",
+            "role": "English narration, one clip per beat",
             "available": true
           },
           {
             "tool_name": "matplotlib",
-            "role": "title cards, burst anatomy, leakage and results charts",
-            "available": true
-          },
-          {
-            "tool_name": "notebook_figure_export",
-            "role": "14 executed EDA and evaluation figures",
+            "role": "15 slides: title, anatomy, method, results, dataset, audit",
             "available": true
           }
         ],
-        "approach": "Piper en_US-ryan-high for narration; matplotlib at 1920x1080 for diagrams; PNG export from the executed notebook for EDA figures."
+        "approach": "Edge neural TTS (en-US-AndrewNeural, rate +6%) for narration; matplotlib at 1920x1080 for all 15 slides. Numbers and the example preamble are recomputed from the dataset in make_slides.py."
       },
       {
         "stage": "edit",
         "tools": [
           {
             "tool_name": "custom_srt_builder",
-            "role": "English subtitles aligned to narration clips",
+            "role": "English subtitles, 114 cues, two lines maximum",
             "available": true
           }
         ],
-        "approach": "16 image cuts on narration boundaries, 0.3 s gaps, burned English SRT."
+        "approach": "16 image cuts on narration boundaries; SRT built per beat and shipped as an external sidecar, never burned into the picture."
       },
       {
         "stage": "compose",
@@ -100,11 +95,11 @@
           },
           {
             "tool_name": "ffmpeg",
-            "role": "subtitle burn and encode",
+            "role": "audio loudness normalisation",
             "available": true
           }
         ],
-        "approach": "Remotion Explainer composition with a custom dark theme, then FFmpeg subtitle burn and H.264/AAC delivery."
+        "approach": "Remotion Explainer composition with a custom dark theme and H.264/AAC delivery. No subtitle burn-in pass."
       },
       {
         "stage": "publish",
@@ -126,8 +121,8 @@
         "recommendation": "Keep the slides: the video is about exact figures, and generated footage would add no evidence."
       },
       {
-        "tradeoff": "Offline Piper voice instead of a premium cloud voice",
-        "recommendation": "Use Piper: zero cost, reproducible and clear enough for a technical audience."
+        "tradeoff": "Neural Edge voice instead of a premium cloud voice",
+        "recommendation": "Use en-US-AndrewNeural through edge-tts: no API key, no cost, and more natural pauses than the local Piper cut."
       },
       {
         "tradeoff": "No background music",
@@ -136,7 +131,7 @@
     ],
     "alternative_paths": [
       {
-        "description": "Free local path: Piper + matplotlib + Remotion + FFmpeg",
+        "description": "Free local path: Edge neural TTS + matplotlib + Remotion + FFmpeg",
         "total_cost_usd": 0.0,
         "quality_level": "free"
       },
@@ -151,23 +146,23 @@
     "total_estimated_usd": 0.0,
     "line_items": [
       {
-        "tool": "piper_tts",
-        "operation": "16 narration clips, English",
+        "tool": "edge_tts",
+        "operation": "75 narration clips, one per beat, English",
         "estimated_usd": 0.0
       },
       {
         "tool": "matplotlib",
-        "operation": "13 diagram slides at 1920x1080",
+        "operation": "15 diagram slides at 1920x1080",
         "estimated_usd": 0.0
       },
       {
         "tool": "video_compose",
-        "operation": "Remotion render, 6:15 at 1080p30",
+        "operation": "Remotion render, 6:58 at 1080p30",
         "estimated_usd": 0.0
       },
       {
         "tool": "ffmpeg",
-        "operation": "subtitle burn and encode",
+        "operation": "audio loudness normalisation (no subtitle burn)",
         "estimated_usd": 0.0
       }
     ],
@@ -176,7 +171,7 @@
   "approval": {
     "status": "approved",
     "approved_budget_usd": 0.0,
-    "user_notes": "User asked to install OpenMontage and produce the video in English with subtitles from docs/video-prompt.md."
+    "user_notes": "User asked to install OpenMontage and produce the video in English with subtitles from docs/video-prompt.md. The second cut applies ten review corrections: external SRT, recut slides, per-beat pauses, and receive-only mentioned only in the introduction."
   },
   "metadata": {
     "source_prompt": "docs/video-prompt.md",

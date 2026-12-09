@@ -1,151 +1,847 @@
 {
-  "total_seconds": 374.646,
-  "lead_in": 0.7,
-  "gap": 0.3,
+  "total_seconds": 418.002,
+  "lead_in": 1.2,
+  "beat_gap": 0.35,
+  "section_gap": 0.8,
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
   "sections": [
     {
       "id": "1.1",
       "scene": "intro",
       "visual": "generated/01_title.png",
-      "start": 0.7,
-      "speech_end": 29.01,
-      "end": 29.31,
-      "duration": 28.310068027210885
+      "start": 1.2,
+      "speech_end": 32.748,
+      "beats": 7,
+      "end": 33.548,
+      "duration": 32.348
     },
     {
       "id": "2.1",
       "scene": "definition",
       "visual": "generated/02_burst_anatomy.png",
-      "start": 29.31,
-      "speech_end": 53.861,
-      "end": 54.161,
-      "duration": 24.551292517006804
+      "start": 33.548,
+      "speech_end": 60.892,
+      "beats": 5,
+      "end": 61.692,
+      "duration": 28.144
     },
     {
       "id": "2.2",
       "scene": "definition",
       "visual": "generated/03_label.png",
-      "start": 54.161,
-      "speech_end": 64.005,
-      "end": 64.305,
-      "duration": 9.843356009070295
+      "start": 61.692,
+      "speech_end": 72.496,
+      "beats": 3,
+      "end": 73.296,
+      "duration": 11.604
     },
     {
       "id": "2.3",
       "scene": "definition",
       "visual": "generated/04_groups.png",
-      "start": 64.305,
-      "speech_end": 75.031,
-      "end": 75.331,
-      "duration": 10.726666666666667
+      "start": 73.296,
+      "speech_end": 84.494,
+      "beats": 2,
+      "end": 85.294,
+      "duration": 11.998
     },
     {
       "id": "3.1",
       "scene": "data",
-      "visual": "figures/fig_01_cell05.png",
-      "start": 75.331,
-      "speech_end": 105.281,
-      "end": 105.581,
-      "duration": 29.949931972789116
+      "visual": "generated/14_dataset.png",
+      "start": 85.294,
+      "speech_end": 118.614,
+      "beats": 5,
+      "end": 119.414,
+      "duration": 34.12
     },
     {
       "id": "3.2",
       "scene": "data",
-      "visual": "figures/fig_02_cell07.png",
-      "start": 105.581,
-      "speech_end": 122.867,
-      "end": 123.167,
-      "duration": 17.2853514739229
+      "visual": "generated/15_audit.png",
+      "start": 119.414,
+      "speech_end": 137.874,
+      "beats": 3,
+      "end": 138.674,
+      "duration": 19.26
     },
     {
       "id": "4.1",
       "scene": "solution",
       "visual": "generated/05_pipeline.png",
-      "start": 123.167,
-      "speech_end": 137.26,
-      "end": 137.56,
-      "duration": 14.093560090702947
+      "start": 138.674,
+      "speech_end": 155.3,
+      "beats": 4,
+      "end": 156.1,
+      "duration": 17.426
     },
     {
       "id": "4.2",
       "scene": "solution",
       "visual": "generated/06_features.png",
-      "start": 137.56,
-      "speech_end": 151.803,
-      "end": 152.103,
-      "duration": 14.242585034013606
+      "start": 156.1,
+      "speech_end": 171.968,
+      "beats": 3,
+      "end": 172.768,
+      "duration": 16.668
     },
     {
       "id": "4.3",
       "scene": "solution",
       "visual": "generated/07_selection.png",
-      "start": 152.103,
-      "speech_end": 195.832,
-      "end": 196.132,
-      "duration": 43.72907029478458
+      "start": 172.768,
+      "speech_end": 217.588,
+      "beats": 7,
+      "end": 218.388,
+      "duration": 45.62
     },
     {
       "id": "4.4",
       "scene": "solution",
       "visual": "generated/07_selection.png",
-      "start": 196.132,
-      "speech_end": 221.633,
-      "end": 221.933,
-      "duration": 25.50140589569161
+      "start": 218.388,
+      "speech_end": 249.096,
+      "beats": 7,
+      "end": 249.896,
+      "duration": 31.508
     },
     {
       "id": "5.1",
       "scene": "results",
       "visual": "generated/08_results.png",
-      "start": 221.933,
-      "speech_end": 244.953,
-      "end": 245.253,
-      "duration": 23.019727891156464
+      "start": 249.896,
+      "speech_end": 276.52,
+      "beats": 5,
+      "end": 277.32,
+      "duration": 27.424
     },
     {
       "id": "5.2",
       "scene": "results",
       "visual": "generated/09_overfit.png",
-      "start": 245.253,
-      "speech_end": 272.477,
-      "end": 272.777,
-      "duration": 27.223492063492063
+      "start": 277.32,
+      "speech_end": 307.818,
+      "beats": 4,
+      "end": 308.618,
+      "duration": 31.298
     },
     {
       "id": "5.3",
       "scene": "results",
       "visual": "generated/10_leakage.png",
-      "start": 272.777,
-      "speech_end": 299.137,
-      "end": 299.437,
-      "duration": 26.360544217687075
+      "start": 308.618,
+      "speech_end": 339.816,
+      "beats": 6,
+      "end": 340.616,
+      "duration": 31.998
     },
     {
       "id": "5.4",
       "scene": "results",
       "visual": "generated/11_demo.png",
-      "start": 299.437,
-      "speech_end": 325.313,
-      "end": 325.613,
-      "duration": 25.87578231292517
+      "start": 340.616,
+      "speech_end": 365.906,
+      "beats": 4,
+      "end": 366.706,
+      "duration": 26.09
     },
     {
       "id": "6.1",
       "scene": "conclusion",
       "visual": "generated/12_conclusion.png",
-      "start": 325.613,
-      "speech_end": 361.26,
-      "end": 361.56,
-      "duration": 35.64757369614512
+      "start": 366.706,
+      "speech_end": 407.124,
+      "beats": 8,
+      "end": 407.924,
+      "duration": 41.218
     },
     {
       "id": "7.1",
       "scene": "outro",
       "visual": "generated/13_outro.png",
-      "start": 361.56,
-      "speech_end": 373.446,
-      "end": 374.646,
-      "duration": 11.885759637188208
+      "start": 407.924,
+      "speech_end": 416.602,
+      "beats": 2,
+      "end": 418.002,
+      "duration": 10.078
+    }
+  ],
+  "beats": [
+    {
+      "section": "1.1",
+      "index": 0,
+      "tag": "s1_1_00",
+      "text": "Can a radio receiver tell which aircraft sent a message, without reading the message itself?",
+      "start": 1.2,
+      "end": 5.6160000000000005,
+      "duration": 4.416
+    },
+    {
+      "section": "1.1",
+      "index": 1,
+      "tag": "s1_1_01",
+      "text": "That is the LUMINAi challenge.",
+      "start": 5.966,
+      "end": 8.15,
+      "duration": 2.184
+    },
+    {
+      "section": "1.1",
+      "index": 2,
+      "tag": "s1_1_02",
+      "text": "We have real IQ recordings of ADS-B signals, captured on the ground.",
+      "start": 8.5,
+      "end": 12.988,
+      "duration": 4.488
+    },
+    {
+      "section": "1.1",
+      "index": 3,
+      "tag": "s1_1_03",
+      "text": "Each detection is a short burst of radio, and our job is to predict the aircraft's identity from that burst.",
+      "start": 13.338,
+      "end": 19.41,
+      "duration": 6.072
+    },
+    {
+      "section": "1.1",
+      "index": 4,
+      "tag": "s1_1_04",
+      "text": "One rule comes before everything else. This is receive-only.",
+      "start": 19.76,
+      "end": 23.360000000000003,
+      "duration": 3.6
+    },
+    {
+      "section": "1.1",
+      "index": 5,
+      "tag": "s1_1_05",
+      "text": "We never transmit on 1090 megahertz.",
+      "start": 23.710000000000004,
+      "end": 26.422000000000004,
+      "duration": 2.712
+    },
+    {
+      "section": "1.1",
+      "index": 6,
+      "tag": "s1_1_06",
+      "text": "The question is simple to state, and much harder to answer. Is the preamble enough to fingerprint the transmitter?",
+      "start": 26.772000000000006,
+      "end": 32.748000000000005,
+      "duration": 5.976
+    },
+    {
+      "section": "2.1",
+      "index": 0,
+      "tag": "s2_1_00",
+      "text": "Let's define the terms.",
+      "start": 33.548,
+      "end": 35.42,
+      "duration": 1.872
+    },
+    {
+      "section": "2.1",
+      "index": 1,
+      "tag": "s2_1_01",
+      "text": "ADS-B is the tracking system aircraft use to broadcast their position, altitude and identity.",
+      "start": 35.77,
+      "end": 41.338,
+      "duration": 5.568
+    },
+    {
+      "section": "2.1",
+      "index": 2,
+      "tag": "s2_1_02",
+      "text": "The signal arrives as a burst: 480 complex samples, about 120 microseconds, at four samples per microsecond.",
+      "start": 41.688,
+      "end": 49.728,
+      "duration": 8.04
+    },
+    {
+      "section": "2.1",
+      "index": 3,
+      "tag": "s2_1_03",
+      "text": "The first 32 samples are the preamble: four pulses used for timing and detection.",
+      "start": 50.078,
+      "end": 54.902,
+      "duration": 4.824
+    },
+    {
+      "section": "2.1",
+      "index": 4,
+      "tag": "s2_1_04",
+      "text": "The remaining 448 samples carry the data block: a 112-bit message.",
+      "start": 55.252,
+      "end": 60.892,
+      "duration": 5.64
+    },
+    {
+      "section": "2.2",
+      "index": 0,
+      "tag": "s2_2_00",
+      "text": "The label we predict is the 24-bit ICAO address, six hexadecimal digits.",
+      "start": 61.692,
+      "end": 66.852,
+      "duration": 5.16
+    },
+    {
+      "section": "2.2",
+      "index": 1,
+      "tag": "s2_2_01",
+      "text": "It is not the aircraft model.",
+      "start": 67.202,
+      "end": 69.074,
+      "duration": 1.872
+    },
+    {
+      "section": "2.2",
+      "index": 2,
+      "tag": "s2_2_02",
+      "text": "A Boeing or an Airbus is not present in these data.",
+      "start": 69.42399999999999,
+      "end": 72.496,
+      "duration": 3.072
+    },
+    {
+      "section": "2.3",
+      "index": 0,
+      "tag": "s2_3_00",
+      "text": "Finally, a capture group is a set of recordings that overlap in time, from the same receiver session.",
+      "start": 73.29599999999999,
+      "end": 79.22399999999999,
+      "duration": 5.928
+    },
+    {
+      "section": "2.3",
+      "index": 1,
+      "tag": "s2_3_01",
+      "text": "Bursts from one group are not independent, so the test split must keep whole groups separate.",
+      "start": 79.57399999999998,
+      "end": 84.49399999999999,
+      "duration": 4.92
+    },
+    {
+      "section": "3.1",
+      "index": 0,
+      "tag": "s3_1_00",
+      "text": "The dataset contains 140 recordings and 3,005 detections.",
+      "start": 85.29399999999998,
+      "end": 89.99799999999998,
+      "duration": 4.704
+    },
+    {
+      "section": "3.1",
+      "index": 1,
+      "tag": "s3_1_01",
+      "text": "2,265 are DF17 frames, with 40 distinct ICAO addresses.",
+      "start": 90.34799999999997,
+      "end": 96.51599999999998,
+      "duration": 6.168
+    },
+    {
+      "section": "3.1",
+      "index": 2,
+      "tag": "s3_1_02",
+      "text": "They form 75 capture groups, from about 4,184 seconds of recordings: roughly 70 minutes.",
+      "start": 96.86599999999997,
+      "end": 104.25799999999997,
+      "duration": 7.392
+    },
+    {
+      "section": "3.1",
+      "index": 3,
+      "tag": "s3_1_03",
+      "text": "Only 18 addresses appear in two or more groups, so only those can be evaluated with a group-disjoint split.",
+      "start": 104.60799999999996,
+      "end": 111.27999999999996,
+      "duration": 6.672
+    },
+    {
+      "section": "3.1",
+      "index": 4,
+      "tag": "s3_1_04",
+      "text": "The classes are heavily imbalanced: address 3EB7B5 dominates, while several classes have a single group.",
+      "start": 111.62999999999995,
+      "end": 118.61399999999995,
+      "duration": 6.984
+    },
+    {
+      "section": "3.2",
+      "index": 0,
+      "tag": "s3_2_00",
+      "text": "We removed 3 bursts out of 2,265 for estimated SNR below 10 decibels.",
+      "start": 119.41399999999994,
+      "end": 125.62999999999994,
+      "duration": 6.216
+    },
+    {
+      "section": "3.2",
+      "index": 1,
+      "tag": "s3_2_01",
+      "text": "Repeated messages stay: they are legitimate retransmissions.",
+      "start": 125.97999999999993,
+      "end": 129.67599999999993,
+      "duration": 3.696
+    },
+    {
+      "section": "3.2",
+      "index": 2,
+      "tag": "s3_2_02",
+      "text": "The audit found zero group overlap, zero duplicate address-timestamp pairs, and zero identical waveforms across train and test.",
+      "start": 130.02599999999993,
+      "end": 137.87399999999994,
+      "duration": 7.848
+    },
+    {
+      "section": "4.1",
+      "index": 0,
+      "tag": "s4_1_00",
+      "text": "Here is the pipeline.",
+      "start": 138.67399999999995,
+      "end": 140.54599999999996,
+      "duration": 1.872
+    },
+    {
+      "section": "4.1",
+      "index": 1,
+      "tag": "s4_1_01",
+      "text": "Load the IQ recordings. Detect the bursts. Keep DF17 frames.",
+      "start": 140.89599999999996,
+      "end": 146.03199999999995,
+      "duration": 5.136
+    },
+    {
+      "section": "4.1",
+      "index": 2,
+      "tag": "s4_1_02",
+      "text": "Build preamble features. Split by capture group.",
+      "start": 146.38199999999995,
+      "end": 149.81399999999994,
+      "duration": 3.432
+    },
+    {
+      "section": "4.1",
+      "index": 3,
+      "tag": "s4_1_03",
+      "text": "Select hyperparameters with grouped cross-validation, and run the test set exactly once.",
+      "start": 150.16399999999993,
+      "end": 155.29999999999993,
+      "duration": 5.136
+    },
+    {
+      "section": "4.2",
+      "index": 0,
+      "tag": "s4_2_00",
+      "text": "Features come from the preamble only: 32 magnitudes, normalised by the preamble peak, plus 31 phase increments.",
+      "start": 156.09999999999994,
+      "end": 163.65999999999994,
+      "duration": 7.56
+    },
+    {
+      "section": "4.2",
+      "index": 1,
+      "tag": "s4_2_01",
+      "text": "63 features, and no data block.",
+      "start": 164.00999999999993,
+      "end": 166.88999999999993,
+      "duration": 2.88
+    },
+    {
+      "section": "4.2",
+      "index": 2,
+      "tag": "s4_2_02",
+      "text": "Why the preamble peak? So the amplitude of the data block cannot leak into the feature.",
+      "start": 167.23999999999992,
+      "end": 171.96799999999993,
+      "duration": 4.728
+    },
+    {
+      "section": "4.3",
+      "index": 0,
+      "tag": "s4_3_00",
+      "text": "The split is disjoint by capture group: 1,300 bursts for training, 307 for testing, 34 groups against 13.",
+      "start": 172.76799999999994,
+      "end": 181.16799999999995,
+      "duration": 8.4
+    },
+    {
+      "section": "4.3",
+      "index": 1,
+      "tag": "s4_3_01",
+      "text": "Every usable address appears on both sides.",
+      "start": 181.51799999999994,
+      "end": 184.42199999999994,
+      "duration": 2.904
+    },
+    {
+      "section": "4.3",
+      "index": 2,
+      "tag": "s4_3_02",
+      "text": "Hyperparameters are chosen with grouped 5-fold cross-validation on the training set only, scoring macro F1.",
+      "start": 184.77199999999993,
+      "end": 191.39599999999993,
+      "duration": 6.624
+    },
+    {
+      "section": "4.3",
+      "index": 3,
+      "tag": "s4_3_03",
+      "text": "For k-nearest neighbours we sweep k from 1 to 25; the elbow picks k equals 21, with cross-validation F1 of 0.052.",
+      "start": 191.74599999999992,
+      "end": 200.81799999999993,
+      "duration": 9.072
+    },
+    {
+      "section": "4.3",
+      "index": 4,
+      "tag": "s4_3_04",
+      "text": "For an RBF support vector machine we search C and gamma; the best is C equals 1 with gamma equal to scale, cross-validation F1 of 0.069.",
+      "start": 201.16799999999992,
+      "end": 210.91199999999992,
+      "duration": 9.744
+    },
+    {
+      "section": "4.3",
+      "index": 5,
+      "tag": "s4_3_05",
+      "text": "We compare two model families, but the test set is touched once.",
+      "start": 211.26199999999992,
+      "end": 214.9819999999999,
+      "duration": 3.72
+    },
+    {
+      "section": "4.3",
+      "index": 6,
+      "tag": "s4_3_06",
+      "text": "Choosing by test score would be cheating.",
+      "start": 215.3319999999999,
+      "end": 217.5879999999999,
+      "duration": 2.256
+    },
+    {
+      "section": "4.4",
+      "index": 0,
+      "tag": "s4_4_00",
+      "text": "Why these two?",
+      "start": 218.38799999999992,
+      "end": 220.25999999999993,
+      "duration": 1.872
+    },
+    {
+      "section": "4.4",
+      "index": 1,
+      "tag": "s4_4_01",
+      "text": "k-nearest neighbours is local and non-parametric: it asks whether similar preambles are actually close.",
+      "start": 220.60999999999993,
+      "end": 226.56199999999993,
+      "duration": 5.952
+    },
+    {
+      "section": "4.4",
+      "index": 2,
+      "tag": "s4_4_02",
+      "text": "The RBF SVM handles non-linear boundaries with few samples, and regularises through C and gamma.",
+      "start": 226.91199999999992,
+      "end": 233.22399999999993,
+      "duration": 6.312
+    },
+    {
+      "section": "4.4",
+      "index": 3,
+      "tag": "s4_4_03",
+      "text": "A linear model would be too rigid for differences this weak.",
+      "start": 233.57399999999993,
+      "end": 236.81399999999994,
+      "duration": 3.24
+    },
+    {
+      "section": "4.4",
+      "index": 4,
+      "tag": "s4_4_04",
+      "text": "Random forests and boosting overfit at this sample size.",
+      "start": 237.16399999999993,
+      "end": 240.71599999999992,
+      "duration": 3.552
+    },
+    {
+      "section": "4.4",
+      "index": 5,
+      "tag": "s4_4_05",
+      "text": "Neural networks need far more data.",
+      "start": 241.06599999999992,
+      "end": 243.36999999999992,
+      "duration": 2.304
+    },
+    {
+      "section": "4.4",
+      "index": 6,
+      "tag": "s4_4_06",
+      "text": "Naive Bayes assumes independent features, but neighbouring IQ samples are strongly correlated.",
+      "start": 243.7199999999999,
+      "end": 249.09599999999992,
+      "duration": 5.376
+    },
+    {
+      "section": "5.1",
+      "index": 0,
+      "tag": "s5_1_00",
+      "text": "Now the held-out test, evaluated once.",
+      "start": 249.89599999999993,
+      "end": 252.65599999999992,
+      "duration": 2.76
+    },
+    {
+      "section": "5.1",
+      "index": 1,
+      "tag": "s5_1_01",
+      "text": "The majority baseline predicts the dominant training class, 3EB7B5, for every burst.",
+      "start": 253.00599999999991,
+      "end": 259.2219999999999,
+      "duration": 6.216
+    },
+    {
+      "section": "5.1",
+      "index": 2,
+      "tag": "s5_1_02",
+      "text": "It reaches accuracy 0.368 and macro F1 0.030.",
+      "start": 259.57199999999995,
+      "end": 265.71599999999995,
+      "duration": 6.144
+    },
+    {
+      "section": "5.1",
+      "index": 3,
+      "tag": "s5_1_03",
+      "text": "k-nearest neighbours reaches 0.326 and 0.051.",
+      "start": 266.066,
+      "end": 271.202,
+      "duration": 5.136
+    },
+    {
+      "section": "5.1",
+      "index": 4,
+      "tag": "s5_1_04",
+      "text": "The SVM reaches 0.381 and 0.050.",
+      "start": 271.552,
+      "end": 276.52000000000004,
+      "duration": 4.968
+    },
+    {
+      "section": "5.2",
+      "index": 0,
+      "tag": "s5_2_00",
+      "text": "The grouped bootstrap intervals at 95 percent overlap.",
+      "start": 277.32000000000005,
+      "end": 280.82400000000007,
+      "duration": 3.504
+    },
+    {
+      "section": "5.2",
+      "index": 1,
+      "tag": "s5_2_01",
+      "text": "Baseline: 0 to 0.743. k-nearest neighbours: 0 to 0.548. SVM: 0 to 0.678.",
+      "start": 281.1740000000001,
+      "end": 291.2540000000001,
+      "duration": 10.08
+    },
+    {
+      "section": "5.2",
+      "index": 2,
+      "tag": "s5_2_02",
+      "text": "With 13 test groups, there is no conclusive difference.",
+      "start": 291.6040000000001,
+      "end": 295.0840000000001,
+      "duration": 3.48
+    },
+    {
+      "section": "5.2",
+      "index": 3,
+      "tag": "s5_2_03",
+      "text": "The overfitting gap agrees: k-nearest neighbours falls from 0.391 training accuracy to 0.165 validation; the SVM from 0.581 to 0.234.",
+      "start": 295.43400000000014,
+      "end": 307.81800000000015,
+      "duration": 12.384
+    },
+    {
+      "section": "5.3",
+      "index": 0,
+      "tag": "s5_3_00",
+      "text": "And now the trap.",
+      "start": 308.61800000000017,
+      "end": 310.4900000000002,
+      "duration": 1.872
+    },
+    {
+      "section": "5.3",
+      "index": 1,
+      "tag": "s5_3_01",
+      "text": "With the full burst, including the data block, SVM accuracy jumps to 0.912 and macro F1 to 0.724.",
+      "start": 310.8400000000002,
+      "end": 319.6480000000002,
+      "duration": 8.808
+    },
+    {
+      "section": "5.3",
+      "index": 2,
+      "tag": "s5_3_02",
+      "text": "That looks like success. It is not fingerprinting.",
+      "start": 319.9980000000002,
+      "end": 323.1420000000002,
+      "duration": 3.144
+    },
+    {
+      "section": "5.3",
+      "index": 3,
+      "tag": "s5_3_03",
+      "text": "Samples 64 to 160 can carry the 24-bit address, so the model can read the label.",
+      "start": 323.49200000000025,
+      "end": 329.68400000000025,
+      "duration": 6.192
+    },
+    {
+      "section": "5.3",
+      "index": 4,
+      "tag": "s5_3_04",
+      "text": "The proof: zeroing all 448 data samples leaves the preamble features unchanged, difference zero.",
+      "start": 330.0340000000003,
+      "end": 336.92200000000025,
+      "duration": 6.888
+    },
+    {
+      "section": "5.3",
+      "index": 5,
+      "tag": "s5_3_05",
+      "text": "The preamble never contains the address.",
+      "start": 337.2720000000003,
+      "end": 339.81600000000026,
+      "duration": 2.544
+    },
+    {
+      "section": "5.4",
+      "index": 0,
+      "tag": "s5_4_00",
+      "text": "The Streamlit demo shows three regimes.",
+      "start": 340.61600000000027,
+      "end": 343.28000000000026,
+      "duration": 2.664
+    },
+    {
+      "section": "5.4",
+      "index": 1,
+      "tag": "s5_4_01",
+      "text": "Ideal, with leakage: 0.912 accuracy, burst 1412 predicted correctly.",
+      "start": 343.6300000000003,
+      "end": 349.9420000000003,
+      "duration": 6.312
+    },
+    {
+      "section": "5.4",
+      "index": 2,
+      "tag": "s5_4_02",
+      "text": "Average, honest preamble: 0.332, burst 1854 correct, burst 2313 confidently wrong.",
+      "start": 350.2920000000003,
+      "end": 358.54800000000034,
+      "duration": 8.256
+    },
+    {
+      "section": "5.4",
+      "index": 3,
+      "tag": "s5_4_03",
+      "text": "Bad, phase only with k equals 1: 0.182, one hundred percent vote share, and still wrong.",
+      "start": 358.89800000000037,
+      "end": 365.90600000000035,
+      "duration": 7.008
+    },
+    {
+      "section": "6.1",
+      "index": 0,
+      "tag": "s6_1_00",
+      "text": "So what is the answer?",
+      "start": 366.70600000000036,
+      "end": 368.5780000000004,
+      "duration": 1.872
+    },
+    {
+      "section": "6.1",
+      "index": 1,
+      "tag": "s6_1_01",
+      "text": "With these features, the preamble alone does not identify the transmitter.",
+      "start": 368.9280000000004,
+      "end": 373.2480000000004,
+      "duration": 4.32
+    },
+    {
+      "section": "6.1",
+      "index": 2,
+      "tag": "s6_1_02",
+      "text": "Performance sits at the majority baseline, and the confidence intervals overlap.",
+      "start": 373.5980000000004,
+      "end": 378.1100000000004,
+      "duration": 4.512
+    },
+    {
+      "section": "6.1",
+      "index": 3,
+      "tag": "s6_1_03",
+      "text": "That is not a bug.",
+      "start": 378.46000000000043,
+      "end": 380.33200000000045,
+      "duration": 1.872
+    },
+    {
+      "section": "6.1",
+      "index": 4,
+      "tag": "s6_1_04",
+      "text": "The preamble is identical by specification, and transmitter differences are weak against noise and channel effects.",
+      "start": 380.68200000000047,
+      "end": 387.2580000000005,
+      "duration": 6.576
+    },
+    {
+      "section": "6.1",
+      "index": 5,
+      "tag": "s6_1_05",
+      "text": "Grouped cross-validation is also pessimistic: some classes have only one group.",
+      "start": 387.6080000000005,
+      "end": 392.2880000000005,
+      "duration": 4.68
+    },
+    {
+      "section": "6.1",
+      "index": 6,
+      "tag": "s6_1_06",
+      "text": "A low, well-audited result is more valuable than a high, contaminated one.",
+      "start": 392.63800000000055,
+      "end": 397.10200000000054,
+      "duration": 4.464
+    },
+    {
+      "section": "6.1",
+      "index": 7,
+      "tag": "s6_1_07",
+      "text": "Next iteration: spectral features, energy per pulse, relative phase, correlation with the ideal preamble, and the same leakage audit before any accuracy claim.",
+      "start": 397.45200000000057,
+      "end": 407.1240000000006,
+      "duration": 9.672
+    },
+    {
+      "section": "7.1",
+      "index": 0,
+      "tag": "s7_1_00",
+      "text": "Everything is reproducible: the notebook, the Streamlit app and the bilingual documentation are in the repository.",
+      "start": 407.9240000000006,
+      "end": 414.3800000000006,
+      "duration": 6.456
+    },
+    {
+      "section": "7.1",
+      "index": 1,
+      "tag": "s7_1_01",
+      "text": "Thank you for watching.",
+      "start": 414.73000000000064,
+      "end": 416.60200000000066,
+      "duration": 1.872
     }
   ]
 }

@@ -30,114 +30,114 @@
   "cuts": [
     {
       "id": "cut_1_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\01_title.png",
+      "source": "assets/generated/01_title.png",
       "in_seconds": 0.0,
-      "out_seconds": 29.31,
+      "out_seconds": 33.548,
       "animation": "static"
     },
     {
       "id": "cut_2_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\02_burst_anatomy.png",
-      "in_seconds": 29.31,
-      "out_seconds": 54.161,
+      "source": "assets/generated/02_burst_anatomy.png",
+      "in_seconds": 33.548,
+      "out_seconds": 61.692,
       "animation": "static"
     },
     {
       "id": "cut_2_2",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\03_label.png",
-      "in_seconds": 54.161,
-      "out_seconds": 64.305,
+      "source": "assets/generated/03_label.png",
+      "in_seconds": 61.692,
+      "out_seconds": 73.296,
       "animation": "static"
     },
     {
       "id": "cut_2_3",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\04_groups.png",
-      "in_seconds": 64.305,
-      "out_seconds": 75.331,
+      "source": "assets/generated/04_groups.png",
+      "in_seconds": 73.296,
+      "out_seconds": 85.294,
       "animation": "static"
     },
     {
       "id": "cut_3_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\figures\\fig_01_cell05.png",
-      "in_seconds": 75.331,
-      "out_seconds": 105.581,
+      "source": "assets/generated/14_dataset.png",
+      "in_seconds": 85.294,
+      "out_seconds": 119.414,
       "animation": "static"
     },
     {
       "id": "cut_3_2",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\figures\\fig_02_cell07.png",
-      "in_seconds": 105.581,
-      "out_seconds": 123.167,
+      "source": "assets/generated/15_audit.png",
+      "in_seconds": 119.414,
+      "out_seconds": 138.674,
       "animation": "static"
     },
     {
       "id": "cut_4_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\05_pipeline.png",
-      "in_seconds": 123.167,
-      "out_seconds": 137.56,
+      "source": "assets/generated/05_pipeline.png",
+      "in_seconds": 138.674,
+      "out_seconds": 156.1,
       "animation": "static"
     },
     {
       "id": "cut_4_2",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\06_features.png",
-      "in_seconds": 137.56,
-      "out_seconds": 152.103,
+      "source": "assets/generated/06_features.png",
+      "in_seconds": 156.1,
+      "out_seconds": 172.768,
       "animation": "static"
     },
     {
       "id": "cut_4_3",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\07_selection.png",
-      "in_seconds": 152.103,
-      "out_seconds": 196.132,
+      "source": "assets/generated/07_selection.png",
+      "in_seconds": 172.768,
+      "out_seconds": 218.388,
       "animation": "static"
     },
     {
       "id": "cut_4_4",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\07_selection.png",
-      "in_seconds": 196.132,
-      "out_seconds": 221.933,
+      "source": "assets/generated/07_selection.png",
+      "in_seconds": 218.388,
+      "out_seconds": 249.896,
       "animation": "static"
     },
     {
       "id": "cut_5_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\08_results.png",
-      "in_seconds": 221.933,
-      "out_seconds": 245.253,
+      "source": "assets/generated/08_results.png",
+      "in_seconds": 249.896,
+      "out_seconds": 277.32,
       "animation": "static"
     },
     {
       "id": "cut_5_2",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\09_overfit.png",
-      "in_seconds": 245.253,
-      "out_seconds": 272.777,
+      "source": "assets/generated/09_overfit.png",
+      "in_seconds": 277.32,
+      "out_seconds": 308.618,
       "animation": "static"
     },
     {
       "id": "cut_5_3",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\10_leakage.png",
-      "in_seconds": 272.777,
-      "out_seconds": 299.437,
+      "source": "assets/generated/10_leakage.png",
+      "in_seconds": 308.618,
+      "out_seconds": 340.616,
       "animation": "static"
     },
     {
       "id": "cut_5_4",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\11_demo.png",
-      "in_seconds": 299.437,
-      "out_seconds": 325.613,
+      "source": "assets/generated/11_demo.png",
+      "in_seconds": 340.616,
+      "out_seconds": 366.706,
       "animation": "static"
     },
     {
       "id": "cut_6_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\12_conclusion.png",
-      "in_seconds": 325.613,
-      "out_seconds": 361.56,
+      "source": "assets/generated/12_conclusion.png",
+      "in_seconds": 366.706,
+      "out_seconds": 407.924,
       "animation": "static"
     },
     {
       "id": "cut_7_1",
-      "source": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\generated\\13_outro.png",
-      "in_seconds": 361.56,
-      "out_seconds": 374.646,
+      "source": "assets/generated/13_outro.png",
+      "in_seconds": 407.924,
+      "out_seconds": 418.002,
       "animation": "static"
     }
   ],
@@ -145,13 +145,15 @@
   "captions": [],
   "audio": {
     "narration": {
-      "src": "C:\\Users\\varga\\Documents\\Github\\LUMINAi\\LUMINAi-Challenge\\docs\\video\\assets\\audio\\narration.wav",
+      "src": "assets/audio/narration.wav",
       "volume": 1.0
     }
   },
   "tailPaddingSeconds": 0.0,
   "metadata": {
     "playbook": "minimalist-diagram",
-    "video": "luminai-adsb-explainer"
+    "video": "luminai-adsb-explainer",
+    "subtitles": "external",
+    "total_seconds": 418.002
   }
 }

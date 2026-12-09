@@ -64,7 +64,9 @@ because the analysis pipeline does not need it.
 See [`app/README.md`](../app/README.md) for what the demo does, how to use it and
 three reproducible worked examples (ideal/leaky, average, bad) with real burst
 ids and expected numbers. A ready-to-use video script prompt with the full
-challenge context is in [`docs/video-prompt.md`](../docs/video-prompt.md).
+challenge context is in [`docs/video-prompt.md`](../docs/video-prompt.md); the
+finished explainer, its scripts and its external subtitles are documented in
+[`docs/video/README.md`](../docs/video/README.md).
 
 ### Layout
 
@@ -285,7 +287,9 @@ porque el pipeline de análisis no lo necesita.
 Ver [`app/README.md`](../app/README.md) para qué hace la demo, cómo usarla y tres
 ejemplos reproducibles (ideal/con fuga, promedio, malo) con ids de burst reales y
 números esperados. El prompt listo para crear el vídeo explicativo con todo el
-contexto del reto está en [`docs/video-prompt.md`](../docs/video-prompt.md).
+contexto del reto está en [`docs/video-prompt.md`](../docs/video-prompt.md); el
+vídeo final, sus scripts y sus subtítulos externos están documentados en
+[`docs/video/README.md`](../docs/video/README.md).
 
 ### Estructura
 

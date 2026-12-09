@@ -11,6 +11,7 @@ iq_recordings/*
 
 # Video build products: regenerate from docs/video/script_en.json + assets.
 docs/video/assets/audio/*.wav
+docs/video/assets/audio/beats/
 docs/video/renders/
 
 # Python

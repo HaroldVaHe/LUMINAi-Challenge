@@ -10,7 +10,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_2_1",
@@ -21,7 +21,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_2_2",
@@ -32,7 +32,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_2_3",
@@ -43,29 +43,29 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_3_1",
-      "type": "image",
-      "path": "figures/fig_01_cell05.png",
-      "source_tool": "notebook_figure_export",
+      "type": "diagram",
+      "path": "generated/14_dataset.png",
+      "source_tool": "matplotlib",
       "scene_id": "sc_3_1",
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Figure exported from the executed notebook"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_3_2",
-      "type": "image",
-      "path": "figures/fig_02_cell07.png",
-      "source_tool": "notebook_figure_export",
+      "type": "diagram",
+      "path": "generated/15_audit.png",
+      "source_tool": "matplotlib",
       "scene_id": "sc_3_2",
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Figure exported from the executed notebook"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_4_1",
@@ -76,7 +76,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_4_2",
@@ -87,7 +87,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_4_3",
@@ -98,18 +98,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
-    },
-    {
-      "id": "a_4_4",
-      "type": "diagram",
-      "path": "generated/07_selection.png",
-      "source_tool": "matplotlib",
-      "scene_id": "sc_4_4",
-      "resolution": "1920x1080",
-      "format": "png",
-      "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_5_1",
@@ -120,7 +109,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_5_2",
@@ -131,7 +120,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_5_3",
@@ -142,7 +131,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_5_4",
@@ -153,7 +142,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_6_1",
@@ -164,7 +153,7 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_7_1",
@@ -175,18 +164,18 @@
       "resolution": "1920x1080",
       "format": "png",
       "cost_usd": 0.0,
-      "generation_summary": "Purpose-built slide from verified numbers"
+      "generation_summary": "Purpose-built slide from verified numbers (make_slides.py)"
     },
     {
       "id": "a_narration",
       "type": "narration",
       "path": "assets/audio/narration.wav",
-      "source_tool": "piper_tts",
+      "source_tool": "edge_tts",
       "scene_id": "sc_1_1",
-      "duration_seconds": 374.646,
+      "duration_seconds": 418.002,
       "format": "wav",
       "cost_usd": 0.0,
-      "generation_summary": "en_US-ryan-high, 16 clips assembled with 0.3 s gaps and 0.7 s lead-in."
+      "generation_summary": "en-US-AndrewNeural, rate +6%, 75 per-beat clips assembled with 0.35 s beat gaps, 0.8 s section gaps, 1.2 s lead-in and 1.4 s tail."
     },
     {
       "id": "a_subtitles",
@@ -196,7 +185,7 @@
       "scene_id": "sc_1_1",
       "format": "srt",
       "cost_usd": 0.0,
-      "generation_summary": "Sentence-level English captions aligned to each narration clip."
+      "generation_summary": "114 English cues, at most two 44-character lines, external sidecar (no burn-in)."
     }
   ],
   "total_cost_usd": 0.0,
