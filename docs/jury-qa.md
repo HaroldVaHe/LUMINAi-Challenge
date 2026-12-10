@@ -97,7 +97,7 @@ Yes, visibly. Train-to-validation accuracy falls from **0.391 to 0.165** for k-N
 ### C. Results and statistics
 
 **Q15. What is the headline result?**
-On unseen groups, the chosen SVM gets **0.381 accuracy / 0.050 macro F1**; k-NN gets **0.326 / 0.051**; the majority baseline gets **0.368 / 0.030**. With 18 classes, that is chance-level macro F1. The honest answer is that the preamble alone does not identify the transmitter on this dataset.
+On unseen groups, the chosen SVM gets **0.381 accuracy / 0.050 macro F1**; k-NN gets **0.326 / 0.051**; the majority baseline gets **0.368 / 0.030**. The SVM is above shuffled labels (p < 0.001) but not significantly above the baseline (paired p = 0.36): weak signal, concentrated in the two largest aircraft. The honest answer is that the preamble alone does not identify the transmitter on this dataset.
 *Evidence:* notebook §8; `src/README.md` final table.
 
 **Q16. Why is accuracy 0.381 if macro F1 is only 0.05?**
@@ -113,7 +113,8 @@ No. It is the leakage demonstration: full-burst magnitude plus SVM C=10, **0.912
 *Evidence:* `app/README.md` examples; `src/README.md` decision 6.
 
 **Q19. Why does the app report lower preamble numbers than the notebook?**
-The app does not clean low-SNR bursts and uses an interactive **C=10**; the notebook removes **3** bursts below 10 dB estimated SNR and uses the CV-selected **C=1**. That explains **0.332 / 0.059** in the app versus **0.381 / 0.050** in the notebook. Both are at or below the baseline; the story does not change.
+We tested all four combinations, and **C alone** explains it. With C=1 the app's uncleaned data give exactly **0.381 / 0.050**, the notebook result; with C=10 they give **0.332 / 0.059**, and the cleaned data give **0.336 / 0.059**. Removing **3** low-SNR bursts barely matters. The app's C=10 is an interactive default; the notebook uses the CV-selected **C=1**. All four are near the 0.368 baseline; the story does not change.
+*Evidence:* `docs/results/extended_metrics.json` (`app_vs_notebook`).
 *Evidence:* `app/README.md` note; notebook §4.
 
 ### D. Limits and next steps
@@ -148,9 +149,35 @@ No. The project is receive-only; nothing was transmitted. The supplied recording
 It was a tool, not an author: it drafted most of the code, the notebook, the app, the slides and the narration; the team set the constraints, checked every number and rejected the leaky result. The three areas and the corrections after review are listed in `docs/ai-declaration.md`.
 *Evidence:* `docs/ai-declaration.md`.
 
-**Q27. Why a seven-minute video?**
-It is the explanation for a non-specialist jury: English narration, 15 purpose-built slides and a separate SRT so captions are optional. Every number on screen was recomputed from the dataset; the MP4 has **no burned-in subtitles** and no subtitle stream.
+**Q27. Why an eleven-minute video?**
+It is the explanation for a non-specialist jury, extended so the requested depth is visible instead of only spoken: the equations that build the 63 features, same-vs-different-aircraft EDA, the PCA, the ablation, the statistical tests and the leakage contrast, on 29 purpose-built slides. Every number on screen was recomputed from the dataset; the MP4 has **no burned-in subtitles** and no subtitle stream, and the SRT is a separate file.
 *Evidence:* `docs/video/README.md`.
+
+### F. Extended analysis
+
+**Q28. Do the bursts cluster by aircraft in a PCA?**
+No. PC1 and PC2 explain only **19 %** of the variance, and neither aircraft nor capture group forms clear clusters. The nearest neighbour of a burst is the same aircraft **24 %** of the time, against **18 %** for a random pair; **75 %** of nearest neighbours are another aircraft from another capture.
+*Evidence:* `docs/results/extended_metrics.json` (`pca`, `neighbour_audit`); deck slide 11.
+
+**Q29. Which of the 63 features matter most?**
+Permutation importance on the final SVM, 30 repeats, drop in balanced accuracy: only **1 of 63** is clearly above zero (a phase increment, about 0.5 percentage points). Phase adds slightly more than magnitude in total (0.029 vs 0.017). We read it as "no stable signal", not as a ranking to optimise.
+*Evidence:* `importance` in the metrics file; deck slide 15.
+
+**Q30. Did you try spectral features and combinations?**
+Yes, with the same split and a fresh grouped-CV grid for each set. The preamble spectrum is the best preamble set (**0.436 / 0.062** accuracy / macro F1), but the gap is within the noise, and choosing it after seeing the test would be selection on the test. Pulse energy had the best CV (0.097) and the worst test (0.173 / 0.020), which shows how unstable these numbers are. It is the first candidate for a new held-out experiment.
+*Evidence:* `ablation`; deck slide 16.
+
+**Q31. Is your model better than chance or not?**
+Both statements hold. Against **shuffled labels**, SVM macro F1 0.050 vs 0.036 (p < 0.001): there is weak signal, mostly from 3EB7B5 and 3CCE71. Against the **majority baseline**, paired group bootstrap: +0.021 macro F1, 95 % CI [−0.005, +0.052], p = 0.36: not significant. The burst-level shuffle also ignores group correlation, so its p-value is optimistic.
+*Evidence:* `statistics`; deck slide 19.
+
+**Q32. Is the 91 % vs 38 % comparison fair?**
+Only within one split. On the notebook split: full burst **0.909 / 0.716** vs preamble **0.381 / 0.050**. On the Streamlit split: **0.912 / 0.724** vs **0.332 / 0.059**. Same data, same model; only the window changes.
+*Evidence:* `ablation`, `app_vs_notebook`; deck slide 18.
+
+**Q33. Could you be learning the recording session instead of the aircraft?**
+They cannot be separated here: **37 of 47** capture groups contain a single aircraft (90 % of bursts belong to their group's dominant aircraft). The nearest-neighbour audit shows no strong session clustering either, so neither explanation is supported by a clear signal.
+*Evidence:* `neighbour_audit`; deck slide 20.
 
 ### Chains to rehearse / Cadenas para ensayar
 
@@ -229,7 +256,7 @@ Sí, visible. La accuracy de train a validación cae de **0,391 a 0,165** en k-N
 ### C. Resultados y estadística
 
 **P15. ¿Cuál es el resultado principal?**
-En grupos no vistos, la SVM elegida obtiene **0,381 de accuracy / 0,050 de F1 macro**; k-NN obtiene **0,326 / 0,051**; la baseline mayoritaria obtiene **0,368 / 0,030**. Con 18 clases, eso es F1 macro a nivel de azar. La respuesta honesta es que el preámbulo solo no identifica al transmisor en este dataset.
+En grupos no vistos, la SVM elegida obtiene **0,381 de accuracy / 0,050 de F1 macro**; k-NN obtiene **0,326 / 0,051**; la baseline mayoritaria obtiene **0,368 / 0,030**. La SVM supera a las etiquetas barajadas (p < 0,001), pero no supera significativamente a la baseline (p pareado = 0,36): señal débil, concentrada en los dos aviones más frecuentes. La respuesta honesta es que el preámbulo solo no identifica al transmisor en este dataset.
 *Evidencia:* notebook §8; tabla final de `src/README.md`.
 
 **P16. ¿Por qué la accuracy es 0,381 si el F1 macro es solo 0,05?**
@@ -245,7 +272,8 @@ No. Es la demostración de fuga: magnitud del burst completo más SVM C=10, **0,
 *Evidencia:* `app/README.md` ejemplos; `src/README.md` decisión 6.
 
 **P19. ¿Por qué la app da números de preámbulo más bajos que el notebook?**
-La app no limpia bursts de SNR bajo y usa un **C=10** interactivo; el notebook elimina **3** bursts por debajo de 10 dB de SNR estimada y usa el **C=1** elegido por CV. Eso explica **0,332 / 0,059** en la app frente a **0,381 / 0,050** en el notebook. Los dos están en la baseline o por debajo; la historia no cambia.
+Probamos las cuatro combinaciones y **solo C** lo explica. Con C=1, los datos sin limpiar de la app dan exactamente **0,381 / 0,050**, el resultado del notebook; con C=10 dan **0,332 / 0,059**, y los datos limpios dan **0,336 / 0,059**. Quitar **3** bursts de SNR bajo apenas influye. El C=10 de la app es un valor interactivo; el notebook usa el **C=1** elegido por CV. Los cuatro están cerca de la baseline de 0,368; la historia no cambia.
+*Evidencia:* `docs/results/extended_metrics.json` (`app_vs_notebook`).
 *Evidencia:* nota de `app/README.md`; notebook §4.
 
 ### D. Límites y siguientes pasos
@@ -280,9 +308,35 @@ No. El proyecto es solo de recepción; no se transmitió nada. Las grabaciones p
 Fue una herramienta, no un autor: redactó la mayor parte del código, el notebook, la app, las diapositivas y la narración; el equipo fijó las restricciones, comprobó cada número y rechazó el resultado con fuga. Las tres áreas y las correcciones tras la revisión están en `docs/ai-declaration.md`.
 *Evidencia:* `docs/ai-declaration.md`.
 
-**P27. ¿Por qué un vídeo de siete minutos?**
-Es la explicación para un jurado no especialista: narración en inglés, 15 diapositivas hechas a medida y un SRT aparte para que los subtítulos sean opcionales. Cada número en pantalla se recalculó desde el dataset; el MP4 **no lleva subtítulos incrustados** ni pista de subtítulos.
+**P27. ¿Por qué un vídeo de once minutos?**
+Es la explicación para un jurado no especialista, ampliada para que la profundidad pedida se vea y no solo se cuente: las ecuaciones que construyen las 63 features, el EDA de mismo avión frente a distinto, la PCA, la ablación, los tests estadísticos y el contraste de fuga, sobre 29 diapositivas hechas a medida. Cada número en pantalla se recalculó desde el dataset; el MP4 **no lleva subtítulos incrustados** ni pista de subtítulos, y el SRT es un archivo aparte.
 *Evidencia:* `docs/video/README.md`.
+
+### F. Análisis ampliado
+
+**P28. ¿Los bursts se agrupan por avión en una PCA?**
+No. PC1 y PC2 explican solo el **19 %** de la varianza, y ni los aviones ni los grupos de captura forman grupos claros. El vecino más cercano de un burst es el mismo avión el **24 %** de las veces, frente al **18 %** de un par al azar; el **75 %** de los vecinos más cercanos son otro avión de otra captura.
+*Evidencia:* `docs/results/extended_metrics.json` (`pca`, `neighbour_audit`); diapositiva 11 del deck.
+
+**P29. ¿Qué features de las 63 importan más?**
+Importancia por permutación sobre la SVM final, 30 repeticiones, caída de la accuracy balanceada: solo **1 de 63** está claramente por encima de cero (un incremento de fase, unos 0,5 puntos porcentuales). En total, la fase aporta algo más que la magnitud (0,029 frente a 0,017). Lo leemos como "no hay señal estable", no como un ranking para optimizar.
+*Evidencia:* `importance` en el archivo de métricas; diapositiva 15.
+
+**P30. ¿Probasteis features espectrales y combinaciones?**
+Sí, con el mismo split y una búsqueda nueva por CV agrupada para cada conjunto. El espectro del preámbulo es el mejor conjunto (**0,436 / 0,062** de accuracy / F1 macro), pero la diferencia está dentro del ruido, y elegirlo después de ver el test sería seleccionar con el test. La energía de pulsos tuvo la mejor CV (0,097) y el peor test (0,173 / 0,020), lo que muestra lo inestables que son estos números. Es el primer candidato para un nuevo experimento con datos reservados.
+*Evidencia:* `ablation`; diapositiva 16.
+
+**P31. ¿Vuestro modelo es mejor que el azar o no?**
+Las dos cosas son ciertas. Frente a **etiquetas barajadas**, F1 macro de la SVM 0,050 frente a 0,036 (p < 0,001): hay señal débil, sobre todo de 3EB7B5 y 3CCE71. Frente a la **baseline mayoritaria**, bootstrap pareado por grupos: +0,021 de F1 macro, IC 95 % [−0,005, +0,052], p = 0,36: no significativo. Además, barajar por burst ignora la correlación dentro de los grupos, así que ese p-valor es optimista.
+*Evidencia:* `statistics`; diapositiva 19.
+
+**P32. ¿Es justa la comparación 91 % frente a 38 %?**
+Solo dentro de un mismo split. En el split del notebook: burst completo **0,909 / 0,716** frente a preámbulo **0,381 / 0,050**. En el split de Streamlit: **0,912 / 0,724** frente a **0,332 / 0,059**. Mismos datos y mismo modelo; solo cambia la ventana.
+*Evidencia:* `ablation`, `app_vs_notebook`; diapositiva 18.
+
+**P33. ¿No estaréis aprendiendo la sesión de grabación en vez del avión?**
+Aquí no se pueden separar: **37 de 47** grupos de captura contienen un solo avión (el 90 % de los bursts pertenece al avión dominante de su grupo). La auditoría de vecinos tampoco muestra un agrupamiento fuerte por sesión, así que ninguna de las dos explicaciones tiene una señal clara a favor.
+*Evidencia:* `neighbour_audit`; diapositiva 20.
 
 ### Cadenas para ensayar
 

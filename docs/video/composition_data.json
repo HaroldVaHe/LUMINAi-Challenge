@@ -36,108 +36,206 @@
       "animation": "static"
     },
     {
+      "id": "cut_1_2",
+      "source": "assets/generated/16_threat.png",
+      "in_seconds": 33.548,
+      "out_seconds": 55.51,
+      "animation": "static"
+    },
+    {
+      "id": "cut_1_3",
+      "source": "assets/generated/17_rff.png",
+      "in_seconds": 55.51,
+      "out_seconds": 79.224,
+      "animation": "static"
+    },
+    {
+      "id": "cut_1_4",
+      "source": "assets/generated/18_hypothesis.png",
+      "in_seconds": 79.224,
+      "out_seconds": 100.092,
+      "animation": "static"
+    },
+    {
       "id": "cut_2_1",
       "source": "assets/generated/02_burst_anatomy.png",
-      "in_seconds": 33.548,
-      "out_seconds": 61.692,
+      "in_seconds": 100.092,
+      "out_seconds": 128.236,
       "animation": "static"
     },
     {
       "id": "cut_2_2",
       "source": "assets/generated/03_label.png",
-      "in_seconds": 61.692,
-      "out_seconds": 73.296,
+      "in_seconds": 128.236,
+      "out_seconds": 139.84,
       "animation": "static"
     },
     {
       "id": "cut_2_3",
       "source": "assets/generated/04_groups.png",
-      "in_seconds": 73.296,
-      "out_seconds": 85.294,
+      "in_seconds": 139.84,
+      "out_seconds": 151.838,
       "animation": "static"
     },
     {
       "id": "cut_3_1",
       "source": "assets/generated/14_dataset.png",
-      "in_seconds": 85.294,
-      "out_seconds": 119.414,
+      "in_seconds": 151.838,
+      "out_seconds": 185.958,
       "animation": "static"
     },
     {
       "id": "cut_3_2",
       "source": "assets/generated/15_audit.png",
-      "in_seconds": 119.414,
-      "out_seconds": 138.674,
+      "in_seconds": 185.958,
+      "out_seconds": 205.218,
+      "animation": "static"
+    },
+    {
+      "id": "cut_3_3",
+      "source": "assets/generated/20_eda.png",
+      "in_seconds": 205.218,
+      "out_seconds": 225.342,
+      "animation": "static"
+    },
+    {
+      "id": "cut_3_4",
+      "source": "assets/generated/21_pca.png",
+      "in_seconds": 225.342,
+      "out_seconds": 243.81,
       "animation": "static"
     },
     {
       "id": "cut_4_1",
       "source": "assets/generated/05_pipeline.png",
-      "in_seconds": 138.674,
-      "out_seconds": 156.1,
+      "in_seconds": 243.81,
+      "out_seconds": 261.236,
       "animation": "static"
     },
     {
       "id": "cut_4_2",
       "source": "assets/generated/06_features.png",
-      "in_seconds": 156.1,
-      "out_seconds": 172.768,
+      "in_seconds": 261.236,
+      "out_seconds": 277.904,
+      "animation": "static"
+    },
+    {
+      "id": "cut_4_2b",
+      "source": "assets/generated/19_equations.png",
+      "in_seconds": 277.904,
+      "out_seconds": 292.94,
       "animation": "static"
     },
     {
       "id": "cut_4_3",
       "source": "assets/generated/07_selection.png",
-      "in_seconds": 172.768,
-      "out_seconds": 218.388,
+      "in_seconds": 292.94,
+      "out_seconds": 338.56,
       "animation": "static"
     },
     {
       "id": "cut_4_4",
       "source": "assets/generated/07_selection.png",
-      "in_seconds": 218.388,
-      "out_seconds": 249.896,
+      "in_seconds": 338.56,
+      "out_seconds": 370.068,
       "animation": "static"
     },
     {
       "id": "cut_5_1",
       "source": "assets/generated/08_results.png",
-      "in_seconds": 249.896,
-      "out_seconds": 277.32,
+      "in_seconds": 370.068,
+      "out_seconds": 397.492,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_1b",
+      "source": "assets/generated/22_evaluation.png",
+      "in_seconds": 397.492,
+      "out_seconds": 419.104,
       "animation": "static"
     },
     {
       "id": "cut_5_2",
       "source": "assets/generated/09_overfit.png",
-      "in_seconds": 277.32,
-      "out_seconds": 308.618,
+      "in_seconds": 419.104,
+      "out_seconds": 450.402,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_2b",
+      "source": "assets/generated/26_stats.png",
+      "in_seconds": 450.402,
+      "out_seconds": 472.916,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_2c",
+      "source": "assets/generated/23_importance.png",
+      "in_seconds": 472.916,
+      "out_seconds": 485.346,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_2d",
+      "source": "assets/generated/24_ablation.png",
+      "in_seconds": 485.346,
+      "out_seconds": 505.782,
       "animation": "static"
     },
     {
       "id": "cut_5_3",
       "source": "assets/generated/10_leakage.png",
-      "in_seconds": 308.618,
-      "out_seconds": 340.616,
+      "in_seconds": 505.782,
+      "out_seconds": 537.78,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_3b",
+      "source": "assets/generated/25_leak_same_split.png",
+      "in_seconds": 537.78,
+      "out_seconds": 556.258,
       "animation": "static"
     },
     {
       "id": "cut_5_4",
       "source": "assets/generated/11_demo.png",
-      "in_seconds": 340.616,
-      "out_seconds": 366.706,
+      "in_seconds": 556.258,
+      "out_seconds": 582.348,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_4b",
+      "source": "assets/generated/27_app_vs_nb.png",
+      "in_seconds": 582.348,
+      "out_seconds": 598.81,
+      "animation": "static"
+    },
+    {
+      "id": "cut_5_5",
+      "source": "assets/generated/28_limits.png",
+      "in_seconds": 598.81,
+      "out_seconds": 626.244,
       "animation": "static"
     },
     {
       "id": "cut_6_1",
       "source": "assets/generated/12_conclusion.png",
-      "in_seconds": 366.706,
-      "out_seconds": 407.924,
+      "in_seconds": 626.244,
+      "out_seconds": 667.462,
+      "animation": "static"
+    },
+    {
+      "id": "cut_6_2",
+      "source": "assets/generated/29_references.png",
+      "in_seconds": 667.462,
+      "out_seconds": 672.486,
       "animation": "static"
     },
     {
       "id": "cut_7_1",
       "source": "assets/generated/13_outro.png",
-      "in_seconds": 407.924,
-      "out_seconds": 418.002,
+      "in_seconds": 672.486,
+      "out_seconds": 682.564,
       "animation": "static"
     }
   ],
@@ -154,6 +252,6 @@
     "playbook": "minimalist-diagram",
     "video": "luminai-adsb-explainer",
     "subtitles": "external",
-    "total_seconds": 418.002
+    "total_seconds": 682.564
   }
 }

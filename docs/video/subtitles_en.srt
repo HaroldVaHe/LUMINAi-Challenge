@@ -49,475 +49,827 @@ Is the preamble enough to fingerprint the
 transmitter?
 
 12
-00:00:33,548 --> 00:00:35,420
-Let's define the terms.
+00:00:33,548 --> 00:00:35,132
+Why does identity matter?
 
 13
-00:00:35,770 --> 00:00:38,433
-ADS-B is the tracking system aircraft use to
+00:00:35,482 --> 00:00:37,277
+ADS-B has no authentication.
 
 14
-00:00:38,433 --> 00:00:41,338
+00:00:37,277 --> 00:00:40,930
+The ICAO address is just a field in a
+clear-text message.
+
+15
+00:00:41,280 --> 00:00:45,622
+Researchers have shown that a cheap software
+radio can inject ghost aircraft,
+
+16
+00:00:45,622 --> 00:00:47,088
+or impersonate a real one.
+
+17
+00:00:47,438 --> 00:00:51,813
+Changing the protocol takes decades, so
+physical-layer checks are attractive:
+
+18
+00:00:51,813 --> 00:00:54,710
+they ask who transmitted, not what was
+transmitted.
+
+19
+00:00:55,510 --> 00:00:58,558
+That is the idea of radio-frequency
+fingerprinting.
+
+20
+00:00:58,908 --> 00:01:03,274
+Every transmitter has small analog
+imperfections: oscillator offset,
+
+21
+00:01:03,274 --> 00:01:06,612
+amplifier non-linearity, filter shape and
+rise time.
+
+22
+00:01:06,962 --> 00:01:09,033
+The preamble is fixed by the standard,
+
+23
+00:01:09,033 --> 00:01:11,267
+so any stable difference between aircraft
+
+24
+00:01:11,267 --> 00:01:13,610
+must come from the hardware or the channel.
+
+25
+00:01:13,960 --> 00:01:16,136
+Here, the real average preambles of two
+
+26
+00:01:16,136 --> 00:01:18,424
+aircraft sit almost on top of each other.
+
+27
+00:01:19,224 --> 00:01:21,552
+So we make the hypothesis explicit.
+
+28
+00:01:21,902 --> 00:01:24,072
+H zero: a classifier on the 63
+
+29
+00:01:24,072 --> 00:01:27,544
+preamble features is no better than the
+majority
+
+30
+00:01:27,544 --> 00:01:32,246
+baseline. H one: it is better, in macro F1
+and balanced accuracy.
+
+31
+00:01:32,596 --> 00:01:34,582
+We reject H zero only if the paired
+
+32
+00:01:34,582 --> 00:01:37,249
+group-bootstrap interval of the difference
+lies
+
+33
+00:01:37,249 --> 00:01:39,292
+above zero, on a test set used once.
+
+34
+00:01:40,092 --> 00:01:41,964
+Let's define the terms.
+
+35
+00:01:42,314 --> 00:01:44,977
+ADS-B is the tracking system aircraft use to
+
+36
+00:01:44,977 --> 00:01:47,882
 broadcast their position, altitude and
 identity.
 
-15
-00:00:41,688 --> 00:00:47,324
+37
+00:01:48,232 --> 00:01:53,868
 The signal arrives as a burst: 480 complex
 samples, about 120 microseconds,
 
-16
-00:00:47,324 --> 00:00:49,728
+38
+00:01:53,868 --> 00:01:56,272
 at four samples per microsecond.
 
-17
-00:00:50,078 --> 00:00:52,369
+39
+00:01:56,622 --> 00:01:58,913
 The first 32 samples are the preamble:
 
-18
-00:00:52,369 --> 00:00:54,902
+40
+00:01:58,913 --> 00:02:01,446
 four pulses used for timing and detection.
 
-19
-00:00:55,252 --> 00:01:00,892
+41
+00:02:01,796 --> 00:02:07,436
 The remaining 448 samples carry the data
 block: a 112-bit message.
 
-20
-00:01:01,692 --> 00:01:06,852
+42
+00:02:08,236 --> 00:02:13,396
 The label we predict is the 24-bit ICAO
 address, six hexadecimal digits.
 
-21
-00:01:07,202 --> 00:01:09,074
+43
+00:02:13,746 --> 00:02:15,618
 It is not the aircraft model.
 
-22
-00:01:09,424 --> 00:01:12,496
+44
+00:02:15,968 --> 00:02:19,040
 A Boeing or an Airbus is not present in
 these data.
 
-23
-00:01:13,296 --> 00:01:17,386
+45
+00:02:19,840 --> 00:02:23,930
 Finally, a capture group is a set of
 recordings that overlap in time,
 
-24
-00:01:17,386 --> 00:01:19,224
+46
+00:02:23,930 --> 00:02:25,768
 from the same receiver session.
 
-25
-00:01:19,574 --> 00:01:21,820
+47
+00:02:26,118 --> 00:02:28,364
 Bursts from one group are not independent,
 
-26
-00:01:21,820 --> 00:01:24,494
+48
+00:02:28,364 --> 00:02:31,038
 so the test split must keep whole groups
 separate.
 
-27
-00:01:25,294 --> 00:01:29,998
+49
+00:02:31,838 --> 00:02:36,542
 The dataset contains 140 recordings and
 3,005 detections.
 
-28
-00:01:30,348 --> 00:01:36,516
+50
+00:02:36,892 --> 00:02:43,060
 2,265 are DF17 frames, with 40 distinct ICAO
 addresses.
 
-29
-00:01:36,866 --> 00:01:39,245
+51
+00:02:43,410 --> 00:02:45,789
 They form 75 capture groups,
 
-30
-00:01:39,245 --> 00:01:44,258
+52
+00:02:45,789 --> 00:02:50,802
 from about 4,184 seconds of recordings:
 roughly 70 minutes.
 
-31
-00:01:44,608 --> 00:01:47,566
+53
+00:02:51,152 --> 00:02:54,110
 Only 18 addresses appear in two or more
 groups,
 
-32
-00:01:47,566 --> 00:01:51,280
+54
+00:02:54,110 --> 00:02:57,824
 so only those can be evaluated with a
 group-disjoint split.
 
-33
-00:01:51,630 --> 00:01:55,766
+55
+00:02:58,174 --> 00:03:02,310
 The classes are heavily imbalanced: address
 3EB7B5 dominates,
 
-34
-00:01:55,766 --> 00:01:58,614
+56
+00:03:02,310 --> 00:03:05,158
 while several classes have a single group.
 
-35
-00:01:59,414 --> 00:02:05,630
+57
+00:03:05,958 --> 00:03:12,174
 We removed 3 bursts out of 2,265 for
 estimated SNR below 10 decibels.
 
-36
-00:02:05,980 --> 00:02:09,676
+58
+00:03:12,524 --> 00:03:16,220
 Repeated messages stay: they are legitimate
 retransmissions.
 
-37
-00:02:10,026 --> 00:02:14,697
+59
+00:03:16,570 --> 00:03:21,241
 The audit found zero group overlap, zero
 duplicate address-timestamp pairs,
 
-38
-00:02:14,697 --> 00:02:17,874
+60
+00:03:21,241 --> 00:03:24,418
 and zero identical waveforms across train
 and test.
 
-39
-00:02:18,674 --> 00:02:20,546
+61
+00:03:25,218 --> 00:03:28,050
+Before modelling, we compare the signals
+directly.
+
+62
+00:03:28,400 --> 00:03:31,212
+The mean preambles of different aircraft
+overlap,
+
+63
+00:03:31,212 --> 00:03:34,712
+and so do the preambles of one aircraft
+across four captures.
+
+64
+00:03:35,062 --> 00:03:37,891
+Measured as distances between bursts,
+
+65
+00:03:37,891 --> 00:03:41,025
+the same aircraft is barely closer than a
+
+66
+00:03:41,025 --> 00:03:44,542
+different one: medians of 10.4, 10.6 and
+10.8.
+
+67
+00:03:45,342 --> 00:03:48,342
+Principal component analysis tells the same
+story.
+
+68
+00:03:48,692 --> 00:03:52,399
+The first two components explain only 19
+percent of the variance,
+
+69
+00:03:52,399 --> 00:03:55,820
+and neither aircraft nor capture group forms
+clear clusters.
+
+70
+00:03:56,170 --> 00:04:00,790
+The nearest neighbour of a burst is the same
+aircraft 24 percent of the time,
+
+71
+00:04:00,790 --> 00:04:03,010
+against 18 percent for a random pair.
+
+72
+00:04:03,810 --> 00:04:05,682
 Here is the pipeline.
 
-40
-00:02:20,896 --> 00:02:26,032
+73
+00:04:06,032 --> 00:04:11,168
 Load the IQ recordings. Detect the bursts.
 Keep DF17 frames.
 
-41
-00:02:26,382 --> 00:02:29,814
+74
+00:04:11,518 --> 00:04:14,950
 Build preamble features. Split by capture
 group.
 
-42
-00:02:30,164 --> 00:02:33,293
+75
+00:04:15,300 --> 00:04:18,429
 Select hyperparameters with grouped
 cross-validation,
 
-43
-00:02:33,293 --> 00:02:35,300
+76
+00:04:18,429 --> 00:04:20,436
 and run the test set exactly once.
 
-44
-00:02:36,100 --> 00:02:39,674
+77
+00:04:21,236 --> 00:04:24,810
 Features come from the preamble only: 32
 magnitudes,
 
-45
-00:02:39,674 --> 00:02:43,660
+78
+00:04:24,810 --> 00:04:28,796
 normalised by the preamble peak, plus 31
 phase increments.
 
-46
-00:02:44,010 --> 00:02:46,890
+79
+00:04:29,146 --> 00:04:32,026
 63 features, and no data block.
 
-47
-00:02:47,240 --> 00:02:48,529
+80
+00:04:32,376 --> 00:04:33,665
 Why the preamble peak?
 
-48
-00:02:48,529 --> 00:02:51,968
+81
+00:04:33,665 --> 00:04:37,104
 So the amplitude of the data block cannot
 leak into the feature.
 
-49
-00:02:52,768 --> 00:02:56,403
+82
+00:04:37,904 --> 00:04:41,887
+In equations: each magnitude is the absolute
+value of the sample,
+
+83
+00:04:41,887 --> 00:04:43,664
+divided by the preamble peak.
+
+84
+00:04:44,014 --> 00:04:48,022
+Each phase feature is the difference between
+consecutive unwrapped phases.
+
+85
+00:04:48,372 --> 00:04:52,140
+32 plus 31 gives 63 numbers per burst.
+
+86
+00:04:52,940 --> 00:04:56,575
 The split is disjoint by capture group:
 1,300
 
-50
-00:02:56,403 --> 00:03:01,168
+87
+00:04:56,575 --> 00:05:01,340
 bursts for training, 307 for testing, 34
 groups against 13.
 
-51
-00:03:01,518 --> 00:03:04,422
+88
+00:05:01,690 --> 00:05:04,594
 Every usable address appears on both sides.
 
-52
-00:03:04,772 --> 00:03:07,647
+89
+00:05:04,944 --> 00:05:07,819
 Hyperparameters are chosen with grouped
 5-fold
 
-53
-00:03:07,647 --> 00:03:11,396
+90
+00:05:07,819 --> 00:05:11,568
 cross-validation on the training set only,
 scoring macro F1.
 
-54
-00:03:11,746 --> 00:03:18,064
+91
+00:05:11,918 --> 00:05:18,236
 For k-nearest neighbours we sweep k from 1
 to 25; the elbow picks k equals 21,
 
-55
-00:03:18,064 --> 00:03:20,818
+92
+00:05:18,236 --> 00:05:20,990
 with cross-validation F1 of 0.052.
 
-56
-00:03:21,168 --> 00:03:25,240
+93
+00:05:21,340 --> 00:05:25,412
 For an RBF support vector machine we search
 C and gamma;
 
-57
-00:03:25,240 --> 00:03:27,640
+94
+00:05:25,412 --> 00:05:27,812
 the best is C equals 1 with gamma
 
-58
-00:03:27,640 --> 00:03:30,912
+95
+00:05:27,812 --> 00:05:31,084
 equal to scale, cross-validation F1 of
 0.069.
 
-59
-00:03:31,262 --> 00:03:34,982
+96
+00:05:31,434 --> 00:05:35,154
 We compare two model families, but the test
 set is touched once.
 
-60
-00:03:35,332 --> 00:03:37,588
+97
+00:05:35,504 --> 00:05:37,760
 Choosing by test score would be cheating.
 
-61
-00:03:38,388 --> 00:03:40,260
+98
+00:05:38,560 --> 00:05:40,432
 Why these two?
 
-62
-00:03:40,610 --> 00:03:43,469
+99
+00:05:40,782 --> 00:05:43,641
 k-nearest neighbours is local and
 non-parametric:
 
-63
-00:03:43,469 --> 00:03:46,562
+100
+00:05:43,641 --> 00:05:46,734
 it asks whether similar preambles are
 actually close.
 
-64
-00:03:46,912 --> 00:03:50,832
+101
+00:05:47,084 --> 00:05:51,004
 The RBF SVM handles non-linear boundaries
 with few samples,
 
-65
-00:03:50,832 --> 00:03:53,224
+102
+00:05:51,004 --> 00:05:53,396
 and regularises through C and gamma.
 
-66
-00:03:53,574 --> 00:03:56,814
+103
+00:05:53,746 --> 00:05:56,986
 A linear model would be too rigid for
 differences this weak.
 
-67
-00:03:57,164 --> 00:04:00,716
+104
+00:05:57,336 --> 00:06:00,888
 Random forests and boosting overfit at this
 sample size.
 
-68
-00:04:01,066 --> 00:04:03,370
+105
+00:06:01,238 --> 00:06:03,542
 Neural networks need far more data.
 
-69
-00:04:03,720 --> 00:04:06,090
+106
+00:06:03,892 --> 00:06:06,262
 Naive Bayes assumes independent features,
 
-70
-00:04:06,090 --> 00:04:09,096
+107
+00:06:06,262 --> 00:06:09,268
 but neighbouring IQ samples are strongly
 correlated.
 
-71
-00:04:09,896 --> 00:04:12,656
+108
+00:06:10,068 --> 00:06:12,828
 Now the held-out test, evaluated once.
 
-72
-00:04:13,006 --> 00:04:15,552
+109
+00:06:13,178 --> 00:06:15,724
 The majority baseline predicts the
 
-73
-00:04:15,552 --> 00:04:19,222
+110
+00:06:15,724 --> 00:06:19,394
 dominant training class, 3EB7B5, for every
 burst.
 
-74
-00:04:19,572 --> 00:04:25,716
+111
+00:06:19,744 --> 00:06:25,888
 It reaches accuracy 0.368 and macro F1
 0.030.
 
-75
-00:04:26,066 --> 00:04:31,202
+112
+00:06:26,238 --> 00:06:31,374
 k-nearest neighbours reaches 0.326 and
 0.051.
 
-76
-00:04:31,552 --> 00:04:36,520
+113
+00:06:31,724 --> 00:06:36,692
 The SVM reaches 0.381 and 0.050.
 
-77
-00:04:37,320 --> 00:04:40,824
+114
+00:06:37,492 --> 00:06:39,604
+Accuracy alone hides the problem.
+
+115
+00:06:39,954 --> 00:06:44,320
+Balanced accuracy is 0.056 for the baseline,
+
+116
+00:06:44,320 --> 00:06:49,578
+0.067 for k-nearest neighbours and 0.068 for
+the SVM.
+
+117
+00:06:49,928 --> 00:06:54,410
+In the confusion matrix, most bursts are
+predicted as 3EB7B5.
+
+118
+00:06:54,410 --> 00:06:58,304
+Only 2 of 18 aircraft receive any correct
+prediction.
+
+119
+00:06:59,104 --> 00:07:02,608
 The grouped bootstrap intervals at 95
 percent overlap.
 
-78
-00:04:41,174 --> 00:04:51,254
+120
+00:07:02,958 --> 00:07:13,038
 Baseline: 0 to 0.743. k-nearest neighbours:
 0 to 0.548. SVM: 0 to 0.678.
 
-79
-00:04:51,604 --> 00:04:55,084
+121
+00:07:13,388 --> 00:07:16,868
 With 13 test groups, there is no conclusive
 difference.
 
-80
-00:04:55,434 --> 00:04:58,932
+122
+00:07:17,218 --> 00:07:20,716
 The overfitting gap agrees: k-nearest
 
-81
-00:04:58,932 --> 00:05:03,186
+123
+00:07:20,716 --> 00:07:24,970
 neighbours falls from 0.391 training
 accuracy
 
-82
-00:05:03,186 --> 00:05:07,818
+124
+00:07:24,970 --> 00:07:29,602
 to 0.165 validation; the SVM from 0.581 to
 0.234.
 
-83
-00:05:08,618 --> 00:05:10,490
+125
+00:07:30,402 --> 00:07:33,138
+Is the SVM significantly better than the
+baseline?
+
+126
+00:07:33,488 --> 00:07:35,824
+We resample whole test groups 5,000
+
+127
+00:07:35,824 --> 00:07:38,960
+times, and score both models on the same
+draws.
+
+128
+00:07:39,310 --> 00:07:43,055
+Every 95 percent interval of the difference
+includes zero,
+
+129
+00:07:43,055 --> 00:07:44,734
+so H zero is not rejected.
+
+130
+00:07:45,084 --> 00:07:49,330
+A shuffled-label test does find weak signal,
+with p below 0.001,
+
+131
+00:07:49,330 --> 00:07:52,116
+but it is not enough to beat the baseline.
+
+132
+00:07:52,916 --> 00:07:54,264
+Which features matter?
+
+133
+00:07:54,264 --> 00:07:58,532
+Permutation importance shuffles one feature
+at a time and measures the drop.
+
+134
+00:07:58,882 --> 00:08:01,475
+Only 1 of 63 features is clearly above
+
+135
+00:08:01,475 --> 00:08:04,546
+zero. There is no stable fingerprint to
+rank.
+
+136
+00:08:05,346 --> 00:08:09,250
+The ablation repeats the whole protocol for
+magnitude, phase,
+
+137
+00:08:09,250 --> 00:08:11,298
+spectrum and their combinations.
+
+138
+00:08:11,648 --> 00:08:15,150
+The preamble spectrum scores best, at 0.062
+macro F1,
+
+139
+00:08:15,150 --> 00:08:17,265
+but the gap is within the noise,
+
+140
+00:08:17,265 --> 00:08:21,032
+and choosing it now would mean selecting on
+the test set.
+
+141
+00:08:21,382 --> 00:08:24,982
+Only the full-burst sets jump, because they
+can read the address.
+
+142
+00:08:25,782 --> 00:08:27,654
 And now the trap.
 
-84
-00:05:10,840 --> 00:05:15,061
+143
+00:08:28,004 --> 00:08:32,225
 With the full burst, including the data
 block,
 
-85
-00:05:15,061 --> 00:05:19,648
+144
+00:08:32,225 --> 00:08:36,812
 SVM accuracy jumps to 0.912 and macro F1 to
 0.724.
 
-86
-00:05:19,998 --> 00:05:23,142
+145
+00:08:37,162 --> 00:08:40,306
 That looks like success. It is not
 fingerprinting.
 
-87
-00:05:23,492 --> 00:05:26,470
+146
+00:08:40,656 --> 00:08:43,634
 Samples 64 to 160 can carry the 24-bit
 
-88
-00:05:26,470 --> 00:05:29,684
+147
+00:08:43,634 --> 00:08:46,848
 address, so the model can read the label.
 
-89
-00:05:30,034 --> 00:05:33,369
+148
+00:08:47,198 --> 00:08:50,533
 The proof: zeroing all 448 data samples
 leaves
 
-90
-00:05:33,369 --> 00:05:36,922
+149
+00:08:50,533 --> 00:08:54,086
 the preamble features unchanged, difference
 zero.
 
-91
-00:05:37,272 --> 00:05:39,816
+150
+00:08:54,436 --> 00:08:56,980
 The preamble never contains the address.
 
-92
-00:05:40,616 --> 00:05:43,280
+151
+00:08:57,780 --> 00:09:01,007
+To compare like with like, we keep the split
+and the model,
+
+152
+00:09:01,007 --> 00:09:02,484
+and change only the window.
+
+153
+00:09:02,834 --> 00:09:05,402
+On the notebook split,
+
+154
+00:09:05,402 --> 00:09:11,500
+the full burst reaches 0.909 accuracy and
+0.716 macro F1.
+
+155
+00:09:11,500 --> 00:09:15,458
+The preamble reaches 0.381 and 0.050.
+
+156
+00:09:16,258 --> 00:09:18,922
 The Streamlit demo shows three regimes.
 
-93
-00:05:43,630 --> 00:05:49,942
+157
+00:09:19,272 --> 00:09:25,584
 Ideal, with leakage: 0.912 accuracy, burst
 1412 predicted correctly.
 
-94
-00:05:50,292 --> 00:05:53,554
+158
+00:09:25,934 --> 00:09:29,196
 Average, honest preamble: 0.332,
 
-95
-00:05:53,554 --> 00:05:58,548
+159
+00:09:29,196 --> 00:09:34,190
 burst 1854 correct, burst 2313 confidently
 wrong.
 
-96
-00:05:58,898 --> 00:06:02,040
+160
+00:09:34,540 --> 00:09:37,682
 Bad, phase only with k equals 1: 0.182,
 
-97
-00:06:02,040 --> 00:06:05,906
+161
+00:09:37,682 --> 00:09:41,548
 one hundred percent vote share, and still
 wrong.
 
-98
-00:06:06,706 --> 00:06:08,578
+162
+00:09:42,348 --> 00:09:47,292
+Why does the app show 0.332, and the
+notebook 0.381?
+
+163
+00:09:47,642 --> 00:09:51,350
+One change explains it: the regularisation
+constant C.
+
+164
+00:09:51,350 --> 00:09:54,852
+With C equal to 1, the app data give exactly
+0.381.
+
+165
+00:09:54,852 --> 00:09:58,010
+Cleaning three bursts barely moves the
+result.
+
+166
+00:09:58,810 --> 00:10:00,682
+The limitations are real.
+
+167
+00:10:01,032 --> 00:10:05,597
+SVM accuracy rises from 0.29 to 0.45 with
+signal-to-noise ratio,
+
+168
+00:10:05,597 --> 00:10:08,094
+and the clearest advantage over the
+
+169
+00:10:08,094 --> 00:10:11,232
+baseline appears only in the cleanest third.
+
+170
+00:10:11,582 --> 00:10:14,891
+37 of 47 capture groups contain a single
+aircraft,
+
+171
+00:10:14,891 --> 00:10:18,134
+so aircraft and recording session are
+confounded.
+
+172
+00:10:18,484 --> 00:10:20,893
+With 18 aircraft and 13 test groups,
+
+173
+00:10:20,893 --> 00:10:25,444
+the claim is limited to unseen capture
+groups, not unseen receivers.
+
+174
+00:10:26,244 --> 00:10:28,116
 So what is the answer?
 
-99
-00:06:08,928 --> 00:06:13,248
+175
+00:10:28,466 --> 00:10:32,786
 With these features, the preamble alone does
 not identify the transmitter.
 
-100
-00:06:13,598 --> 00:06:15,426
+176
+00:10:33,136 --> 00:10:34,964
 Performance sits at the majority
 
-101
-00:06:15,426 --> 00:06:18,110
+177
+00:10:34,964 --> 00:10:37,648
 baseline, and the confidence intervals
 overlap.
 
-102
-00:06:18,460 --> 00:06:20,332
+178
+00:10:37,998 --> 00:10:39,870
 That is not a bug.
 
-103
-00:06:20,682 --> 00:06:22,311
+179
+00:10:40,220 --> 00:10:41,849
 The preamble is identical by
 
-104
-00:06:22,311 --> 00:06:25,279
+180
+00:10:41,849 --> 00:10:44,817
 specification, and transmitter differences
 are weak
 
-105
-00:06:25,279 --> 00:06:27,258
+181
+00:10:44,817 --> 00:10:46,796
 against noise and channel effects.
 
-106
-00:06:27,608 --> 00:06:29,528
+182
+00:10:47,146 --> 00:10:49,066
 Grouped cross-validation is also
 
-107
-00:06:29,528 --> 00:06:32,288
+183
+00:10:49,066 --> 00:10:51,826
 pessimistic: some classes have only one
 group.
 
-108
-00:06:32,638 --> 00:06:37,102
+184
+00:10:52,176 --> 00:10:56,640
 A low, well-audited result is more valuable
 than a high, contaminated one.
 
-109
-00:06:37,452 --> 00:06:41,641
+185
+00:10:56,990 --> 00:11:01,179
 Next iteration: spectral features, energy
 per pulse, relative phase,
 
-110
-00:06:41,641 --> 00:06:43,859
+186
+00:11:01,179 --> 00:11:03,397
 correlation with the ideal preamble,
 
-111
-00:06:43,859 --> 00:06:47,124
+187
+00:11:03,397 --> 00:11:06,662
 and the same leakage audit before any
 accuracy claim.
 
-112
-00:06:47,924 --> 00:06:52,323
+188
+00:11:07,462 --> 00:11:11,686
+The sources we cite are listed on screen,
+and with links in the repository.
+
+189
+00:11:12,486 --> 00:11:16,885
 Everything is reproducible: the notebook,
 the Streamlit app and the bilingual
 
-113
-00:06:52,323 --> 00:06:54,380
+190
+00:11:16,885 --> 00:11:18,942
 documentation are in the repository.
 
-114
-00:06:54,730 --> 00:06:56,602
+191
+00:11:19,292 --> 00:11:21,164
 Thank you for watching.
 

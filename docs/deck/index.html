@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMINAi · Can a radio fingerprint an aircraft?</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="stage">
+
+<!-- ============================================================ P1 · INTRODUCTION -->
+
+<section class="slide" data-presenter="1" data-time="30">
+  <div class="kicker">LUMINAi challenge · ADS-B transmitter identification</div>
+  <h1 style="font-size:3.6rem;margin-top:2.2rem">Can a radio<br>fingerprint an aircraft?</h1>
+  <p class="muted" style="font-size:1.25rem;max-width:44rem">Predicting the 24-bit ICAO address from the 8 µs preamble of a 1090 MHz burst — without reading the message.</p>
+  <p class="amber" style="font-weight:700">Receive only. Nothing was transmitted on 1090 MHz.</p>
+  <div class="kpis" style="margin-top:auto;max-width:56rem">
+    <div class="kpi"><b data-bind="dataset.recordings" data-fmt="int"></b><span>IQ recordings</span></div>
+    <div class="kpi"><b data-bind="dataset.detections_df17" data-fmt="int"></b><span>DF17 bursts</span></div>
+    <div class="kpi"><b>63</b><span>preamble features</span></div>
+    <div class="kpi"><b data-bind="split.classes" data-fmt="int"></b><span>aircraft tested</span></div>
+  </div>
+  <p class="tiny dim">Press <b>?</b> for controls · <b>P</b> opens the presenter view · <b>O</b> overview</p>
+  <aside class="notes">Open with the question. One sentence on what we predict and from what. Mention receive-only once. Then: "Let us start with what ADS-B is."</aside>
+</section>
+
+<section class="slide" data-presenter="1" data-time="60" data-viz="adsb">
+  <div class="kicker">Introduction · the system</div>
+  <h2>ADS-B: every aircraft broadcasts who and where it is</h2>
+  <div class="grid g-13">
+    <div class="card">
+      <ul class="clean">
+        <li><b>Automatic Dependent Surveillance–Broadcast.</b> The aircraft computes its position (GNSS) and broadcasts it about twice per second.</li>
+        <li>Mode S <b>extended squitter</b> on <b>1090 MHz</b>: downlink format <b>17</b>, 112 bits, 120 µs.</li>
+        <li>Received by ground stations, other aircraft and anyone with an SDR.</li>
+        <li>Mandated in Europe and the US for most airspace (RTCA DO-260B; ICAO Annex 10 Vol. IV).</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>The 112-bit DF17 message — hover a field</h3>
+      <div class="chart" style="max-height:9rem"></div>
+      <p class="field-info small" style="min-height:2.4rem">Hover a field.</p>
+      <p class="small muted">Our label is the <b class="red">ICAO</b> field. The model must <b>not</b> read it from the signal: that would be decoding, not fingerprinting.</p>
+    </div>
+  </div>
+  <aside class="notes">Explain ADS-B in plain words: aircraft shout their identity and position. Hover the ICAO field: that 24-bit number is our label. Key point: decoding it is trivial; we want to recognise the transmitter WITHOUT decoding.</aside>
+</section>
+
+<section class="slide" data-presenter="1" data-time="60" data-viz="spoof">
+  <div class="kicker">Introduction · the vulnerability</div>
+  <h2>No authentication: anyone can claim to be any aircraft</h2>
+  <div class="grid g2">
+    <div class="card">
+      <ul class="clean">
+        <li>ADS-B has <b>no encryption and no signature</b>: the ICAO address is just a number in the message.</li>
+        <li>A low-cost SDR can <b>inject ghost aircraft</b>, impersonate a real address or alter positions.</li>
+        <li>Demonstrated experimentally (Schäfer et al., 2013; Costin &amp; Francillon, 2012) and surveyed by Strohmeier et al. (2015).</li>
+        <li>Changing the protocol takes decades of certification — so <b>physical-layer checks</b> that need no protocol change are attractive.</li>
+      </ul>
+      <div class="callout">Question: can the <b>radio signal itself</b> reveal who really sent a message?</div>
+    </div>
+    <div class="card red">
+      <div class="controls"></div>
+      <div class="chart"></div>
+    </div>
+  </div>
+  <aside class="notes">Click "Inject ghost aircraft". The receiver sees identical messages: nothing in the content tells real from fake. That motivates looking at the waveform, not the bits.</aside>
+</section>
+
+<section class="slide" data-presenter="1" data-time="60" data-viz="rff">
+  <div class="kicker">Introduction · the idea</div>
+  <h2>Radio-frequency fingerprinting</h2>
+  <div class="grid g2">
+    <div class="card">
+      <ul class="clean">
+        <li>Every transmitter has <b>analog imperfections</b>: oscillator offset, amplifier non-linearity, filter shape, pulse rise time.</li>
+        <li>They leave a small, <b>hard-to-forge signature</b> in the waveform (Soltanieh et al., 2020; Jagannath et al., 2022).</li>
+        <li>For ADS-B, phase patterns and transponder behaviour have been used to separate aircraft (Leonardi et al., 2017; Strohmeier &amp; Martinovic, 2015).</li>
+        <li>The <b>preamble</b> is fixed by the standard, so any difference between aircraft must come from the hardware or the channel — not from the message.</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Ideal preamble vs measured mean of two aircraft (real data)</h3>
+      <div class="chart"></div>
+      <p class="legend small"></p>
+    </div>
+  </div>
+  <aside class="notes">The dashed line is the ideal preamble from the specification: four 0.5 µs pulses. The coloured lines are the real average preambles of two aircraft. The question is whether these small differences are stable enough to identify a transmitter.</aside>
+</section>
+
+<section class="slide" data-presenter="1" data-time="45" data-viz="vote">
+  <div class="kicker">Introduction · objective and hypothesis</div>
+  <h2>What we test</h2>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3>Objective</h3>
+      <p>Predict the <b>ICAO address</b> of a DF17 burst using <b>only the 32 preamble samples</b>, and evaluate it on <b>capture groups never seen in training</b>.</p>
+      <div class="eq"><b>H₀</b>: a classifier on the 63 preamble features is <b>no better</b> than the majority baseline.</div>
+      <div class="eq"><b>H₁</b>: it is better (macro F1 and balanced accuracy).</div>
+      <p class="small muted">Decision rule: reject H₀ only if the 95 % paired group-bootstrap interval of (model − baseline) is above 0 on the held-out test, evaluated once.</p>
+    </div>
+    <div class="card">
+      <h3>Your prediction — before the results</h3>
+      <p class="small muted">Will the preamble beat the baseline?</p>
+      <div class="vote">
+        <button class="chip" data-v="above">Above baseline</button>
+        <button class="chip" data-v="at">At baseline</button>
+        <button class="chip" data-v="below">Below baseline</button>
+      </div>
+      <p class="vote-out small muted"></p>
+      <button class="chip vote-reset tiny" style="align-self:flex-start">reset</button>
+      <div class="callout cyan">We will come back to your answer at the end.</div>
+    </div>
+  </div>
+  <aside class="notes">State H0 and H1 clearly. Ask the jury to predict. Tap a button per raised hand. Hand over to Presenter 2: "To answer this we first need to understand the signal and the data."</aside>
+</section>
+
+<!-- ============================================================ P2 · THEORY & DATA -->
+
+<section class="slide" data-presenter="2" data-time="45" data-viz="burst">
+  <div class="kicker">Methodology 1/5 · signal</div>
+  <h2>One burst = 480 IQ samples = 120 µs</h2>
+  <div class="card" style="flex:1">
+    <div class="chart"></div>
+    <div class="controls" style="margin-top:.6rem">
+      <label>Samples the features are allowed to see: 0 … N</label>
+      <input type="range" min="32" max="479" value="32">
+    </div>
+    <p class="window-out small"></p>
+  </div>
+  <p class="small muted">4 MS/s around 1090 MHz · preamble = samples 0–31 (8 µs) · data block = 448 samples (112 bits, PPM) · a real DF17 burst from 3F54D2.</p>
+  <aside class="notes">Drag the slider to the right: as soon as the window passes sample 64, the features can see the bits of the ICAO address. That is why the honest model stops at 32.</aside>
+</section>
+
+<section class="slide" data-presenter="2" data-time="55" data-viz="dataset">
+  <div class="kicker">Methodology 2/5 · dataset</div>
+  <h2>Heavy imbalance: few aircraft, few independent captures</h2>
+  <div class="kpis">
+    <div class="kpi"><b data-bind="dataset.recordings" data-fmt="int"></b><span>recordings</span></div>
+    <div class="kpi"><b data-bind="dataset.detections_df17" data-fmt="int"></b><span>DF17 bursts</span></div>
+    <div class="kpi"><b>40</b><span>ICAO addresses</span></div>
+    <div class="kpi"><b>75</b><span>capture groups</span></div>
+    <div class="kpi"><b data-bind="dataset.usable_after_cleaning" data-fmt="int"></b><span>aircraft in 2+ groups</span></div>
+  </div>
+  <div class="card" style="flex:1">
+    <div class="controls"></div>
+    <div class="chart"></div>
+  </div>
+  <p class="small muted">Cyan = usable (seen in 2+ capture groups) · grey = a single group, cannot be tested on unseen captures. Hover a bar.</p>
+  <aside class="notes">Toggle bursts vs groups. One aircraft dominates; most have one or two groups. Only aircraft seen in at least two capture groups can appear in both train and test.</aside>
+</section>
+
+<section class="slide" data-presenter="2" data-time="35" data-viz="split">
+  <div class="kicker">Methodology 3/5 · split</div>
+  <h2>Split whole capture groups, never single bursts</h2>
+  <div class="grid g-13">
+    <div class="card">
+      <ul class="clean">
+        <li>Overlapping recordings are merged into a <b>capture group</b>: same session, possibly the same transmission.</li>
+        <li>Train: <b data-bind="split.train" data-fmt="int"></b> bursts in <b data-bind="split.train_groups" data-fmt="int"></b> groups.</li>
+        <li>Test: <b data-bind="split.test" data-fmt="int"></b> bursts in <b data-bind="split.test_groups" data-fmt="int"></b> groups.</li>
+        <li>Audit: 0 shared groups, 0 shared (address, timestamp), 0 identical waveforms.</li>
+        <li>Cleaning: <b data-bind="dataset.cleaning.removed" data-fmt="int"></b> bursts below 10 dB SNR.</li>
+      </ul>
+      <div class="callout">Grouped CV for dependent data: Roberts et al. (2017).</div>
+    </div>
+    <div class="card accent">
+      <h3>Train (cyan) vs test (violet) bursts per aircraft · log scale</h3>
+      <div class="chart"></div>
+    </div>
+  </div>
+  <aside class="notes">If one recording were split between train and test, the model could memorise the session. So entire groups move together. Every tested aircraft appears on both sides.</aside>
+</section>
+
+<section class="slide" data-presenter="2" data-time="65" data-viz="fe">
+  <div class="kicker">Methodology 4/5 · feature engineering</div>
+  <h2>From 32 complex samples to 63 features</h2>
+  <div class="controls">
+    <label class="n-out mono" style="min-width:10rem"></label>
+    <input type="range" min="0" max="31" value="1" style="flex:1">
+  </div>
+  <div class="grid g3" style="flex:1">
+    <div class="card"><h3>1 · IQ sample x[n] = I + jQ</h3><div class="chart"></div></div>
+    <div class="card accent"><h3>2 · magnitude, normalised (32)</h3><div class="chart"></div></div>
+    <div class="card"><h3>3 · phase increment (31)</h3><div class="chart"></div></div>
+  </div>
+  <div class="eq eq-m"></div>
+  <div class="eq eq-p"></div>
+  <p class="tiny muted">Normalising by the <b>preamble</b> peak removes distance/gain; differencing the unwrapped phase removes the unknown carrier phase. 32 + 31 = 63. No sample after index 31 is used.</p>
+  <aside class="notes">Drag n. Left: the raw complex sample. Middle: its magnitude divided by the preamble peak. Right: the phase change to the next sample. The equations update with the real numbers of this burst.</aside>
+</section>
+
+<section class="slide" data-presenter="2" data-time="50" data-viz="eda">
+  <div class="kicker">Methodology 5/5 · exploratory analysis</div>
+  <h2>Same aircraft vs different aircraft</h2>
+  <div class="controls"></div>
+  <div class="grid g2" style="flex:1">
+    <div class="card"><h3>Mean preamble ± 1 std</h3><div class="chart profiles"></div><p class="legend tiny"></p></div>
+    <div class="card"><h3>How far apart are two bursts?</h3><div class="chart dist"></div></div>
+  </div>
+  <div class="callout">A usable fingerprint would put the amber curve (same aircraft, other capture) next to green and far from red. The three medians are almost equal: <b data-bind="distances.hist.same_aircraft_same_group.median" data-fmt="2"></b> · <b data-bind="distances.hist.same_aircraft_other_group.median" data-fmt="2"></b> · <b data-bind="distances.hist.other_aircraft.median" data-fmt="2"></b>.</div>
+  <aside class="notes">Switch between different aircraft and the same aircraft across captures. The mean curves overlap and the bands are wide. On the right, the three distance distributions almost coincide: a burst from the same aircraft is barely closer than a burst from a different aircraft.</aside>
+</section>
+
+<section class="slide" data-presenter="2" data-time="50" data-viz="pca">
+  <div class="kicker">Exploratory analysis · PCA</div>
+  <h2>No clear clusters — by aircraft or by capture</h2>
+  <div class="controls"></div>
+  <div class="grid g-31" style="flex:1">
+    <div class="card"><div class="chart scatter"></div></div>
+    <div class="card">
+      <h3>Click a legend item to isolate it</h3>
+      <div class="legend controls" style="max-height:13rem;overflow:auto"></div>
+      <h3 style="margin-top:.6rem">Nearest neighbour of each burst (63-D)</h3>
+      <div class="chart nn" style="max-height:4.6rem"></div>
+    </div>
+  </div>
+  <aside class="notes">Colour by aircraft, then by capture group: neither gives clean clusters. The first two components explain under 19 % of the variance. The bar: three quarters of nearest neighbours are a different aircraft from a different capture. Same aircraft is only slightly above chance. This is the core difficulty. Hand over to Presenter 3.</aside>
+</section>
+
+<!-- ============================================================ P3 · MODELS -->
+
+<section class="slide" data-presenter="3" data-time="30" data-viz="pipeline">
+  <div class="kicker">Models · pipeline</div>
+  <h2>From recording to one honest test score</h2>
+  <div class="flow">
+    <div class="step" data-detail="140 headerless complex64 files, 4 MS/s, 1090 MHz. Burst offset = (timestamp − start_time) × sample_rate."><b>1 · Load</b><span>IQ + SQLite index</span></div><div class="arrow">→</div>
+    <div class="step" data-detail="DF17 only (first 5 bits = 17); label = message[2:8]; 3 bursts removed for SNR &lt; 10 dB."><b>2 · Clean</b><span>DF17 · SNR ≥ 10 dB</span></div><div class="arrow">→</div>
+    <div class="step" data-detail="32 normalised magnitudes + 31 phase increments from samples 0–31 only."><b>3 · Features</b><span>63 per burst</span></div><div class="arrow">→</div>
+    <div class="step" data-detail="Whole capture groups go to one side; every tested aircraft keeps a training group."><b>4 · Split</b><span>by capture group</span></div><div class="arrow">→</div>
+    <div class="step" data-detail="GroupKFold(5) on the training groups only; criterion: macro F1. k-NN k = 1…25, SVM C × γ grid."><b>5 · Select</b><span>grouped CV</span></div><div class="arrow">→</div>
+    <div class="step" data-detail="One evaluation on the held-out groups: accuracy, balanced accuracy, macro F1, confusion matrix, bootstrap CIs."><b>6 · Test once</b><span>held-out groups</span></div>
+  </div>
+  <div class="card accent" style="margin-top:1rem"><p class="step-out" style="margin:0;font-size:1.05rem"></p></div>
+  <p class="muted small" style="margin-top:auto">Libraries: NumPy, SciPy, matplotlib, scikit-learn (Pedregosa et al., 2011). Code: <span class="mono">src/luminai/</span>, notebook <span class="mono">preamble_fingerprint.ipynb</span>.</p>
+  <aside class="notes">Walk through the six steps quickly by hovering each. Emphasise that steps 5 and 6 never mix: selection uses training groups only.</aside>
+</section>
+
+<section class="slide" data-presenter="3" data-time="65" data-viz="selection">
+  <div class="kicker">Models · algorithms and hyperparameters</div>
+  <h2>Two families, chosen by grouped cross-validation</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card">
+      <h3>k-NN (StandardScaler → k neighbours) · k = 1…25</h3>
+      <div class="chart k"></div>
+      <p class="small muted">Best <b class="amber">k = <span data-bind="selection.best_k" data-fmt="0"></span></b>, CV macro F1 <span data-bind="selection.knn_cv"></span>. Local, non-parametric: are similar preambles close?</p>
+    </div>
+    <div class="card">
+      <h3>RBF SVM (StandardScaler → SVC) · C × γ</h3>
+      <div class="chart svm"></div>
+      <p class="small muted">Best <b class="amber">C = <span data-bind="selection.svm_best.C" data-fmt="0"></span>, γ = scale</b>, CV macro F1 <span data-bind="selection.svm_cv"></span>. Non-linear margin; C and γ control overfitting.</p>
+    </div>
+  </div>
+  <div class="callout">Criterion: macro F1 on GroupKFold(5) over training groups. The SVM wins on CV, so it is the final model — chosen before seeing the test.</div>
+  <aside class="notes">Why these two: k-NN tests the fingerprint idea directly; the SVM is a strong classical model for small data. Deep nets need far more data; forests overfit here. Point at the amber marker: that is the selected setting.</aside>
+</section>
+
+<section class="slide" data-presenter="3" data-time="75" data-viz="evaluation">
+  <div class="kicker">Models · evaluation on the held-out test</div>
+  <h2>Confusion matrix, precision, recall, F1</h2>
+  <div class="controls"></div>
+  <div class="grid g2" style="flex:1">
+    <div class="card"><div class="chart cm"></div></div>
+    <div class="card">
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><b class="m-acc"></b><span>accuracy</span></div>
+        <div class="kpi"><b class="m-bal"></b><span>balanced accuracy</span></div>
+        <div class="kpi"><b class="m-f1"></b><span>macro F1</span></div>
+      </div>
+      <div style="overflow:auto;flex:1"><table class="data"></table></div>
+    </div>
+  </div>
+  <p class="tiny muted">Rows = recorded aircraft, columns = predicted. Green diagonal = correct. Click a column header to sort.</p>
+  <aside class="notes">Switch between baseline, k-NN and SVM. Accuracy looks similar because one aircraft dominates the test. Balanced accuracy and macro F1 weight all 18 aircraft equally: they reveal that almost every class has recall 0.</aside>
+</section>
+
+<section class="slide" data-presenter="3" data-time="50" data-viz="importance">
+  <div class="kicker">Models · feature importance</div>
+  <h2>Which of the 63 features matter?</h2>
+  <div class="controls"></div>
+  <div class="card" style="flex:1"><div class="chart"></div></div>
+  <p class="small muted">Permutation importance (Breiman, 2001; Fisher et al., 2019) of the final SVM on the test set: drop in balanced accuracy when one feature is shuffled, 30 repeats. Faded bars are within 2 std of zero.
+    Features clearly above zero: <b data-bind="importance.block.n_positive_beyond_2std" data-fmt="int"></b> of 63.</p>
+  <aside class="notes">Most bars are at zero with error bars crossing zero: no single feature carries a stable signal. Do not read this as a ranking; it is evidence that the model has little to rely on.</aside>
+</section>
+
+<section class="slide" data-presenter="3" data-time="60" data-viz="ablation">
+  <div class="kicker">Models · ablation study</div>
+  <h2>Magnitude, phase, spectrum and their combinations</h2>
+  <div class="controls"></div>
+  <div class="card" style="flex:1"><div class="chart"></div></div>
+  <p class="small muted">Same split, same protocol: an RBF SVM tuned by grouped CV for every feature set, then one test. Amber = the main model. Toggle the leaky sets to see what the data block adds.</p>
+  <aside class="notes">Preamble spectrum is the best preamble set (macro F1 about 0.06), but the gap to the baseline is within the noise and choosing it now would be selection on the test. Pulse energy had the best CV score and the worst test score: a reminder of how unstable these small numbers are. Turn on the leaky sets: the bars jump. That jump is the address, not the transmitter.</aside>
+</section>
+
+<section class="slide" data-presenter="3" data-time="35" data-viz="appnb">
+  <div class="kicker">Models · sensitivity to C</div>
+  <h2>Why 0.381 in the notebook and 0.332 in Streamlit?</h2>
+  <div class="grid g2" style="flex:1;grid-template-rows:1fr 1fr">
+    <div class="card cell" data-key="raw_C10_app"><h3>All bursts · C = 10 <span class="pill amber">Streamlit</span></h3><p class="big"><span class="acc"></span></p><p class="small">macro F1 <b class="f1"></b></p><p class="tiny muted n"></p></div>
+    <div class="card cell" data-key="raw_C1"><h3>All bursts · C = 1</h3><p class="big"><span class="acc"></span></p><p class="small">macro F1 <b class="f1"></b></p><p class="tiny muted n"></p></div>
+    <div class="card cell" data-key="clean_C10"><h3>Cleaned, usable · C = 10</h3><p class="big"><span class="acc"></span></p><p class="small">macro F1 <b class="f1"></b></p><p class="tiny muted n"></p></div>
+    <div class="card cell green" data-key="clean_C1_notebook"><h3>Cleaned, usable · C = 1 <span class="pill green">Notebook</span></h3><p class="big"><span class="acc"></span></p><p class="small">macro F1 <b class="f1"></b></p><p class="tiny muted n"></p></div>
+  </div>
+  <p class="small muted"><b class="amber">One change explains it: C.</b> With C = 1, the uncleaned app data give exactly the notebook result; cleaning 3 bursts barely moves anything. The app's C = 10 is an interactive default, not the CV choice. All four sit near the <span data-bind="test.baseline.accuracy"></span> baseline.</p>
+  <aside class="notes">Read the columns: C = 1 gives 0.381 with or without cleaning; C = 10 gives about 0.33 with or without cleaning. So the gap is the regularisation constant, not the data. None of the four cells changes the conclusion. Hand over to Presenter 4.</aside>
+</section>
+
+<!-- ============================================================ P4 · RESULTS & CRITIQUE -->
+
+<section class="slide" data-presenter="4" data-time="40" data-viz="leakage">
+  <div class="kicker">Results · data leakage</div>
+  <h2>91 % that means nothing, 38 % that means something</h2>
+  <div class="controls"></div>
+  <div class="grid g-31" style="flex:1">
+    <div class="card"><div class="chart"></div></div>
+    <div class="card red">
+      <h3>Why the full burst is leakage</h3>
+      <ul class="clean small">
+        <li>Samples 64–160 carry the 24-bit <b>ICAO address</b> — the label itself.</li>
+        <li>The SVM learns to <b>read</b> the address, not to recognise the transmitter.</li>
+        <li>Proof for our features: zeroing samples 32–479 leaves all 63 values <b>identical</b>.</li>
+        <li>Leakage as a cause of over-optimistic ML: Kaufman et al. (2012); Kapoor &amp; Narayanan (2023).</li>
+      </ul>
+      <div class="callout red">Compare like with like: same split, same model, only the input window changes.</div>
+    </div>
+  </div>
+  <aside class="notes">Show the notebook split first, then the Streamlit split where 0.912 comes from. The fair comparison is within one split. The macro F1 gap is the clearest sign.</aside>
+</section>
+
+<section class="slide" data-presenter="4" data-time="35" data-viz="stats">
+  <div class="kicker">Results · statistical validation</div>
+  <h2>Is the model significantly better than the baseline?</h2>
+  <div class="grid g-31" style="flex:1">
+    <div class="card"><h3>Paired group bootstrap: model − baseline, 95 % CI (5,000 resamples of the test groups)</h3><div class="chart"></div></div>
+    <div class="card">
+      <h3>Reading it</h3>
+      <ul class="clean small">
+        <li>Resampling <b>whole test groups</b>, because bursts of one capture are correlated (Efron &amp; Tibshirani, 1993).</li>
+        <li>Paired: both models are scored on the same resampled bursts.</li>
+        <li>Only <span data-bind="split.test_groups" data-fmt="int"></span> test groups: wide intervals.</li>
+        <li>Label-permutation test, SVM macro F1: p = <b data-bind="statistics.label_permutation.svm.p_value" data-fmt="4"></b> (observed <span data-bind="statistics.label_permutation.svm.observed"></span> vs shuffled <span data-bind="statistics.label_permutation.svm.null_mean"></span>). Weak signal beyond random labels — driven by the 2 largest classes, and burst-level shuffling ignores group correlation.</li>
+      </ul>
+      <div class="callout">Decision: every interval includes 0 ⇒ we do <b>not</b> reject H₀. Some signal, but not better than the baseline.</div>
+    </div>
+  </div>
+  <aside class="notes">Hover each dot. Read the decision rule from slide 5 and apply it. Be explicit about the permutation p-value: it says whether predictions beat shuffled labels, not whether they beat the baseline.</aside>
+</section>
+
+<section class="slide" data-presenter="4" data-time="35" data-viz="snr">
+  <div class="kicker">Critique · limitations</div>
+  <h2>Noise, capture conditions, generalisation</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card"><h3>Test accuracy by SNR tercile</h3><div class="chart"></div></div>
+    <div class="card">
+      <ul class="clean small">
+        <li><b>Noise:</b> 8 µs at 4 MS/s = 32 samples; transmitter differences are small against noise and multipath.</li>
+        <li><b>Capture conditions:</b> <span data-bind="neighbour_audit.groups_single_aircraft" data-fmt="int"></span> of <span data-bind="neighbour_audit.groups" data-fmt="int"></span> capture groups contain a single aircraft (<span data-bind="neighbour_audit.dominant_aircraft_share" data-fmt="pct0"></span> of bursts belong to their group's dominant aircraft), so aircraft and session are confounded.</li>
+        <li><b>Generalisation:</b> <span data-bind="split.classes" data-fmt="int"></span> aircraft, <span data-bind="split.test_groups" data-fmt="int"></span> test groups, several classes with one training group.</li>
+        <li><b>Resolution:</b> 4 MS/s limits rise-time and frequency-offset estimates.</li>
+        <li><b>Claim scope:</b> "unseen capture groups", not "unseen receivers".</li>
+      </ul>
+      <div class="callout cyan">Next: more captures per aircraft, CFO and rise-time features, a held-out receiver.</div>
+    </div>
+  </div>
+  <aside class="notes">SVM accuracy rises with SNR, from about 0.29 to 0.45, and only the top tercile is above the baseline: consistent with noise limiting the signal, but three bins are not proof. Then the confound: within a capture, aircraft and session move together. Close with the next experiments.</aside>
+</section>
+
+<section class="slide" data-presenter="4" data-time="30" data-viz="recall">
+  <div class="kicker">Conclusion</div>
+  <h2>An honest negative result</h2>
+  <div class="grid g3" style="flex:1">
+    <div class="card green"><h3>Answer</h3><p class="huge green"><span data-bind="test.svm.accuracy"></span></p><p>SVM accuracy on unseen captures vs <b data-bind="test.baseline.accuracy"></b> baseline · macro F1 <b data-bind="test.svm.macro_f1"></b>.</p><p class="small muted">H₀ is not rejected: with these features, the preamble alone does not identify the transmitter.</p></div>
+    <div class="card red"><h3>The trap</h3><p class="huge red" data-bind="app_vs_notebook.raw_C10_full_burst_leaky.accuracy"></p><p>Full burst = reading the address. We show it only as a warning.</p></div>
+    <div class="card accent"><h3>Contribution</h3><ul class="clean small"><li>Leak-proof, group-disjoint protocol</li><li>Audit + ablation + statistics</li><li>Reproducible notebook, app, video</li><li>A baseline the next features must beat</li></ul></div>
+  </div>
+  <p class="recall-out" style="font-size:1.05rem"></p>
+  <aside class="notes">Recall the audience vote. Three takeaways: the answer, the trap, the contribution. Invite questions.</aside>
+</section>
+
+<section class="slide" data-presenter="4" data-time="10">
+  <div class="kicker">References · questions</div>
+  <h2>References</h2>
+  <div class="refs">
+    <p>Breiman, L. (2001). Random forests. <i>Machine Learning</i>, 45(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">doi:10.1023/A:1010933404324</a></p>
+    <p>Costin, A., &amp; Francillon, A. (2012). Ghost in the air(traffic): On insecurity of ADS-B protocol and practical attacks on ADS-B devices. <i>Black Hat USA</i> (white paper). <a href="https://s3.eurecom.fr/docs/bh12us_costin.pdf">eurecom.fr</a></p>
+    <p>Efron, B., &amp; Tibshirani, R. J. (1993). <i>An Introduction to the Bootstrap</i>. Chapman &amp; Hall/CRC. <a href="https://doi.org/10.1201/9780429246593">doi:10.1201/9780429246593</a></p>
+    <p>Fisher, A., Rudin, C., &amp; Dominici, F. (2019). All models are wrong, but many are useful. <i>JMLR</i>, 20(177), 1–81. <a href="https://jmlr.org/papers/v20/18-760.html">jmlr.org</a></p>
+    <p>ICAO (2014). <i>Annex 10, Vol. IV: Surveillance and Collision Avoidance Systems</i> (5th ed.).</p>
+    <p>Jagannath, A., Jagannath, J., &amp; Kumar, P. S. P. V. (2022). A comprehensive survey on radio frequency (RF) fingerprinting. <i>Computer Networks</i>, 219, 109455. <a href="https://doi.org/10.1016/j.comnet.2022.109455">doi:10.1016/j.comnet.2022.109455</a></p>
+    <p>Kapoor, S., &amp; Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. <i>Patterns</i>, 4(9), 100804. <a href="https://doi.org/10.1016/j.patter.2023.100804">doi:10.1016/j.patter.2023.100804</a></p>
+    <p>Kaufman, S., Rosset, S., Perlich, C., &amp; Stitelman, O. (2012). Leakage in data mining. <i>ACM TKDD</i>, 6(4), 15. <a href="https://doi.org/10.1145/2382577.2382579">doi:10.1145/2382577.2382579</a></p>
+    <p>Leonardi, M., Di Gregorio, L., &amp; Di Fausto, D. (2017). Air traffic security: Aircraft classification using ADS-B message's phase-pattern. <i>Aerospace</i>, 4(4), 51. <a href="https://doi.org/10.3390/aerospace4040051">doi:10.3390/aerospace4040051</a></p>
+    <p>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>JMLR</i>, 12, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html">jmlr.org</a></p>
+    <p>Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <i>Ecography</i>, 40(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a></p>
+    <p>RTCA (2009). <i>DO-260B: MOPS for 1090 MHz Extended Squitter ADS-B and TIS-B</i>.</p>
+    <p>Schäfer, M., Lenders, V., &amp; Martinovic, I. (2013). Experimental analysis of attacks on next generation air traffic communication. <i>ACNS 2013</i>, LNCS 7954, 253–271. <a href="https://doi.org/10.1007/978-3-642-38980-1_16">doi:10.1007/978-3-642-38980-1_16</a></p>
+    <p>Soltanieh, N., Norouzi, Y., Yang, Y., &amp; Karmakar, N. C. (2020). A review of radio frequency fingerprinting techniques. <i>IEEE JRFID</i>, 4(3), 222–233. <a href="https://doi.org/10.1109/JRFID.2020.2968369">doi:10.1109/JRFID.2020.2968369</a></p>
+    <p>Strohmeier, M., Lenders, V., &amp; Martinovic, I. (2015). On the security of the automatic dependent surveillance-broadcast protocol. <i>IEEE Commun. Surveys &amp; Tutorials</i>, 17(2), 1066–1087. <a href="https://doi.org/10.1109/COMST.2014.2365951">doi:10.1109/COMST.2014.2365951</a></p>
+    <p>Strohmeier, M., &amp; Martinovic, I. (2015). On passive data link layer fingerprinting of aircraft transponders. <i>CPS-SPC '15</i>, 1–9. <a href="https://doi.org/10.1145/2808705.2808712">doi:10.1145/2808705.2808712</a></p>
+  </div>
+  <p class="muted small" style="margin-top:auto">Code, notebook, app and video: <span class="mono">github.com/HaroldVaHe/LUMINAi-Challenge</span> · Thank you — questions?</p>
+  <aside class="notes">Leave this slide up during questions. Use the jury Q&amp;A sheet (docs/jury-qa.md).</aside>
+</section>
+
+</div>
+
+<div id="overview"></div>
+<div id="tip"></div>
+<div id="help">
+  <b>Controls</b>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>space</kbd></td><td>next (reveals fragments first)</td></tr>
+    <tr><td><kbd>←</kbd></td><td>previous</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>jump to a presenter's first slide</td></tr>
+    <tr><td><kbd>O</kbd></td><td>overview grid</td></tr>
+    <tr><td><kbd>P</kbd></td><td>presenter view (notes, timer, next slide; synced)</td></tr>
+    <tr><td><kbd>R</kbd></td><td>restart the timer</td></tr>
+    <tr><td><kbd>L</kbd></td><td>laser pointer</td></tr>
+    <tr><td><kbd>F</kbd></td><td>fullscreen</td></tr>
+    <tr><td><kbd>T</kbd></td><td>light / dark theme (projector)</td></tr>
+    <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>text size</td></tr>
+  </table>
+</div>
+<div id="hud">
+  <span id="who-now" class="who-now"></span>
+  <div id="chapters"></div>
+  <span id="slide-no"></span>
+  <span id="clock"></span>
+  <kbd>?</kbd>
+</div>
+<div id="presenter">
+  <div><div id="p-who" style="font-weight:700"></div><div id="p-title" class="now-title"></div><div id="p-next" class="next"></div></div>
+  <div style="text-align:right"><div id="p-timer" class="timer">0:00</div><div id="p-delta"></div><p class="tiny dim">← → navigate both windows · R restarts the timer</p></div>
+  <div id="p-notes" class="notes card" style="grid-column:span 2"></div>
+</div>
+
+<script src="deck_data.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -19,6 +19,38 @@
       ]
     },
     {
+      "id": "1.2",
+      "scene": "intro",
+      "visual": "generated/16_threat.png",
+      "beats": [
+        "Why does identity matter?",
+        "ADS-B has no authentication. The ICAO address is just a field in a clear-text message.",
+        "Researchers have shown that a cheap software radio can inject ghost aircraft, or impersonate a real one.",
+        "Changing the protocol takes decades, so physical-layer checks are attractive: they ask who transmitted, not what was transmitted."
+      ]
+    },
+    {
+      "id": "1.3",
+      "scene": "intro",
+      "visual": "generated/17_rff.png",
+      "beats": [
+        "That is the idea of radio-frequency fingerprinting.",
+        "Every transmitter has small analog imperfections: oscillator offset, amplifier non-linearity, filter shape and rise time.",
+        "The preamble is fixed by the standard, so any stable difference between aircraft must come from the hardware or the channel.",
+        "Here, the real average preambles of two aircraft sit almost on top of each other."
+      ]
+    },
+    {
+      "id": "1.4",
+      "scene": "intro",
+      "visual": "generated/18_hypothesis.png",
+      "beats": [
+        "So we make the hypothesis explicit.",
+        "H zero: a classifier on the 63 preamble features is no better than the majority baseline. H one: it is better, in macro F1 and balanced accuracy.",
+        "We reject H zero only if the paired group-bootstrap interval of the difference lies above zero, on a test set used once."
+      ]
+    },
+    {
       "id": "2.1",
       "scene": "definition",
       "visual": "generated/02_burst_anatomy.png",
@@ -72,6 +104,26 @@
       ]
     },
     {
+      "id": "3.3",
+      "scene": "data",
+      "visual": "generated/20_eda.png",
+      "beats": [
+        "Before modelling, we compare the signals directly.",
+        "The mean preambles of different aircraft overlap, and so do the preambles of one aircraft across four captures.",
+        "Measured as distances between bursts, the same aircraft is barely closer than a different one: medians of 10.4, 10.6 and 10.8."
+      ]
+    },
+    {
+      "id": "3.4",
+      "scene": "data",
+      "visual": "generated/21_pca.png",
+      "beats": [
+        "Principal component analysis tells the same story.",
+        "The first two components explain only 19 percent of the variance, and neither aircraft nor capture group forms clear clusters.",
+        "The nearest neighbour of a burst is the same aircraft 24 percent of the time, against 18 percent for a random pair."
+      ]
+    },
+    {
       "id": "4.1",
       "scene": "solution",
       "visual": "generated/05_pipeline.png",
@@ -90,6 +142,16 @@
         "Features come from the preamble only: 32 magnitudes, normalised by the preamble peak, plus 31 phase increments.",
         "63 features, and no data block.",
         "Why the preamble peak? So the amplitude of the data block cannot leak into the feature."
+      ]
+    },
+    {
+      "id": "4.2b",
+      "scene": "solution",
+      "visual": "generated/19_equations.png",
+      "beats": [
+        "In equations: each magnitude is the absolute value of the sample, divided by the preamble peak.",
+        "Each phase feature is the difference between consecutive unwrapped phases.",
+        "32 plus 31 gives 63 numbers per burst."
       ]
     },
     {
@@ -133,6 +195,16 @@
       ]
     },
     {
+      "id": "5.1b",
+      "scene": "results",
+      "visual": "generated/22_evaluation.png",
+      "beats": [
+        "Accuracy alone hides the problem.",
+        "Balanced accuracy is 0.056 for the baseline, 0.067 for k-nearest neighbours and 0.068 for the SVM.",
+        "In the confusion matrix, most bursts are predicted as 3EB7B5. Only 2 of 18 aircraft receive any correct prediction."
+      ]
+    },
+    {
       "id": "5.2",
       "scene": "results",
       "visual": "generated/09_overfit.png",
@@ -141,6 +213,36 @@
         "Baseline: 0 to 0.743. k-nearest neighbours: 0 to 0.548. SVM: 0 to 0.678.",
         "With 13 test groups, there is no conclusive difference.",
         "The overfitting gap agrees: k-nearest neighbours falls from 0.391 training accuracy to 0.165 validation; the SVM from 0.581 to 0.234."
+      ]
+    },
+    {
+      "id": "5.2b",
+      "scene": "results",
+      "visual": "generated/26_stats.png",
+      "beats": [
+        "Is the SVM significantly better than the baseline?",
+        "We resample whole test groups 5,000 times, and score both models on the same draws.",
+        "Every 95 percent interval of the difference includes zero, so H zero is not rejected.",
+        "A shuffled-label test does find weak signal, with p below 0.001, but it is not enough to beat the baseline."
+      ]
+    },
+    {
+      "id": "5.2c",
+      "scene": "results",
+      "visual": "generated/23_importance.png",
+      "beats": [
+        "Which features matter? Permutation importance shuffles one feature at a time and measures the drop.",
+        "Only 1 of 63 features is clearly above zero. There is no stable fingerprint to rank."
+      ]
+    },
+    {
+      "id": "5.2d",
+      "scene": "results",
+      "visual": "generated/24_ablation.png",
+      "beats": [
+        "The ablation repeats the whole protocol for magnitude, phase, spectrum and their combinations.",
+        "The preamble spectrum scores best, at 0.062 macro F1, but the gap is within the noise, and choosing it now would mean selecting on the test set.",
+        "Only the full-burst sets jump, because they can read the address."
       ]
     },
     {
@@ -157,6 +259,15 @@
       ]
     },
     {
+      "id": "5.3b",
+      "scene": "results",
+      "visual": "generated/25_leak_same_split.png",
+      "beats": [
+        "To compare like with like, we keep the split and the model, and change only the window.",
+        "On the notebook split, the full burst reaches 0.909 accuracy and 0.716 macro F1. The preamble reaches 0.381 and 0.050."
+      ]
+    },
+    {
       "id": "5.4",
       "scene": "results",
       "visual": "generated/11_demo.png",
@@ -165,6 +276,26 @@
         "Ideal, with leakage: 0.912 accuracy, burst 1412 predicted correctly.",
         "Average, honest preamble: 0.332, burst 1854 correct, burst 2313 confidently wrong.",
         "Bad, phase only with k equals 1: 0.182, one hundred percent vote share, and still wrong."
+      ]
+    },
+    {
+      "id": "5.4b",
+      "scene": "results",
+      "visual": "generated/27_app_vs_nb.png",
+      "beats": [
+        "Why does the app show 0.332, and the notebook 0.381?",
+        "One change explains it: the regularisation constant C. With C equal to 1, the app data give exactly 0.381. Cleaning three bursts barely moves the result."
+      ]
+    },
+    {
+      "id": "5.5",
+      "scene": "conclusion",
+      "visual": "generated/28_limits.png",
+      "beats": [
+        "The limitations are real.",
+        "SVM accuracy rises from 0.29 to 0.45 with signal-to-noise ratio, and the clearest advantage over the baseline appears only in the cleanest third.",
+        "37 of 47 capture groups contain a single aircraft, so aircraft and recording session are confounded.",
+        "With 18 aircraft and 13 test groups, the claim is limited to unseen capture groups, not unseen receivers."
       ]
     },
     {
@@ -180,6 +311,14 @@
         "Grouped cross-validation is also pessimistic: some classes have only one group.",
         "A low, well-audited result is more valuable than a high, contaminated one.",
         "Next iteration: spectral features, energy per pulse, relative phase, correlation with the ideal preamble, and the same leakage audit before any accuracy claim."
+      ]
+    },
+    {
+      "id": "6.2",
+      "scene": "conclusion",
+      "visual": "generated/29_references.png",
+      "beats": [
+        "The sources we cite are listed on screen, and with links in the repository."
       ]
     },
     {

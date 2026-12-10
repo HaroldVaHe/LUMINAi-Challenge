@@ -78,6 +78,8 @@ finished explainer, its scripts and its external subtitles are documented in
 | `luminai/split.py` | Group-aware train/test split, per-class capping | Prevents leakage from overlapping recordings and reports the classes lost |
 | `luminai/evaluate.py` | Standardise, fit k-NN or SVM, score, confusion matrix | One reproducible evaluation path for every feature set |
 | `train.py` | Command-line entry point with a text report | Runs the whole pipeline without a notebook |
+| `luminai/analysis.py` | SNR, grouped selection, paired bootstrap, permutation tests, PCA, neighbour audit | Shared by the extended analysis so every presentation number has one implementation |
+| `extended_analysis.py` | Reproduces the notebook split and writes `docs/results/extended_metrics.json` and `docs/deck/deck_data.js` | Feeds the Friday deck and the extended video from one audited run |
 | `../app/streamlit_app.py` | Interactive demo: pick a burst, predict, compare modes | Makes the prediction tangible for Friday without changing the analysis code |
 | `../notebooks/explore.ipynb` | Data overview, one burst plot, feature comparison | The exploration surface the worksheet asks for |
 | `../results/` | Figures and tables for Friday | Kept in git, unlike generated `*.npy`/`*.npz` |
@@ -236,13 +238,32 @@ Final held-out test (notebook, cleaned split, **one** evaluation):
 burst without looking at the signal; it scores 0.368 because 113 of the 307 test
 bursts are `3EB7B5`. This rule is fitted on train only, like every other model.
 
+### Extended analysis
+
+`python src/extended_analysis.py` (about 25 minutes, most of it the leaky
+480/512-dimensional grid searches) reproduces the cleaned notebook split
+exactly (1,300 / 307 bursts, k=21, C=1, 0.381 / 0.050) and adds the analyses
+the jury asked for. Every number goes to `docs/results/extended_metrics.json`.
+
+| Question | Method | Result |
+|---|---|---|
+| Better than the baseline? | Paired group bootstrap, 5,000 resamples of test groups | SVM − baseline macro F1 +0.021, 95 % CI [−0.005, +0.052], p = 0.36: **no** |
+| Better than random labels? | Label permutation, 5,000 shuffles | SVM macro F1 0.050 vs 0.036, p < 0.001: weak signal, mostly from the two largest classes |
+| Clusters by aircraft or capture? | PCA (2 components) and nearest neighbour in 63-D | PC1+PC2 = 19 % of variance; nearest neighbour is the same aircraft 24 % (random 18 %), same capture 11 % (random 6 %) |
+| Which features matter? | Permutation importance, SVM, test set, 30 repeats | 1 of 63 clearly above zero (a phase increment, ~0.005) |
+| Magnitude vs phase vs spectrum? | SVM re-tuned by grouped CV per set, one test each | Best preamble set: spectrum 0.436 / 0.062; full burst (leaky) 0.909 / 0.716 |
+| Why 0.332 in the app? | 2 × 2: cleaning × C | C alone: C=1 → 0.381 on both data sets, C=10 → 0.332 / 0.336 |
+| Confound | Dominant aircraft per capture group | 37 of 47 groups hold one aircraft (90 % of bursts) |
+
+The test set was used for importance and for the ablation **after** the model
+was fixed; those results are descriptive and are not used to choose a model.
+
 ### What is intentionally out of scope
 
 - `dataset.txt` was not supplied; the file list comes from
   `SELECT filename FROM recordings`, so nothing is missing for the pipeline.
-- No feature ablation helper is shipped. The notebook documents the shuffle
-  check; implementing it is part of the analysis the presentation asks for.
-- No figures or model artefacts were generated or committed.
+- No model artefacts are committed; the metrics JSON is small and kept in git
+  so the deck and video can be rebuilt without the IQ files.
 
 ## Español
 
@@ -301,6 +322,8 @@ vídeo final, sus scripts y sus subtítulos externos están documentados en
 | `luminai/split.py` | Split por grupo y límite por clase | Evita fuga de datos entre grabaciones solapadas y reporta las clases perdidas |
 | `luminai/evaluate.py` | Estandariza, ajusta k-NN o SVM, evalúa y hace la matriz de confusión | Una ruta de evaluación reproducible para cada conjunto de features |
 | `train.py` | Entrada de línea de comandos con informe de texto | Ejecuta todo el pipeline sin notebook |
+| `luminai/analysis.py` | SNR, selección agrupada, bootstrap pareado, tests de permutación, PCA, auditoría de vecinos | Lo comparte el análisis ampliado para que cada cifra de la presentación tenga una sola implementación |
+| `extended_analysis.py` | Reproduce el split del notebook y escribe `docs/results/extended_metrics.json` y `docs/deck/deck_data.js` | Alimenta el deck del viernes y el vídeo ampliado desde una única ejecución auditada |
 | `../app/streamlit_app.py` | Demo interactiva: elegir burst, predecir, comparar modos | Hace tangible la predicción para el viernes sin tocar el código de análisis |
 | `../notebooks/explore.ipynb` | Resumen de datos, dibujo de un burst, comparación de features | La superficie de exploración que pide el enunciado |
 | `../results/` | Figuras y tablas para el viernes | Se versiona, a diferencia de los `*.npy`/`*.npz` generados |
@@ -469,11 +492,30 @@ los bursts de test sin mirar la señal; acierta 0,368 porque 113 de los 307 burs
 de test son `3EB7B5`. Esta regla se ajusta solo con train, igual que el resto de
 modelos.
 
+### Análisis ampliado
+
+`python src/extended_analysis.py` (unos 25 minutos, casi todo por las búsquedas
+de hiperparámetros con fuga de 480/512 dimensiones) reproduce exactamente el
+split limpio del notebook (1.300 / 307 bursts, k=21, C=1, 0,381 / 0,050) y añade
+los análisis que pidió el jurado. Todas las cifras van a
+`docs/results/extended_metrics.json`.
+
+| Pregunta | Método | Resultado |
+|---|---|---|
+| ¿Mejor que la baseline? | Bootstrap pareado por grupos, 5.000 remuestreos de grupos de test | SVM − baseline en F1 macro +0,021, IC 95 % [−0,005, +0,052], p = 0,36: **no** |
+| ¿Mejor que etiquetas al azar? | Permutación de etiquetas, 5.000 barajados | F1 macro de la SVM 0,050 frente a 0,036, p < 0,001: señal débil, sobre todo de las dos clases mayores |
+| ¿Grupos por avión o por captura? | PCA (2 componentes) y vecino más cercano en 63-D | PC1+PC2 = 19 % de la varianza; el vecino más cercano es el mismo avión el 24 % (azar 18 %) y la misma captura el 11 % (azar 6 %) |
+| ¿Qué features importan? | Importancia por permutación, SVM, test, 30 repeticiones | 1 de 63 claramente por encima de cero (un incremento de fase, ~0,005) |
+| ¿Magnitud, fase o espectro? | SVM reajustada por CV agrupada en cada conjunto, un test cada uno | Mejor conjunto de preámbulo: espectro 0,436 / 0,062; burst completo (con fuga) 0,909 / 0,716 |
+| ¿Por qué 0,332 en la app? | 2 × 2: limpieza × C | Solo C: C=1 → 0,381 con ambos conjuntos, C=10 → 0,332 / 0,336 |
+| Confusión de factores | Avión dominante por grupo de captura | 37 de 47 grupos tienen un solo avión (90 % de los bursts) |
+
+El test se usó para la importancia y la ablación **después** de fijar el modelo;
+esos resultados son descriptivos y no sirven para elegir modelo.
+
 ### Qué queda fuera de alcance a propósito
 
 - No se recibió `dataset.txt`; la lista de ficheros sale de
   `SELECT filename FROM recordings`, así que no falta nada para el pipeline.
-- No se incluye una herramienta de ablación de features. El notebook documenta
-  la prueba de barajado; implementarla forma parte del análisis que pide la
-  presentación.
-- No se generaron ni commitearon figuras ni artefactos de modelo.
+- No se commitean artefactos de modelo; el JSON de métricas es pequeño y se
+  guarda en git para reconstruir el deck y el vídeo sin los ficheros IQ.

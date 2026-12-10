@@ -13,7 +13,7 @@
 | Part | AI's main output | What the team owned | Impact |
 |---|---|---|---|
 | **1. Analysis and code** | Dataset loader, burst extraction, 63 preamble features, group split, evaluation, two classifiers, executed notebook, Streamlit app | Research question, DF17-only label, group-disjoint protocol, library limit, cleaning rule, selection rule, rejection of the leaky headline | **Decisive** — without this part there is no result |
-| **2. Video, slides and subtitles** | 870-word script, 75 TTS clips, 15 data-driven slides, 114 SRT cues, Remotion/ffmpeg pipeline | Voice approval, ten review corrections, no burn-in, receive-only stated only on slide 1, pacing and final review | **High** — it is the public face of the project |
+| **2. Video, slides and subtitles** | 1,494-word script, 116 TTS clips, 29 data-driven slides, 191 SRT cues, Remotion/ffmpeg pipeline | Voice approval, ten review corrections, no burn-in, receive-only stated only on slide 1, pacing and final review | **High** — it is the public face of the project |
 | **3. Documentation and QA** | Bilingual READMEs, reproduce steps, this Q&A bank and declaration, consistency passes | Bilingual requirement, a reason for every choice, number-by-number verification, publish approval | **Sustained** — it makes the work auditable |
 
 ### Tools declared
@@ -23,7 +23,7 @@
 | LLM coding assistant (agentic IDE, OpenCode) | Code, notebook, app, documentation, narration text | Every output executed and number-checked; all scientific decisions taken by the team |
 | `edge-tts` (Edge neural TTS, `en-US-AndrewNeural`) | Narration audio | Voice auditioned and approved by ear; text reviewed |
 | Remotion + ffmpeg (`libx264`) | Video assembly and encode | Specs, pacing and final cut fixed by the team |
-| matplotlib | 15 slides drawn from the dataset | Layout checked for overflow and overlap |
+| matplotlib | 29 slides drawn from the dataset and the audited metrics | Layout checked for overflow and overlap |
 | scikit-learn, NumPy, SciPy | Classical classifier pipeline | Models chosen by grouped CV; not generative AI |
 
 The classifiers are classical machine learning, not generative AI; they are declared because the method uses them, not because they wrote anything. The narration uses a standard Edge neural voice, not a cloned voice. No synthetic samples were generated: every result comes from the supplied recordings, and every scientific figure is drawn from them by code.
@@ -37,6 +37,7 @@ The classifiers are classical machine learning, not generative AI; they are decl
 - `src/train.py`: command-line reproduction of the pipeline.
 - `notebooks/preamble_fingerprint.ipynb`: 46 cells and 14 figures covering EDA, justified cleaning, the leakage ablation, `GroupKFold(5)` model selection and one held-out test.
 - `app/streamlit_app.py`: three-mode demo that reuses the same split and model code.
+- `src/luminai/analysis.py` and `src/extended_analysis.py`: paired group bootstrap, label-permutation test, PCA, nearest-neighbour audit, permutation importance, feature-set ablation and the notebook-vs-app 2 × 2, all on the notebook's split.
 
 **What the team defined.**
 
@@ -64,6 +65,7 @@ The classifiers are classical machine learning, not generative AI; they are decl
 - An early index-based offset was replaced by the file-relative `(timestamp − start_time) × sample_rate`; the difference can reach **2·10¹⁰ samples**.
 - Normalising by the whole-burst peak was rejected for the same leakage reason.
 - The train-to-validation gaps (**0.391→0.165** and **0.581→0.234**) were reported, not hidden.
+- Two AI draft claims were disproved by the extended analysis and corrected before publishing: "bursts cluster by capture session" (the nearest neighbour shares the capture only 11 % of the time) and "cleaning explains the app's 0.332" (C alone explains it). "Chance-level" was also replaced by the measured statement: above shuffled labels, not above the baseline.
 
 **Residual risk.** AI can write code that runs and is still wrong. That is why no AI output was accepted without execution, a numeric check and a leakage check. The scientific claim — *the preamble alone does not identify the transmitter on this dataset* — is the team's, and it is deliberately negative.
 
@@ -71,15 +73,16 @@ The classifiers are classical machine learning, not generative AI; they are decl
 
 **What AI produced.**
 
-- `docs/video/script_en.json`: 16 sections, 75 narration beats, 870 words, one claim per beat.
+- `docs/video/script_en.json`: 30 sections, 116 narration beats, 1,494 words, one claim per beat.
 - `docs/video/build_audio.py`: one TTS clip per beat (`en-US-AndrewNeural`, rate +6%), pauses (1.2 s lead-in, 0.35 s between beats, 0.8 s between sections, 1.4 s tail), `narration.wav`, `subtitles_en.srt`, `timing.json` and `composition_data.json`.
 - `docs/video/make_slides.py`: 15 slides at 1920×1080 drawn from the dataset, with automatic overflow and overlap assertions.
+- `docs/video/make_slides_extended.py`: 14 more slides at 1920×1080, every number read from `docs/results/extended_metrics.json`, with the same assertions.
 - `docs/video/stage_render.py` plus the Remotion composition: staged props/public directory and the final `libx264` CRF 18 render.
-- `subtitles_en.srt`: 114 cues, 44-character wrap, maximum two lines, timing derived from the audio.
+- `subtitles_en.srt`: 191 cues, 44-character wrap, maximum two lines, timing derived from the audio.
 
 **What the team defined.**
 
-- About seven minutes, English narration, **separate SRT only** — never burned in.
+- About eleven minutes, English narration, **separate SRT only** — never burned in.
 - Receive-only is stated **once**, on the first slide, and nowhere else.
 - The voice had to be approved by ear (it was).
 - Ten corrections requested in the review, all applied and re-checked on the rendered frames.
@@ -87,12 +90,12 @@ The classifiers are classical machine learning, not generative AI; they are decl
 
 **What was verified.**
 
-- Container **418.091 s**; video track **418.033 s / 12,541 frames**; 1920×1080, 30 fps; AAC 48 kHz stereo; **−16.2 LUFS**, true peak **−4.4 dBFS**.
+- Container **682.624 s**; video track **682.567 s / 20,477 frames**; 1920×1080, 30 fps; AAC 48 kHz stereo; **−16.2 LUFS**, true peak **−4.45 dBFS**.
 - **0 subtitle streams** in the MP4; the SRT travels beside it.
-- SRT: first cue at **1.200 s**, last ends **416.602 s**, shortest cue **1.29 s**, largest gap **0.80 s**.
-- All 15 slides pass the frame/overlap check; **0** edge overflow.
-- Cut check: best pixel shift **(0,0)**, SSIM **0.958–0.962**. The raw PSNR of 27.3–29.9 dB matches the previously accepted cut, so the warning is a Remotion JPEG-capture artefact, not a slide defect.
-- The **0.09 s** container/composition difference is AAC padding; the video track has exactly 12,541 frames.
+- SRT: first cue at **1.200 s**, last ends **681.164 s**, shortest cue **1.29 s**, largest gap **0.80 s**.
+- All 29 slides pass the frame/overlap check; **0** edge overflow.
+- Cut check: best pixel shift **(0,0)** for all **30** cuts, SSIM **0.954–0.960**. The raw PSNR of 28.3–31.0 dB matches the previously accepted cut, so the warning is a Remotion JPEG-capture artefact, not a slide defect.
+- The **0.06 s** container/composition difference is AAC padding; the video track has exactly 20,477 frames.
 
 **What the team caught.**
 
@@ -100,8 +103,9 @@ The classifiers are classical machine learning, not generative AI; they are decl
 - Receive-only was reduced to a single mention on the first slide.
 - The ten review corrections were applied and re-checked on the rendered frames.
 - Overflow and hidden-label false positives were fixed in the checker, not hidden.
+- The first extended render aborted on Remotion's default 30 s per-frame `delayRender` timeout; it was rerun with **120 s** and concurrency **4**, and the whole cut was re-validated.
 
-**Residual risk.** TTS can mispronounce a term, and a script can drift from the data. Mitigation: every on-screen number is regenerated from the dataset by `make_slides.py`, and the narration text is the same text used for the SRT.
+**Residual risk.** TTS can mispronounce a term, and a script can drift from the data. Mitigation: every on-screen number is regenerated from the dataset by `make_slides.py` (and from the audited JSON by `make_slides_extended.py`), and the narration text is the same text used for the SRT.
 
 ### Part 3 — Documentation and quality assurance
 
@@ -178,7 +182,7 @@ AI had its largest impact in three places: it wrote most of the analysis code an
 | Parte | Producto principal de la IA | Lo que asumió el equipo | Impacto |
 |---|---|---|---|
 | **1. Análisis y código** | Carga del dataset, extracción de bursts, 63 features de preámbulo, split por grupo, evaluación, dos clasificadores, notebook ejecutado, app de Streamlit | Pregunta de investigación, etiqueta solo DF17, protocolo disjunto por grupo, límite de librerías, regla de limpieza, regla de selección, rechazo del titular con fuga | **Decisivo** — sin esta parte no hay resultado |
-| **2. Vídeo, diapositivas y subtítulos** | Guion de 870 palabras, 75 clips TTS, 15 diapositivas generadas desde los datos, 114 entradas de subtítulo SRT, pipeline Remotion/ffmpeg | Aprobación de la voz, diez correcciones de revisión, sin subtítulos incrustados, mención de solo recepción únicamente en la diapositiva 1, ritmo y revisión final | **Alto** — es la cara pública del proyecto |
+| **2. Vídeo, diapositivas y subtítulos** | Guion de 1.494 palabras, 116 clips TTS, 29 diapositivas generadas desde los datos, 191 entradas de subtítulo SRT, pipeline Remotion/ffmpeg | Aprobación de la voz, diez correcciones de revisión, sin subtítulos incrustados, mención de solo recepción únicamente en la diapositiva 1, ritmo y revisión final | **Alto** — es la cara pública del proyecto |
 | **3. Documentación y QA** | READMEs bilingües, pasos de reproducción, esta batería de preguntas y esta declaración, pasadas de consistencia | Requisito bilingüe, una razón para cada elección, verificación número a número, aprobación de publicación | **Sostenido** — hace que el trabajo sea auditable |
 
 ### Herramientas declaradas
@@ -188,7 +192,7 @@ AI had its largest impact in three places: it wrote most of the analysis code an
 | Asistente de código LLM (IDE agéntico, OpenCode) | Código, notebook, app, documentación, texto de narración | Cada salida se ejecutó y se comprobó numéricamente; todas las decisiones científicas las tomó el equipo |
 | `edge-tts` (Edge neural TTS, `en-US-AndrewNeural`) | Audio de narración | Voz escuchada y aprobada de oído; texto revisado |
 | Remotion + ffmpeg (`libx264`) | Montaje y codificación del vídeo | Especificaciones, ritmo y corte final fijados por el equipo |
-| matplotlib | 15 diapositivas dibujadas desde el dataset | Diseño comprobado contra desbordamiento y solapamiento |
+| matplotlib | 29 diapositivas dibujadas desde el dataset y las métricas auditadas | Diseño comprobado contra desbordamiento y solapamiento |
 | scikit-learn, NumPy, SciPy | Pipeline de clasificadores clásicos | Modelos elegidos por CV agrupada; no es IA generativa |
 
 Los clasificadores son aprendizaje automático clásico, no IA generativa; se declaran porque el método los usa, no porque hayan escrito nada. La narración usa una voz neuronal estándar de Edge, no una voz clonada. No se generaron muestras sintéticas: cada resultado sale de las grabaciones proporcionadas, y cada figura científica se dibuja desde ellas con código.
@@ -202,6 +206,7 @@ Los clasificadores son aprendizaje automático clásico, no IA generativa; se de
 - `src/train.py`: reproducción del pipeline por línea de comandos.
 - `notebooks/preamble_fingerprint.ipynb`: 46 celdas y 14 figuras con EDA, limpieza justificada, la ablación de fuga, selección de modelo con `GroupKFold(5)` y una única evaluación final en test.
 - `app/streamlit_app.py`: demo de tres modos que reutiliza el mismo split y el mismo código de modelo.
+- `src/luminai/analysis.py` y `src/extended_analysis.py`: bootstrap pareado por grupos, test de permutación de etiquetas, PCA, auditoría de vecinos, importancia por permutación, ablación de conjuntos de features y el 2 × 2 notebook frente a app, todo sobre el split del notebook.
 
 **Qué definió el equipo.**
 
@@ -229,6 +234,7 @@ Los clasificadores son aprendizaje automático clásico, no IA generativa; se de
 - Un offset inicial basado en el índice se sustituyó por el relativo al archivo `(timestamp − start_time) × sample_rate`; la diferencia puede llegar a **2·10¹⁰ muestras**.
 - La normalización por el pico del burst completo se rechazó por la misma razón de fuga.
 - Los huecos de train a validación (**0,391→0,165** y **0,581→0,234**) se reportaron, no se escondieron.
+- Dos afirmaciones de borrador de la IA quedaron refutadas por el análisis ampliado y se corrigieron antes de publicar: "los bursts se agrupan por sesión de captura" (el vecino más cercano comparte captura solo el 11 % de las veces) y "la limpieza explica el 0,332 de la app" (lo explica solo C). También se sustituyó "a nivel de azar" por lo medido: por encima de etiquetas barajadas, no por encima de la baseline.
 
 **Riesgo residual.** La IA puede escribir código que se ejecuta y aun así está mal. Por eso ninguna salida se aceptó sin ejecución, comprobación numérica y comprobación de fuga. La afirmación científica — *el preámbulo solo no identifica al transmisor en este dataset* — es del equipo, y es deliberadamente negativa.
 
@@ -236,15 +242,16 @@ Los clasificadores son aprendizaje automático clásico, no IA generativa; se de
 
 **Qué produjo la IA.**
 
-- `docs/video/script_en.json`: 16 secciones, 75 golpes de narración, 870 palabras, una afirmación por golpe.
+- `docs/video/script_en.json`: 30 secciones, 116 golpes de narración, 1.494 palabras, una afirmación por golpe.
 - `docs/video/build_audio.py`: un clip TTS por golpe (`en-US-AndrewNeural`, velocidad +6%), pausas (1,2 s de entrada, 0,35 s entre golpes, 0,8 s entre secciones, 1,4 s de cierre), `narration.wav`, `subtitles_en.srt`, `timing.json` y `composition_data.json`.
 - `docs/video/make_slides.py`: 15 diapositivas a 1920×1080 dibujadas desde el dataset, con aserciones automáticas de desbordamiento y solapamiento.
+- `docs/video/make_slides_extended.py`: 14 diapositivas más a 1920×1080, con cada cifra leída de `docs/results/extended_metrics.json` y las mismas aserciones.
 - `docs/video/stage_render.py` más la composición de Remotion: preparación de props/public y render final `libx264` CRF 18.
-- `subtitles_en.srt`: 114 entradas, ajuste a 44 caracteres, máximo dos líneas, tiempos derivados del audio.
+- `subtitles_en.srt`: 191 entradas, ajuste a 44 caracteres, máximo dos líneas, tiempos derivados del audio.
 
 **Qué definió el equipo.**
 
-- Unos siete minutos, narración en inglés y **solo SRT aparte** — nunca incrustado.
+- Unos once minutos, narración en inglés y **solo SRT aparte** — nunca incrustado.
 - La condición de solo recepción se menciona **una vez**, en la primera diapositiva, y en ningún otro sitio.
 - La voz debía aprobarse de oído (se aprobó).
 - Diez correcciones pedidas en la revisión, todas aplicadas y recomprobadas sobre los fotogramas renderizados.
@@ -252,12 +259,12 @@ Los clasificadores son aprendizaje automático clásico, no IA generativa; se de
 
 **Qué se verificó.**
 
-- Contenedor **418,091 s**; pista de vídeo **418,033 s / 12.541 fotogramas**; 1920×1080, 30 fps; AAC 48 kHz estéreo; **−16,2 LUFS**, pico real **−4,4 dBFS**.
+- Contenedor **682,624 s**; pista de vídeo **682,567 s / 20.477 fotogramas**; 1920×1080, 30 fps; AAC 48 kHz estéreo; **−16,2 LUFS**, pico real **−4,45 dBFS**.
 - **0 pistas de subtítulos** en el MP4; el SRT viaja al lado.
-- SRT: la primera entrada empieza en **1,200 s**, la última termina en **416,602 s**, la más corta dura **1,29 s**, hueco máximo **0,80 s**.
-- Las 15 diapositivas pasan la comprobación de marco y solapamiento; **0** desbordamientos de borde.
-- Comprobación de cortes: mejor desplazamiento de píxel **(0,0)**, SSIM **0,958–0,962**. El PSNR bruto de 27,3–29,9 dB coincide con el corte aceptado anteriormente, así que el aviso es un artefacto de captura JPEG de Remotion, no un defecto de diapositiva.
-- La diferencia de **0,09 s** entre contenedor y composición es relleno AAC; la pista de vídeo tiene exactamente 12.541 fotogramas.
+- SRT: la primera entrada empieza en **1,200 s**, la última termina en **681,164 s**, la más corta dura **1,29 s**, hueco máximo **0,80 s**.
+- Las 29 diapositivas pasan la comprobación de marco y solapamiento; **0** desbordamientos de borde.
+- Comprobación de cortes: mejor desplazamiento de píxel **(0,0)** en los **30** cortes, SSIM **0,954–0,960**. El PSNR bruto de 28,3–31,0 dB coincide con el corte aceptado anteriormente, así que el aviso es un artefacto de captura JPEG de Remotion, no un defecto de diapositiva.
+- La diferencia de **0,06 s** entre contenedor y composición es relleno AAC; la pista de vídeo tiene exactamente 20.477 fotogramas.
 
 **Qué detectó el equipo.**
 
@@ -265,8 +272,9 @@ Los clasificadores son aprendizaje automático clásico, no IA generativa; se de
 - La condición de solo recepción se redujo a una única mención en la primera diapositiva.
 - Las diez correcciones de revisión se aplicaron y se recomprobaron sobre los fotogramas renderizados.
 - Los falsos positivos de desbordamiento y de etiquetas ocultas se corrigieron en el comprobador, no se escondieron.
+- El primer render ampliado abortó por el `delayRender` de 30 s por fotograma de Remotion; se relanzó con **120 s** y concurrencia **4**, y se revalidó el corte completo.
 
-**Riesgo residual.** El TTS puede pronunciar mal un término y un guion puede separarse de los datos. Mitigación: cada número en pantalla se regenera desde el dataset con `make_slides.py`, y el texto de la narración es el mismo que se usa para el SRT.
+**Riesgo residual.** El TTS puede pronunciar mal un término y un guion puede separarse de los datos. Mitigación: cada número en pantalla se regenera desde el dataset con `make_slides.py` (y desde el JSON auditado con `make_slides_extended.py`), y el texto de la narración es el mismo que se usa para el SRT.
 
 ### Parte 3 — Documentación y control de calidad
 
